@@ -1,0 +1,17 @@
+{
+  "slug": "halo-speaker",
+  "title": "Halo - 3D product page",
+  "blurb": "A 3D product page for the Halo wireless speaker with three finishes and drag-to-rotate interaction.",
+  "category": "3D",
+  "prompt": "Build a 3D product page for a wireless speaker called Halo using three.js from a CDN: a 3D model of the speaker made in code that the visitor can rotate, three color options that change the model's color, and a short product description. Put everything in one index.html file.",
+  "process": [
+    "Built the Halo speaker in code with three.js: a lathe-shaped fabric body, metal collars, glossy top, and glowing halo ring.",
+    "Added drag, touch, and arrow-key rotation with inertia, gentle auto-rotation, and reduced-motion support.",
+    "Made Chalk, Sage, and Clay finishes that blend the 3D surface colors, stage tint, and finish indicator.",
+    "Generated the fabric weave, glow, and contact shadow as canvas textures, so the page needs no image or model files.",
+    "Set a warm editorial layout with serif italic headlines, DM Sans body copy, highlights, and a specs grid."
+  ],
+  "tags": ["three.js", "product page", "WebGL"],
+  "builtWith": "three.js from jsDelivr, plain HTML/CSS/JS",
+  "sourceUrl": ""
+}

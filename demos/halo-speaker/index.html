@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo — Sound, in the round</title>
+<meta name="description" content="Halo is a wireless speaker with warm 360° sound, twelve hours of play time, and a soft ring of light.">
+<meta name="theme-color" content="#f3efe7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231c1a16'/%3E%3Ccircle cx='12' cy='12' r='6.5' fill='none' stroke='%23f8f4ec' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23f8f4ec'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+:root {
+  --paper: #f3efe7;
+  --paper-soft: #ece5d9;
+  --ink: #1c1a16;
+  --ink-soft: #5d574e;
+  --line: rgba(28, 26, 22, .12);
+  --cream: #f8f4ec;
+  --accent: #c5663f;
+  --tint-rgb: 169 187 164;
+  --finish-dot: #8d9d82;
+  --pad: clamp(20px, 4.8vw, 72px);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--ink); color: var(--cream); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, .stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 200;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--ink); color: var(--cream); text-decoration: none; font-size: 13px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: relative; z-index: 20;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 20px;
+  height: 80px; max-width: 1520px; margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.brand {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 9px;
+  color: var(--ink); text-decoration: none;
+  font-size: 24px; font-weight: 600; letter-spacing: -.045em; line-height: 1;
+}
+.brand svg { display: block; width: 23px; height: 23px; }
+.nav-links { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 38px); }
+.nav-links a {
+  position: relative; padding: 6px 0;
+  color: var(--ink-soft); text-decoration: none;
+  font-size: 13.5px; font-weight: 500; letter-spacing: .01em;
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform .35s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-cta {
+  justify-self: end;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 17px 10px 13px;
+  border: 1px solid rgba(28, 26, 22, .22); border-radius: 999px;
+  color: var(--ink); text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: .005em;
+  transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease);
+}
+.nav-cta-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--finish-dot);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .5), inset 0 -2px 3px rgba(0, 0, 0, .18);
+  transition: background .5s;
+}
+.nav-cta:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); transform: translateY(-1px); }
+
+/* ---------- Hero copy ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center; gap: clamp(20px, 3vw, 52px);
+  max-width: 1520px; min-height: calc(100svh - 80px);
+  margin: 0 auto; padding: clamp(14px, 2.4vh, 30px) var(--pad) clamp(40px, 6vh, 70px);
+}
+.hero-copy { position: relative; z-index: 6; max-width: 600px; padding-block: 8px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 14px 7px 11px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(255, 255, 255, .34);
+  color: var(--ink-soft);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .17em; line-height: 1.2; text-transform: uppercase;
+}
+.eyebrow-dot {
+  position: relative; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex: none;
+}
+.eyebrow-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid var(--accent); opacity: .5;
+  animation: ping 2.8s ease-out infinite;
+}
+@keyframes ping { 0% { transform: scale(.6); opacity: .7; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+.hero h1 {
+  margin: clamp(20px, 3vh, 30px) 0 clamp(18px, 2.6vh, 26px);
+  font-size: clamp(3rem, 5.9vw, 5.9rem);
+  font-weight: 500; line-height: .92; letter-spacing: -.055em;
+}
+.hero h1 span { display: block; }
+.hero h1 em {
+  display: block; margin-top: .045em;
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: 1.075em; line-height: .92; letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.lede {
+  max-width: 44ch; margin: 0 0 clamp(24px, 3.2vh, 32px);
+  color: var(--ink-soft); font-size: clamp(15.5px, 1.12vw, 17px); line-height: 1.65;
+}
+.color-picker { margin-bottom: clamp(24px, 3.2vh, 32px); scroll-margin-top: 100px; }
+.picker-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.picker-label {
+  color: var(--ink-soft); font-size: 10.5px; font-weight: 600;
+  letter-spacing: .17em; text-transform: uppercase;
+}
+.color-name {
+  font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; line-height: 1;
+  letter-spacing: .005em;
+}
+.color-name.swap { animation: nameIn .45s var(--ease); }
+@keyframes nameIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.swatches { display: flex; align-items: flex-start; gap: clamp(14px, 1.8vw, 22px); margin-left: -4px; }
+.swatch {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  min-width: 54px; padding: 4px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.swatch input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.swatch-dot {
+  position: relative; display: block; width: 34px; height: 34px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .42), transparent 46%),
+    var(--c);
+  border: 1px solid rgba(28, 26, 22, .14);
+  box-shadow: inset 0 -4px 7px rgba(0, 0, 0, .2), 0 3px 8px -2px rgba(50, 35, 20, .22);
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+.swatch-dot::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1.5px solid var(--ink); opacity: 0; transform: scale(.78);
+  transition: opacity .25s, transform .35s var(--ease);
+}
+.swatch:hover .swatch-dot { transform: translateY(-2px); box-shadow: inset 0 -4px 7px rgba(0, 0, 0, .2), 0 7px 12px -4px rgba(50, 35, 20, .3); }
+.swatch input:checked + .swatch-dot::after { opacity: 1; transform: scale(1); }
+.swatch input:focus-visible + .swatch-dot::after { opacity: 1; transform: scale(1); border-style: dashed; }
+.swatch-label {
+  color: var(--ink-soft); font-size: 11.5px; font-weight: 500; letter-spacing: .02em;
+  transition: color .2s;
+}
+.swatch input:checked ~ .swatch-label { color: var(--ink); font-weight: 600; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 25px; border-radius: 999px;
+  background: var(--ink); color: var(--cream); text-decoration: none;
+  font-size: 14px; font-weight: 600; letter-spacing: .005em;
+  box-shadow: 0 14px 26px -14px rgba(28, 26, 22, .6);
+  transition: background .3s, transform .35s var(--ease), box-shadow .35s;
+}
+.btn svg { width: 16px; height: 16px; transition: transform .35s var(--ease); }
+.btn:hover { background: #2e2a24; transform: translateY(-2px); box-shadow: 0 18px 30px -14px rgba(28, 26, 22, .62); }
+.btn:hover svg { transform: translateY(3px); }
+.price { display: flex; flex-direction: column; line-height: 1.1; }
+.price-label {
+  margin-bottom: 4px; color: var(--ink-soft);
+  font-size: 9.5px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase;
+}
+.price-value { font-family: var(--font-serif); font-size: 1.6rem; letter-spacing: -.01em; }
+
+/* ---------- 3D stage ---------- */
+.stage-wrap { min-width: 0; }
+.stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: clamp(520px, 74svh, 740px);
+  border: 1px solid rgba(28, 26, 22, .08); border-radius: clamp(28px, 2.8vw, 42px);
+  background:
+    radial-gradient(110% 80% at 76% 6%, rgba(255, 255, 255, .62), transparent 58%),
+    linear-gradient(158deg, #f4efe5 0%, #ece5d9 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 36px 80px -56px rgba(70, 45, 20, .42);
+  cursor: grab; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: stageIn 1.1s var(--ease) both;
+}
+.stage.is-dragging { cursor: grabbing; }
+@keyframes stageIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+.stage-bg { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.halo-disc {
+  position: absolute; left: 50%; top: 49%; width: 68%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 253, 247, .92) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 50% 50%, rgb(var(--tint-rgb) / .96) 0%, rgb(var(--tint-rgb) / .8) 56%, rgb(var(--tint-rgb) / .48) 100%);
+  box-shadow: 0 0 80px rgb(var(--tint-rgb) / .55), inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 -32px 70px rgba(60, 40, 20, .12);
+  transition: background .7s ease, box-shadow .7s ease;
+}
+.orbit {
+  position: absolute; left: 50%; top: 49%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid rgba(28, 26, 22, .09);
+  transform: translate(-50%, -50%); pointer-events: none;
+}
+.orbit-1 { width: 77%; }
+.orbit-2 { width: 88%; border-color: rgba(28, 26, 22, .075); animation: orbitSpin 46s linear infinite; }
+.orbit-3 { width: 101%; border-color: rgba(28, 26, 22, .06); }
+.orbit-2::before {
+  content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px;
+  margin-left: -3.5px; border-radius: 50%; background: var(--ink); opacity: .42;
+}
+@keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+#scene { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; outline: none; }
+.stage-loader {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  color: var(--ink-soft); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  pointer-events: none; transition: opacity .7s ease .15s, visibility 0s linear .85s;
+}
+.stage-loader-ring {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(28, 26, 22, .14); border-top-color: var(--ink);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.stage.is-ready .stage-loader { opacity: 0; visibility: hidden; }
+.stage-fallback {
+  position: absolute; inset: 0; z-index: 3; display: none; align-items: center; justify-content: center; padding: 32px;
+  color: var(--ink-soft); font-size: 14px; text-align: center;
+}
+.stage.no-webgl .stage-fallback { display: flex; }
+.stage.no-webgl .stage-loader { display: none; }
+.chip {
+  position: absolute; z-index: 4; display: flex; align-items: center; gap: 9px;
+  padding: 8px 15px 8px 9px;
+  border: 1px solid rgba(255, 255, 255, .72); border-radius: 999px;
+  background: rgba(255, 252, 247, .74);
+  box-shadow: 0 12px 30px -14px rgba(60, 40, 20, .32), inset 0 0 0 1px rgba(28, 26, 22, .035);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  pointer-events: none; animation: floaty 7.5s ease-in-out infinite;
+}
+.chip-a { top: 6.5%; left: 5%; }
+.chip-b { top: 6.5%; right: 5%; animation-delay: -3.4s; animation-duration: 8.5s; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.chip-icon {
+  display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--ink); color: var(--cream);
+}
+.chip-icon svg { width: 15px; height: 15px; display: block; }
+.chip-text { display: flex; flex-direction: column; line-height: 1.25; }
+.chip-text strong { font-size: 12px; font-weight: 600; letter-spacing: .005em; white-space: nowrap; }
+.chip-text span { color: var(--ink-soft); font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+.drag-hint {
+  position: absolute; left: 50%; bottom: 20px; z-index: 5;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 13px; border-radius: 999px;
+  background: rgba(28, 26, 22, .86); color: var(--cream);
+  font-size: 11.5px; font-weight: 500; letter-spacing: .045em; white-space: nowrap;
+  box-shadow: 0 12px 24px -12px rgba(28, 26, 22, .55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transform: translate(-50%, 0); pointer-events: none;
+  transition: opacity .5s ease, transform .5s var(--ease), visibility 0s linear .5s;
+}
+.drag-hint svg { width: 16px; height: 16px; display: block; flex: none; }
+.stage.is-active .drag-hint { opacity: 0; visibility: hidden; transform: translate(-50%, 10px); }
+
+/* ---------- Details (dark band) ---------- */
+.details {
+  position: relative; overflow: hidden;
+  margin-top: clamp(8px, 1.5vw, 20px);
+  padding: clamp(72px, 9vw, 128px) 0 clamp(64px, 8vw, 110px);
+  border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+  background:
+    radial-gradient(58% 74% at 88% 0%, rgba(197, 102, 63, .24), transparent 64%),
+    radial-gradient(46% 60% at 0% 100%, rgba(141, 157, 130, .14), transparent 66%),
+    #1b1916;
+  color: var(--cream);
+}
+.details-inner { max-width: 1520px; margin: 0 auto; padding: 0 var(--pad); }
+.details-head {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: end; gap: clamp(24px, 5vw, 80px); margin-bottom: clamp(48px, 6vw, 80px);
+}
+.eyebrow--light { border-color: rgba(248, 244, 236, .16); background: rgba(255, 255, 255, .04); color: rgba(248, 244, 236, .66); }
+.details h2 {
+  margin: 22px 0 0;
+  font-size: clamp(2.7rem, 5.2vw, 5.2rem); font-weight: 500; line-height: .94; letter-spacing: -.05em;
+}
+.details h2 em {
+  display: block; margin-top: .04em;
+  font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.07em; line-height: .92; letter-spacing: -.022em;
+}
+.details-head > p {
+  max-width: 42ch; margin: 0 0 4px; padding-bottom: 6px;
+  color: rgba(248, 244, 236, .64); font-size: clamp(15.5px, 1.12vw, 17px); line-height: 1.7;
+}
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 52px); }
+.feature { padding-top: 22px; border-top: 1px solid rgba(248, 244, 236, .16); }
+.feature-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: clamp(28px, 4vw, 48px); }
+.feature-no { color: rgba(248, 244, 236, .42); font-size: 11px; font-weight: 600; letter-spacing: .16em; }
+.feature-mark {
+  font-family: var(--font-serif); font-style: italic; font-size: clamp(2.3rem, 3.4vw, 3.3rem); line-height: 1;
+  letter-spacing: -.015em; color: #f0c9a8;
+}
+.feature h3 { margin: 0 0 10px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 500; letter-spacing: -.02em; }
+.feature p { margin: 0; max-width: 36ch; color: rgba(248, 244, 236, .62); font-size: 15px; line-height: 1.68; }
+
+/* ---------- Specs ---------- */
+.specs { max-width: 1520px; margin: 0 auto; padding: clamp(64px, 8vw, 104px) var(--pad) clamp(48px, 6vw, 72px); }
+.specs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(26px, 3vw, 38px); }
+.specs-title { margin: 14px 0 0; font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
+.specs-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.specs-note { margin: 0 0 5px; color: var(--ink-soft); font-size: 12px; letter-spacing: .02em; text-align: right; }
+.spec-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); margin: 0;
+  border-top: 1px solid var(--line);
+}
+.spec-item { display: flex; flex-direction: column; gap: 8px; padding: 22px 0 24px; border-bottom: 1px solid var(--line); }
+.spec-item dt { color: var(--ink-soft); font-size: 10.5px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+.spec-item dd { margin: 0; font-size: clamp(16.5px, 1.45vw, 19px); font-weight: 500; letter-spacing: -.012em; line-height: 1.35; }
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1520px; margin: 0 auto; padding: 8px var(--pad) 34px;
+  color: var(--ink-soft); font-size: 12.5px;
+}
+.footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -.035em; }
+.footer-brand svg { width: 17px; height: 17px; }
+.footer p { margin: 0; }
+
+/* ---------- Entrance motion ---------- */
+.eyebrow, .hero h1, .lede, .color-picker, .hero-actions { animation: rise 1s var(--ease) both; }
+.hero h1 { animation-delay: .09s; }
+.lede { animation-delay: .18s; }
+.color-picker { animation-delay: .26s; }
+.hero-actions { animation-delay: .34s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 24px; }
+  .stage { height: clamp(500px, 68svh, 660px); }
+  .chip { padding: 7px 12px 7px 7px; gap: 8px; }
+  .chip-text span { display: none; }
+}
+@media (max-width: 980px) {
+  .nav { grid-template-columns: 1fr auto; height: 72px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 40px); min-height: 0; padding-top: clamp(18px, 3vw, 34px); padding-bottom: clamp(44px, 6vw, 64px); }
+  .hero-copy { max-width: 720px; }
+  .hero h1 { font-size: clamp(3rem, 10.4vw, 5.6rem); }
+  .lede { max-width: 52ch; }
+  .stage-wrap { width: 100%; }
+  .stage { height: clamp(420px, 58svh, 580px); }
+  .chip-text span { display: block; }
+  .details-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; }
+  .details-head > p { max-width: 50ch; }
+}
+@media (max-width: 860px) {
+  .features { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr); padding: 22px 0 28px; }
+  .feature-top { margin-bottom: 20px; }
+  .feature p { max-width: 52ch; }
+  .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .brand { font-size: 22px; }
+  .nav-cta { padding: 9px 14px 9px 11px; font-size: 12.5px; }
+  .hero h1 { font-size: clamp(2.85rem, 12.6vw, 4rem); }
+  .stage { height: clamp(410px, 56svh, 520px); border-radius: 30px; }
+  .halo-disc { width: 72%; }
+  .orbit-1 { width: 81%; }
+  .orbit-2 { width: 93%; }
+  .orbit-3 { width: 108%; }
+  .chip { top: 5.5%; }
+  .chip-a { left: 4%; }
+  .chip-b { right: 4%; }
+  .chip-text span { display: none; }
+  .drag-hint { bottom: 16px; }
+  .specs-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .specs-note { text-align: left; }
+  .spec-grid { grid-template-columns: minmax(0, 1fr); }
+  .spec-item { padding: 18px 0 20px; }
+  .footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 2.72rem; }
+  .chip { padding: 6px 10px 6px 6px; }
+  .chip-icon { width: 26px; height: 26px; }
+  .chip-text strong { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .eyebrow, .hero h1, .lede, .color-picker, .hero-actions, .stage { animation: none; }
+  .orbit-2, .eyebrow-dot::after, .chip, .stage-loader-ring { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Halo home">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="40 13" transform="rotate(-52 12 12)"/>
+      <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+    </svg>
+    <span>halo</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#top">Overview</a>
+    <a href="#details">Highlights</a>
+    <a href="#specs">Specs</a>
+  </nav>
+  <a class="nav-cta" href="#finish"><span class="nav-cta-dot" aria-hidden="true"></span>Choose finish</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>New · Wireless speaker</p>
+      <h1 id="hero-title"><span>Big sound,</span><em>softly spoken.</em></h1>
+      <p class="lede">Meet Halo — a wireless speaker with warm 360° sound and a soft ring of light. Twelve hours of play, wrapped in one simple shape.</p>
+
+      <div class="color-picker" id="finish">
+        <div class="picker-head">
+          <span class="picker-label" id="finish-label">Finish</span>
+          <span class="color-name" id="color-name" aria-live="polite" aria-atomic="true">Sage</span>
+        </div>
+        <div class="swatches" role="radiogroup" aria-labelledby="finish-label">
+          <label class="swatch">
+            <input type="radio" name="finish-option" value="chalk">
+            <span class="swatch-dot" style="--c: #e7decf"></span>
+            <span class="swatch-label">Chalk</span>
+          </label>
+          <label class="swatch">
+            <input type="radio" name="finish-option" value="sage" checked>
+            <span class="swatch-dot" style="--c: #8d9d82"></span>
+            <span class="swatch-label">Sage</span>
+          </label>
+          <label class="swatch">
+            <input type="radio" name="finish-option" value="clay">
+            <span class="swatch-dot" style="--c: #c5714f"></span>
+            <span class="swatch-label">Clay</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn" href="#details">
+          Explore Halo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>
+        </a>
+        <span class="price"><span class="price-label">From</span><span class="price-value">$249</span></span>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="Interactive 3D view" aria-describedby="stage-help" aria-label="Halo speaker in Sage. Drag left or right to rotate, or use the left and right arrow keys.">
+        <div class="stage-bg" aria-hidden="true">
+          <div class="orbit orbit-3"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-1"></div>
+          <div class="halo-disc"></div>
+        </div>
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="stage-loader" aria-hidden="true"><span class="stage-loader-ring"></span><span>Warming up Halo</span></div>
+        <div class="stage-fallback" role="status">The 3D view could not load in this browser. Refresh the page to try again.</div>
+
+        <div class="chip chip-a" aria-hidden="true">
+          <span class="chip-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>
+          </span>
+          <span class="chip-text"><strong>360° sound</strong><span>Room-filling audio</span></span>
+        </div>
+        <div class="chip chip-b" aria-hidden="true">
+          <span class="chip-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="15" height="9" rx="2.6"/><path d="M21 10.5v3"/><path d="M6.5 10.5v3"/><path d="M10 10.5v3"/></svg>
+          </span>
+          <span class="chip-text"><strong>12-hour battery</strong><span>All-day play</span></span>
+        </div>
+        <div class="drag-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/></svg>
+          <span id="drag-hint-text">Drag to rotate</span>
+        </div>
+      </div>
+      <p class="sr-only" id="stage-help">Use the left and right arrow keys to rotate the speaker. Press Home to reset the view.</p>
+    </div>
+  </section>
+
+  <section class="details" id="details" aria-labelledby="details-title">
+    <div class="details-inner">
+      <div class="details-head">
+        <div>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow-dot" aria-hidden="true"></span>The details</p>
+          <h2 id="details-title">Small object.<br><em>Big presence.</em></h2>
+        </div>
+        <p>Every part of Halo earns its place. A seamless fabric shell, a machined aluminium frame, and light that turns sound into something you can feel.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-top"><span class="feature-no">01</span><span class="feature-mark">360°</span></div>
+          <h3>Sound in the round</h3>
+          <p>Two full-range drivers and a passive radiator fill the room evenly, from any seat.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-top"><span class="feature-no">02</span><span class="feature-mark">12 h</span></div>
+          <h3>All-day play</h3>
+          <p>A full day of listening on one charge, with USB-C fast charging when you need it.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-top"><span class="feature-no">03</span><span class="feature-mark">halo</span></div>
+          <h3>Light that listens</h3>
+          <p>A soft LED halo breathes with your music, then dims to a gentle nightlight after dark.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs" id="specs" aria-labelledby="specs-title">
+    <div class="specs-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Tech specs</p>
+        <h2 class="specs-title" id="specs-title">Good numbers. <em>Small footprint.</em></h2>
+      </div>
+      <p class="specs-note">Halo · Portable wireless speaker</p>
+    </div>
+    <dl class="spec-grid">
+      <div class="spec-item"><dt>Drivers</dt><dd>2 × 45 mm full-range + passive radiator</dd></div>
+      <div class="spec-item"><dt>Playback</dt><dd>Up to 12 hours</dd></div>
+      <div class="spec-item"><dt>Wireless</dt><dd>Bluetooth 5.3 · 30 m range</dd></div>
+      <div class="spec-item"><dt>Charging</dt><dd>USB-C · 2.5 hours</dd></div>
+      <div class="spec-item"><dt>Size</dt><dd>Ø 108 mm × 134 mm</dd></div>
+      <div class="spec-item"><dt>Weight</dt><dd>680 g</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="40 13" transform="rotate(-52 12 12)"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+    halo
+  </span>
+  <p>Sound, in the round.</p>
+  <p>© 2026 Halo Audio</p>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('scene');
+const colorName = document.getElementById('color-name');
+const dragHintText = document.getElementById('drag-hint-text');
+const root = document.documentElement;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const FINISHES = {
+  chalk: { name: 'Chalk', fabric: 0xe6ddcd, metal: 0xb9a78d, sheen: 0xfff8ea, dot: '#e7decf', tint: '229 217 198' },
+  sage:  { name: 'Sage',  fabric: 0x879980, metal: 0x4d5c49, sheen: 0xcbdbc2, dot: '#8d9d82', tint: '169 187 164' },
+  clay:  { name: 'Clay',  fabric: 0xc26c4a, metal: 0x82432f, sheen: 0xf5bd9e, dot: '#c5714f', tint: '231 178 153' }
+};
+
+const goal = {
+  fabric: new THREE.Color(FINISHES.sage.fabric),
+  metal: new THREE.Color(FINISHES.sage.metal),
+  sheen: new THREE.Color(FINISHES.sage.sheen)
+};
+const shown = {
+  fabric: goal.fabric.clone(),
+  metal: goal.metal.clone(),
+  sheen: goal.sheen.clone()
+};
+let activeFinish = 'sage';
+
+function selectFinish(key, instant = false) {
+  const f = FINISHES[key];
+  if (!f) return;
+  activeFinish = key;
+  goal.fabric.set(f.fabric);
+  goal.metal.set(f.metal);
+  goal.sheen.set(f.sheen);
+  root.style.setProperty('--finish-dot', f.dot);
+  root.style.setProperty('--tint-rgb', f.tint);
+  if (instant) {
+    shown.fabric.copy(goal.fabric);
+    shown.metal.copy(goal.metal);
+    shown.sheen.copy(goal.sheen);
+  }
+  if (colorName.textContent !== f.name) {
+    colorName.textContent = f.name;
+    colorName.classList.remove('swap');
+    void colorName.offsetWidth;
+    colorName.classList.add('swap');
+  }
+  stage.setAttribute('aria-label', `Halo speaker in ${f.name}. Drag left or right to rotate, or use the left and right arrow keys.`);
+}
+
+selectFinish('sage', true);
+document.querySelectorAll('input[name="finish-option"]').forEach((input) => {
+  input.addEventListener('change', () => {
+    if (input.checked) selectFinish(input.value);
+  });
+});
+if (window.matchMedia('(pointer: coarse)').matches) dragHintText.textContent = 'Swipe to rotate';
+
+/* ---------- Procedural textures ---------- */
+function weaveCanvas(isBump) {
+  const size = 512, cells = 32, cell = size / cells;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = isBump ? '#3c3c3c' : '#b0a696';
+  ctx.fillRect(0, 0, size, size);
+  for (let j = 0; j < cells; j++) {
+    for (let i = 0; i < cells; i++) {
+      const warpTop = (i + j) % 2 === 0;
+      const x = i * cell, y = j * cell;
+      const variation = ((i * 7 + j * 13) % 5) / 4;
+      const g = warpTop
+        ? ctx.createLinearGradient(x, y, x + cell, y)
+        : ctx.createLinearGradient(x, y, x, y + cell);
+      if (isBump) {
+        g.addColorStop(0, '#565656');
+        g.addColorStop(.5, '#e2e2e2');
+        g.addColorStop(1, '#565656');
+      } else {
+        const edge = Math.round(184 + variation * 20);
+        const top = Math.round(232 + variation * 16);
+        g.addColorStop(0, `rgb(${edge}, ${edge - 6}, ${edge - 16})`);
+        g.addColorStop(.5, `rgb(${top}, ${top - 3}, ${top - 9})`);
+        g.addColorStop(1, `rgb(${edge + 8}, ${edge}, ${edge - 10})`);
+      }
+      ctx.fillStyle = g;
+      if (warpTop) ctx.fillRect(x + .35, y, cell - .7, cell);
+      else ctx.fillRect(x, y + .35, cell, cell - .7);
+    }
+  }
+  if (!isBump) {
+    const img = ctx.getImageData(0, 0, size, size);
+    const d = img.data;
+    for (let k = 0; k < d.length; k += 4) {
+      const n = (Math.random() - .5) * 12;
+      d[k] += n; d[k + 1] += n; d[k + 2] += n;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  return c;
+}
+
+function makeWeaveTexture(renderer, isBump) {
+  const tex = new THREE.CanvasTexture(weaveCanvas(isBump));
+  if (!isBump) tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(7.5, 3.3);
+  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return tex;
+}
+
+function makeContactShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(0, 0, 0, .68)');
+  g.addColorStop(.34, 'rgba(0, 0, 0, .42)');
+  g.addColorStop(.68, 'rgba(0, 0, 0, .1)');
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+
+function makeGlowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(255, 220, 170, 0)');
+  g.addColorStop(.36, 'rgba(255, 214, 158, .02)');
+  g.addColorStop(.54, 'rgba(255, 210, 152, .22)');
+  g.addColorStop(.64, 'rgba(255, 210, 148, .62)');
+  g.addColorStop(.74, 'rgba(255, 198, 130, .18)');
+  g.addColorStop(.9, 'rgba(255, 186, 118, .04)');
+  g.addColorStop(1, 'rgba(255, 186, 118, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/* ---------- Scene ---------- */
+function initScene() {
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (error) {
+    stage.classList.add('no-webgl');
+    return;
+  }
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.04;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  camera.position.set(0, 2.15, 7.1);
+  camera.lookAt(0, 0.02, 0);
+
+  // Soft studio environment for metal and glass reflections
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  const envTarget = pmrem.fromScene(envScene, 0.04);
+  scene.environment = envTarget.texture;
+  pmrem.dispose();
+
+  /* ---------- Lights ---------- */
+  scene.add(new THREE.HemisphereLight(0xfff4e4, 0x8b7a66, 0.85));
+
+  const key = new THREE.DirectionalLight(0xfff1de, 2.55);
+  key.position.set(4.4, 7, 5.4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 22;
+  key.shadow.camera.left = -3.6;
+  key.shadow.camera.right = 3.6;
+  key.shadow.camera.top = 3.6;
+  key.shadow.camera.bottom = -3.6;
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.025;
+  key.shadow.radius = 4;
+  key.target.position.set(0, 0.1, 0);
+  scene.add(key, key.target);
+
+  const fill = new THREE.DirectionalLight(0xdfe9ff, 0.55);
+  fill.position.set(-6, 2.2, 4);
+  scene.add(fill);
+
+  const rim = new THREE.DirectionalLight(0xffd3a2, 2.1);
+  rim.position.set(-3.8, 4.6, -5);
+  scene.add(rim);
+
+  const front = new THREE.DirectionalLight(0xffffff, 0.3);
+  front.position.set(1, 1, 6);
+  scene.add(front);
+
+  /* ---------- Materials ---------- */
+  const fabricMap = makeWeaveTexture(renderer, false);
+  const fabricBump = makeWeaveTexture(renderer, true);
+
+  const fabricMat = new THREE.MeshPhysicalMaterial({
+    map: fabricMap,
+    bumpMap: fabricBump,
+    bumpScale: 0.32,
+    color: shown.fabric.clone(),
+    roughness: 0.93,
+    metalness: 0,
+    sheen: 0.7,
+    sheenRoughness: 0.78,
+    sheenColor: shown.sheen.clone(),
+    envMapIntensity: 0.55
+  });
+
+  const metalMat = new THREE.MeshStandardMaterial({
+    color: shown.metal.clone(),
+    metalness: 0.94,
+    roughness: 0.24,
+    envMapIntensity: 1.15
+  });
+
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0x15130f,
+    metalness: 0.2,
+    roughness: 0.07,
+    clearcoat: 1,
+    clearcoatRoughness: 0.045,
+    envMapIntensity: 1.2
+  });
+
+  const darkMat = new THREE.MeshStandardMaterial({
+    color: 0x191713,
+    metalness: 0.25,
+    roughness: 0.55,
+    envMapIntensity: 0.7
+  });
+
+  /* ---------- Halo speaker model ---------- */
+  const speaker = new THREE.Group();
+  scene.add(speaker);
+
+  function addPart(geometry, material, x = 0, y = 0, z = 0) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    speaker.add(mesh);
+    return mesh;
+  }
+
+  // Fabric-wrapped body: a soft barrel profile built with a lathe
+  const profile = [];
+  const bodyBottom = -1.16, bodyTop = 1.06, profileSteps = 56;
+  for (let i = 0; i <= profileSteps; i++) {
+    const t = i / profileSteps;
+    const h = Math.abs(t * 2 - 1);
+    const y = bodyBottom + (bodyTop - bodyBottom) * t;
+    const r = 1.032 - 0.05 * Math.pow(h, 14);
+    profile.push(new THREE.Vector2(r, y));
+  }
+  const body = addPart(new THREE.LatheGeometry(profile, 160), fabricMat);
+  body.receiveShadow = true;
+
+  // Machined top and bottom frames
+  const topCollar = addPart(new THREE.CylinderGeometry(1.0, 1.016, 0.1, 128), metalMat, 0, 1.08, 0);
+  topCollar.receiveShadow = true;
+  const topTrim = addPart(new THREE.TorusGeometry(0.985, 0.023, 20, 160), metalMat, 0, 1.129, 0);
+  topTrim.rotation.x = Math.PI / 2;
+  const bottomCollar = addPart(new THREE.CylinderGeometry(1.006, 0.935, 0.14, 128), metalMat, 0, -1.175, 0);
+  const bottomTrim = addPart(new THREE.TorusGeometry(0.995, 0.021, 20, 160), metalMat, 0, -1.117, 0);
+  bottomTrim.rotation.x = Math.PI / 2;
+  addPart(new THREE.CylinderGeometry(0.79, 0.74, 0.055, 96), darkMat, 0, -1.27, 0);
+
+  // Glossy touch surface
+  addPart(new THREE.CylinderGeometry(0.945, 0.955, 0.036, 128), glassMat, 0, 1.146, 0);
+  addPart(new THREE.CylinderGeometry(0.15, 0.158, 0.018, 64), glassMat, 0, 1.171, 0);
+  const centerRim = addPart(new THREE.TorusGeometry(0.15, 0.006, 12, 80), metalMat, 0, 1.179, 0);
+  centerRim.rotation.x = Math.PI / 2;
+
+  // Three tiny control buttons around the centre
+  [90, 210, 330].forEach((deg) => {
+    const a = THREE.MathUtils.degToRad(deg);
+    addPart(new THREE.CylinderGeometry(0.032, 0.034, 0.012, 32), glassMat, Math.sin(a) * 0.4, 1.171, Math.cos(a) * 0.4);
+  });
+
+  // Light ring: warm core plus additive layers that read as glow
+  const glowDiscMat = new THREE.MeshBasicMaterial({
+    map: makeGlowTexture(), transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending, toneMapped: false
+  });
+  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(0.942, 96), glowDiscMat);
+  glowDisc.rotation.x = -Math.PI / 2;
+  glowDisc.position.y = 1.1655;
+  glowDisc.renderOrder = 1;
+  speaker.add(glowDisc);
+
+  const glowCoreMat = new THREE.MeshBasicMaterial({ color: 0xffe3b4, toneMapped: false });
+  const haloCore = addPart(new THREE.TorusGeometry(0.6, 0.019, 24, 160), glowCoreMat, 0, 1.168, 0);
+  haloCore.rotation.x = Math.PI / 2;
+  haloCore.castShadow = false;
+
+  const hazeMatA = new THREE.MeshBasicMaterial({
+    color: 0xffc57c, transparent: true, opacity: 0.3, depthWrite: false,
+    blending: THREE.AdditiveBlending, toneMapped: false
+  });
+  const hazeA = addPart(new THREE.TorusGeometry(0.6, 0.055, 16, 160), hazeMatA, 0, 1.168, 0);
+  hazeA.rotation.x = Math.PI / 2;
+  hazeA.castShadow = false;
+  hazeA.renderOrder = 2;
+
+  const hazeMatB = new THREE.MeshBasicMaterial({
+    color: 0xffb261, transparent: true, opacity: 0.12, depthWrite: false,
+    blending: THREE.AdditiveBlending, toneMapped: false
+  });
+  const hazeB = addPart(new THREE.TorusGeometry(0.6, 0.115, 12, 160), hazeMatB, 0, 1.168, 0);
+  hazeB.rotation.x = Math.PI / 2;
+  hazeB.castShadow = false;
+  hazeB.renderOrder = 3;
+
+  /* ---------- Ground shadows ---------- */
+  const shadowY = -1.221;
+  const shadowPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.ShadowMaterial({ color: 0x3a2a1a, opacity: 0.24 })
+  );
+  shadowPlane.rotation.x = -Math.PI / 2;
+  shadowPlane.position.y = shadowY;
+  shadowPlane.receiveShadow = true;
+  scene.add(shadowPlane);
+
+  const contactShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.5, 3.5),
+    new THREE.MeshBasicMaterial({ map: makeContactShadowTexture(), transparent: true, depthWrite: false, opacity: 0.5 })
+  );
+  contactShadow.rotation.x = -Math.PI / 2;
+  contactShadow.position.y = shadowY + 0.002;
+  contactShadow.renderOrder = 1;
+  scene.add(contactShadow);
+
+  const baseY = 0.08;
+  const startYaw = -0.58;
+  speaker.position.y = baseY;
+  speaker.rotation.y = startYaw;
+
+  /* ---------- Size and camera framing ---------- */
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const fit = Math.max(1, 0.82 / camera.aspect);
+    camera.position.set(0, 2.15 * fit, 7.1 * fit);
+    camera.lookAt(0, 0.02, 0);
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+  window.addEventListener('resize', resize);
+
+  /* ---------- Interaction: drag, inertia, keys ---------- */
+  let yaw = startYaw;
+  let velocity = 0;
+  let dragging = false;
+  let lastX = 0, lastTime = 0;
+  let lastTouch = performance.now();
+  const AUTO_SPEED = 0.24, IDLE_DELAY = 2600;
+
+  function markActive() {
+    stage.classList.add('is-active');
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastTime = performance.now();
+    velocity = 0;
+    stage.classList.add('is-dragging');
+    markActive();
+    try { stage.setPointerCapture(e.pointerId); } catch (error) { /* ignore */ }
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    const dt = Math.max((now - lastTime) / 1000, 0.001);
+    yaw += dx * 0.0085;
+    velocity = THREE.MathUtils.clamp((dx * 0.0085) / dt, -5, 5);
+    lastX = e.clientX;
+    lastTime = now;
+    lastTouch = now;
+    if (e.cancelable) e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    lastTouch = performance.now();
+    stage.classList.remove('is-dragging');
+    if (reducedMotion.matches) velocity = 0;
+    try { stage.releasePointerCapture(e.pointerId); } catch (error) { /* ignore */ }
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', (e) => {
+    dragging = false;
+    velocity = 0;
+    lastTouch = performance.now();
+    stage.classList.remove('is-dragging');
+    try { stage.releasePointerCapture(e.pointerId); } catch (error) { /* ignore */ }
+  });
+
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      yaw += dir * 0.24;
+      velocity = dir * (reducedMotion.matches ? 0 : 1.3);
+      lastTouch = performance.now();
+      markActive();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      yaw = startYaw;
+      velocity = 0;
+      lastTouch = performance.now();
+      markActive();
+    }
+  });
+
+  /* ---------- Render loop ---------- */
+  let lastFrame = performance.now();
+  let elapsed = 0;
+
+  function render(now) {
+    const dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
+    lastFrame = now;
+    elapsed += dt;
+    const calm = reducedMotion.matches;
+
+    if (!dragging) {
+      if (calm) {
+        velocity = 0;
+      } else {
+        yaw += velocity * dt;
+        velocity *= Math.exp(-3.2 * dt);
+        if (Math.abs(velocity) < 0.002) velocity = 0;
+        if (now - lastTouch > IDLE_DELAY) yaw += AUTO_SPEED * dt;
+      }
+    }
+    speaker.rotation.y = yaw;
+
+    // Gentle float and a matching soft contact shadow
+    const bob = calm ? 0 : Math.sin(elapsed * 1.15) * 0.022;
+    speaker.position.y = baseY + bob;
+    contactShadow.scale.setScalar(1 + bob * 1.8);
+    contactShadow.material.opacity = 0.5 - bob * 3.2;
+
+    // Ease the fabric and metal toward the selected finish
+    const k = 1 - Math.exp(-6.5 * dt);
+    shown.fabric.lerp(goal.fabric, k);
+    shown.metal.lerp(goal.metal, k);
+    shown.sheen.lerp(goal.sheen, k);
+    fabricMat.color.copy(shown.fabric);
+    fabricMat.sheenColor.copy(shown.sheen);
+    metalMat.color.copy(shown.metal);
+
+    // Soft breathing glow on the top ring
+    const breath = calm ? 0 : Math.sin(elapsed * 1.6) * 0.035;
+    hazeMatA.opacity = 0.3 + breath;
+    hazeMatB.opacity = 0.12 + breath * 0.45;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame((now) => {
+    lastFrame = now;
+    stage.classList.add('is-ready');
+    render(now);
+  });
+}
+
+initScene();
+</script>
+</body>
+</html>
