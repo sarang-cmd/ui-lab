@@ -1,0 +1,17 @@
+{
+  "slug": "kopi-sore",
+  "title": "Kopi Sore - coffee shop site",
+  "blurb": "A warm single-page site for a Jakarta specialty coffee shop and small-batch roastery.",
+  "category": "Landing page",
+  "prompt": "Build a website for 'Kopi Sore', a specialty coffee shop and roastery in Jakarta. Sections: navigation, hero, our story, menu highlights (6 items with prices), the roastery, location and opening hours, Instagram gallery, footer. Write all the copy yourself. Build it as a single responsive page with HTML, CSS and vanilla JavaScript. Use placeholder images where needed.",
+  "process": [
+    "Built a warm editorial landing page with a cream, espresso, ochre, and olive palette, Fraunces display type, and DM Sans body copy.",
+    "Wrote all copy and added local placeholder photos for the hero, story, menu feature, roastery, and six gallery tiles.",
+    "Added menu category filters, live Jakarta open/closed status, today's hours highlight, next roast day, and a Jakarta clock.",
+    "Drew an illustrated SVG map and added a sticky header with scrollspy, a mobile menu, and scroll-reveal animations.",
+    "Checked layouts from 320px to 1920px, fixed a mobile overflow issue, and added reduced-motion support."
+  ],
+  "tags": ["coffee", "landing page", "jakarta"],
+  "builtWith": "plain HTML/CSS/JS",
+  "sourceUrl": ""
+}

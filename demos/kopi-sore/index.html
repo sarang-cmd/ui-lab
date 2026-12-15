@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Sore — Specialty Coffee &amp; Roastery in Jakarta</title>
+  <meta name="description" content="Kopi Sore is a specialty coffee shop and small-batch roastery in Senopati, Jakarta. Slow coffee, Indonesian beans, and a seat by the window for the afternoon.">
+  <meta name="theme-color" content="#1E140E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E140E'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23DFA04A'/%3E%3Cg stroke='%23DFA04A' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M32 7v6M32 51v6M7 32h6M51 32h6M14.3 14.3l4.2 4.2M45.5 45.5l4.2 4.2M49.7 14.3l-4.2 4.2M18.5 45.5l-4.2 4.2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header__inner">
+      <a class="brand" href="#top" aria-label="Kopi Sore — back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 3v4.5M20 32.5V37M3 20h4.5M32.5 20H37M8 8l3.2 3.2M28.8 28.8L32 32M32 8l-3.2 3.2M11.2 28.8L8 32"/>
+          </g>
+        </svg>
+        <span class="brand__word">Kopi <em>Sore</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#story" data-nav-link>Our story</a>
+        <a href="#menu" data-nav-link>Menu</a>
+        <a href="#roastery" data-nav-link>Roastery</a>
+        <a href="#visit" data-nav-link>Visit</a>
+        <a href="#gallery" data-nav-link>Gallery</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--primary btn--small header__cta" href="#visit">
+          Visit us
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#story"><span>01</span>Our story</a>
+      <a href="#menu"><span>02</span>Menu highlights</a>
+      <a href="#roastery"><span>03</span>The roastery</a>
+      <a href="#visit"><span>04</span>Visit us</a>
+      <a href="#gallery"><span>05</span>Gallery</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <div>
+        <span class="meta-label">Find us</span>
+        <p>Jl. Senopati Raya No. 27, Kebayoran Baru, Jakarta Selatan</p>
+      </div>
+      <div>
+        <span class="meta-label">Say hello</span>
+        <p><a href="mailto:hello@kopisore.id">hello@kopisore.id</a></p>
+      </div>
+      <a class="btn btn--primary" href="#visit">Plan your visit</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="wrap hero__grid">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <svg class="icon icon--sun" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+              <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M20 3v4.5M20 32.5V37M3 20h4.5M32.5 20H37M8 8l3.2 3.2M28.8 28.8L32 32M32 8l-3.2 3.2M11.2 28.8L8 32"/>
+              </g>
+            </svg>
+            Specialty coffee &amp; roastery <span aria-hidden="true">·</span> Jakarta
+          </p>
+
+          <h1 class="hero__title" id="heroTitle">Slow coffee <br>for the <br><em>golden hour.</em></h1>
+
+          <p class="hero__lead">Kopi Sore is a small-batch roastery and coffee bar in Senopati. We roast Indonesian beans with care, brew them slowly, and keep a seat by the window for the afternoon.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--down" href="#menu">
+              Explore the menu
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="link-underline" href="#visit">
+              Find our coffee bar
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="hero__meta-item">
+              <span class="meta-label">Where</span>
+              <span class="hero__meta-value">Senopati, South Jakarta</span>
+            </div>
+            <div class="hero__meta-item hero__status" id="heroStatus" role="status" aria-live="polite">
+              <span class="meta-label">Today</span>
+              <span class="hero__meta-value"><span class="status-dot" aria-hidden="true"></span><span id="heroStatusText">Open today · 07:30–22:00</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__sun" aria-hidden="true"></div>
+
+          <figure class="hero__frame">
+            <img src="images/hero.jpg" alt="A glass of iced coffee on a sunlit table, with soft leaf shadows across it" width="1100" height="1400" fetchpriority="high">
+          </figure>
+
+          <div class="stamp" aria-hidden="true">
+            <svg class="stamp__ring" viewBox="0 0 200 200">
+              <defs>
+                <path id="stampCircle" d="M 100,100 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0"/>
+              </defs>
+              <text class="stamp__text"><textPath href="#stampCircle" startOffset="0">ROASTED IN SMALL BATCHES · EVERY TUESDAY &amp; FRIDAY · JAKARTA · </textPath></text>
+            </svg>
+            <svg class="stamp__core" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="7" fill="currentColor"/>
+              <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M20 4v4.5M20 31.5V36M4 20h4.5M31.5 20H36M8.7 8.7l3.2 3.2M28.1 28.1l3.2 3.2M31.3 8.7l-3.2 3.2M11.9 28.1l-3.2 3.2"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero__card">
+            <span class="hero__card-label">No. 01 — The house pour</span>
+            <strong class="hero__card-name">Es Kopi Sore</strong>
+            <span class="hero__card-note">Gula aren · sea salt · double ristretto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap hero__foot">
+        <a class="scroll-cue" href="#story">
+          <span class="scroll-cue__track" aria-hidden="true"><span></span></span>
+          Scroll slow
+        </a>
+        <span class="hero__foot-note">Small-batch roastery <span aria-hidden="true">·</span> Senopati, Jakarta</span>
+      </div>
+    </section>
+
+    <!-- ============================== MARQUEE ============================== -->
+    <div class="marquee" aria-label="Kopi Sore highlights">
+      <div class="marquee__inner">
+        <div class="marquee__group">
+          <span>Small-batch roasted in Jakarta <svg class="icon icon--sun" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+          <span>100% Indonesian beans <svg class="icon icon--sun" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+          <span>Roast days: Tuesday &amp; Friday <svg class="icon icon--sun" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+          <span>Slow mornings, long afternoons <svg class="icon icon--sun" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Small-batch roasted in Jakarta <svg class="icon icon--sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+          <span>100% Indonesian beans <svg class="icon icon--sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+          <span>Roast days: Tuesday &amp; Friday <svg class="icon icon--sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+          <span>Slow mornings, long afternoons <svg class="icon icon--sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></g></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== OUR STORY ============================== -->
+    <section class="story section" id="story" aria-labelledby="storyTitle">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <span class="section-tag"><span class="section-tag__no">01</span>Our story</span>
+          <span class="section-top__aside">Senopati, Jakarta · Since 2019</span>
+        </div>
+
+        <div class="story__grid">
+          <div class="story__visual reveal">
+            <figure class="story__img-main">
+              <img src="images/story-main.jpg" alt="A barista pouring steamed milk into a cup of coffee" width="1000" height="1250" loading="lazy">
+            </figure>
+            <figure class="story__img-detail">
+              <img src="images/story-detail.jpg" alt="Freshly roasted coffee beans in close-up" width="700" height="700" loading="lazy">
+            </figure>
+            <div class="story__seal" aria-hidden="true">
+              <span>Small batch</span>
+              <strong>Est. 2019</strong>
+              <span>Jakarta</span>
+            </div>
+          </div>
+
+          <div class="story__copy">
+            <h2 class="display section-title reveal" id="storyTitle">A small roastery with a soft spot for the <em>afternoon.</em></h2>
+
+            <div class="story__text reveal">
+              <p class="lead">Kopi Sore means “afternoon coffee.” It started in 2019 with a secondhand 3-kilo roaster, a folding table on Jalan Senopati, and a simple hunch: Jakarta could use a place where nobody is in a hurry.</p>
+              <p>Today we roast twice a week and brew every cup to order. Our beans come from farmers we know by name in Gayo, Toraja, and Kintamani. We pay well above the market rate, roast in small batches, and rest each lot until it tastes like the best version of itself.</p>
+              <p>Come for the coffee. Stay for the light through the windows at four o’clock.</p>
+            </div>
+
+            <blockquote class="story__quote reveal">
+              “Good coffee does not need to shout. It just needs to be made with care.”
+              <cite>— Raka &amp; Nadia, founders</cite>
+            </blockquote>
+
+            <dl class="story__stats reveal">
+              <div>
+                <dt>2019</dt>
+                <dd>First cup poured</dd>
+              </div>
+              <div>
+                <dt>3</dt>
+                <dd>Indonesian growing regions</dd>
+              </div>
+              <div>
+                <dt>2×</dt>
+                <dd>Fresh roast days each week</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MENU HIGHLIGHTS ============================== -->
+    <section class="menu section on-dark" id="menu" aria-labelledby="menuTitle">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <span class="section-tag"><span class="section-tag__no">02</span>Menu highlights</span>
+          <span class="section-top__aside">Prices in IDR · Tax included</span>
+        </div>
+
+        <div class="menu__head">
+          <h2 class="display section-title reveal" id="menuTitle">Six good reasons to stay a little <em>longer.</em></h2>
+          <p class="menu__intro reveal">Six things we make every day, from the house pour to a warm plate of toast. Everything is made to order, so take your time.</p>
+        </div>
+
+        <div class="menu__grid">
+          <aside class="menu__feature reveal" aria-label="House favourite: Es Kopi Sore">
+            <figure class="menu__feature-media">
+              <img src="images/menu-feature.jpg" alt="Es Kopi Sore: iced coffee with swirling milk and palm sugar on a dark wooden table" width="880" height="1184" loading="lazy">
+            </figure>
+            <div class="menu__feature-caption">
+              <div class="menu__feature-row">
+                <span class="menu__feature-label">The house pour</span>
+                <span class="menu__feature-price">Rp 38.000</span>
+              </div>
+              <h3 class="menu__feature-name">Es Kopi Sore</h3>
+              <p>Double ristretto, gula aren, fresh milk, and a pinch of sea salt. Shaken hard over ice.</p>
+            </div>
+          </aside>
+
+          <div class="menu__main">
+            <div class="menu__toolbar reveal">
+              <div class="filters" role="group" aria-label="Filter menu highlights">
+                <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>06</span></button>
+                <button class="filter" type="button" data-filter="coffee" aria-pressed="false">Coffee <span>04</span></button>
+                <button class="filter" type="button" data-filter="not-coffee" aria-pressed="false">Not coffee <span>01</span></button>
+                <button class="filter" type="button" data-filter="bites" aria-pressed="false">Bites <span>01</span></button>
+              </div>
+              <p class="menu__count" id="menuCount" role="status" aria-live="polite">Showing 6 of 6</p>
+            </div>
+
+            <ol class="menu-list" id="menuList">
+              <li class="menu-item reveal" data-category="coffee">
+                <div class="menu-item__head">
+                  <span class="menu-item__no" aria-hidden="true">01</span>
+                  <h3 class="menu-item__name">Es Kopi Sore <span class="tag">House favourite</span></h3>
+                  <span class="menu-item__leader" aria-hidden="true"></span>
+                  <span class="menu-item__price">Rp 38.000</span>
+                </div>
+                <p class="menu-item__desc">Double ristretto, gula aren (palm sugar), fresh milk, and a pinch of sea salt. Shaken hard over ice.</p>
+              </li>
+
+              <li class="menu-item reveal" data-category="coffee">
+                <div class="menu-item__head">
+                  <span class="menu-item__no" aria-hidden="true">02</span>
+                  <h3 class="menu-item__name">Pandan Latte</h3>
+                  <span class="menu-item__leader" aria-hidden="true"></span>
+                  <span class="menu-item__price">Rp 42.000</span>
+                </div>
+                <p class="menu-item__desc">Silky espresso, steamed milk, and our house pandan-leaf syrup. Gentle, fragrant, quietly sweet. Hot or iced.</p>
+              </li>
+
+              <li class="menu-item reveal" data-category="coffee">
+                <div class="menu-item__head">
+                  <span class="menu-item__no" aria-hidden="true">03</span>
+                  <h3 class="menu-item__name">Gayo Highlands V60 <span class="tag">Single origin</span></h3>
+                  <span class="menu-item__leader" aria-hidden="true"></span>
+                  <span class="menu-item__price">Rp 45.000</span>
+                </div>
+                <p class="menu-item__desc">Single-origin beans from Aceh, brewed by the cup. Notes of cocoa nib, citrus blossom, and brown sugar.</p>
+              </li>
+
+              <li class="menu-item reveal" data-category="coffee">
+                <div class="menu-item__head">
+                  <span class="menu-item__no" aria-hidden="true">04</span>
+                  <h3 class="menu-item__name">Palm Sugar Cold Brew</h3>
+                  <span class="menu-item__leader" aria-hidden="true"></span>
+                  <span class="menu-item__price">Rp 40.000</span>
+                </div>
+                <p class="menu-item__desc">Steeped for 18 hours, then finished with gula aren and a twist of orange peel. Smooth, bright, and easy to drink.</p>
+              </li>
+
+              <li class="menu-item reveal" data-category="not-coffee">
+                <div class="menu-item__head">
+                  <span class="menu-item__no" aria-hidden="true">05</span>
+                  <h3 class="menu-item__name">Cokelat Sore <span class="tag">No coffee</span></h3>
+                  <span class="menu-item__leader" aria-hidden="true"></span>
+                  <span class="menu-item__price">Rp 42.000</span>
+                </div>
+                <p class="menu-item__desc">Seventy percent Javanese dark chocolate, steamed milk, and a pinch of sea salt. All comfort, no caffeine.</p>
+              </li>
+
+              <li class="menu-item reveal" data-category="bites">
+                <div class="menu-item__head">
+                  <span class="menu-item__no" aria-hidden="true">06</span>
+                  <h3 class="menu-item__name">Roti Bakar Kaya</h3>
+                  <span class="menu-item__leader" aria-hidden="true"></span>
+                  <span class="menu-item__price">Rp 32.000</span>
+                </div>
+                <p class="menu-item__desc">Thick-cut milk bread toasted to order, with pandan-coconut kaya and a generous swipe of cultured butter.</p>
+              </li>
+            </ol>
+
+            <p class="menu__note reveal">Oat, almond, or coconut milk <span aria-hidden="true">+</span> Rp 8.000. Ask our barista about today’s single origin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== THE ROASTERY ============================== -->
+    <section class="roastery section on-dark" id="roastery" aria-labelledby="roasteryTitle">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <span class="section-tag"><span class="section-tag__no">03</span>The roastery</span>
+          <span class="section-top__aside">12-kilo batches · Tuesday &amp; Friday</span>
+        </div>
+
+        <div class="roastery__grid">
+          <div class="roastery__copy">
+            <h2 class="display section-title reveal" id="roasteryTitle">Roasted slowly. <br><em>Twice a week.</em></h2>
+            <p class="lead roastery__lead reveal">Behind the bar sits Senja, our 12-kilo drum roaster. Every Tuesday and Friday, she turns small lots of Indonesian beans into something worth waiting for.</p>
+
+            <div class="steps reveal">
+              <div class="step">
+                <span class="step__no" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="step__title">Source</h3>
+                  <p>We buy directly from farmers in Gayo, Toraja, and Kintamani. For lots we love, we pay well above the market rate.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__no" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="step__title">Roast</h3>
+                  <p>Small 12-kilo batches, profiled bean by bean. Light enough for sweetness, developed enough for body.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__no" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="step__title">Rest</h3>
+                  <p>Every lot rests for 7–10 days. The flavours settle, the sweetness opens up, and the coffee gets easier to love.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__no" aria-hidden="true">04</span>
+                <div>
+                  <h3 class="step__title">Cup</h3>
+                  <p>We cup every roast the next morning. If it does not sing, it does not leave the roastery.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roastery__visual reveal">
+            <figure class="roastery__img">
+              <img src="images/roastery.jpg" alt="Freshly roasted coffee beans falling from the drum roaster into the cooling tray" width="1100" height="1400" loading="lazy">
+            </figure>
+            <div class="roastery__card">
+              <span class="roastery__card-kicker">Next roast day</span>
+              <strong class="roastery__card-day" id="nextRoast">Tuesday</strong>
+              <span class="roastery__card-meta">Fresh lots leave the roastery within two days.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="roastery__strip reveal">
+          <div>
+            <span class="roastery__strip-label">Roast days</span>
+            <span class="roastery__strip-value">Tuesday &amp; Friday · 09:00–16:00 WIB</span>
+          </div>
+          <div>
+            <span class="roastery__strip-label">Rest period</span>
+            <span class="roastery__strip-value">7–10 days before brewing</span>
+          </div>
+          <div>
+            <span class="roastery__strip-label">Wholesale &amp; beans</span>
+            <span class="roastery__strip-value"><a href="mailto:hello@kopisore.id">hello@kopisore.id</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== VISIT ============================== -->
+    <section class="visit section" id="visit" aria-labelledby="visitTitle">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <span class="section-tag"><span class="section-tag__no">04</span>Visit us</span>
+          <span class="section-top__aside">Kebayoran Baru, South Jakarta</span>
+        </div>
+
+        <div class="visit__grid">
+          <div class="visit__info">
+            <h2 class="display section-title reveal" id="visitTitle">Find us where the afternoon <em>lingers.</em></h2>
+            <p class="lead visit__lead reveal">Tucked on Jalan Senopati Raya, a short ride from MRT Blok M. Look for the cream awning, the rattan chairs, and the smell of fresh roast.</p>
+
+            <div class="visit__address reveal">
+              <span class="meta-label">Address</span>
+              <address>Kopi Sore<br>Jl. Senopati Raya No. 27<br>Kebayoran Baru, Jakarta Selatan 12190</address>
+            </div>
+
+            <div class="hours reveal">
+              <div class="hours__head">
+                <span class="meta-label">Opening hours</span>
+                <span class="status-pill" id="hoursStatus" role="status" aria-live="polite">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="hoursStatusText">Open now</span>
+                </span>
+              </div>
+              <ul class="hours__list" id="hoursList">
+                <li data-days="1,2,3,4">
+                  <span class="hours__day">Monday – Thursday <span class="today-flag" hidden>Today</span></span>
+                  <span class="hours__time">07:30 – 22:00</span>
+                </li>
+                <li data-days="5,6">
+                  <span class="hours__day">Friday – Saturday <span class="today-flag" hidden>Today</span></span>
+                  <span class="hours__time">07:30 – 23:30</span>
+                </li>
+                <li data-days="0">
+                  <span class="hours__day">Sunday <span class="today-flag" hidden>Today</span></span>
+                  <span class="hours__time">08:00 – 22:00</span>
+                </li>
+              </ul>
+              <p class="hours__note">Kitchen closes 30 minutes before we do. Walk-ins are always welcome.</p>
+            </div>
+
+            <div class="visit__actions reveal">
+              <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Senopati%20Raya%20No.%2027%2C%20Kebayoran%20Baru%2C%20Jakarta%20Selatan" target="_blank" rel="noopener">
+                Get directions
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="link-underline" href="mailto:hello@kopisore.id">hello@kopisore.id</a>
+            </div>
+          </div>
+
+          <div class="visit__map reveal">
+            <div class="map" role="group" aria-label="Illustrated map of Kopi Sore at Jl. Senopati Raya No. 27, Kebayoran Baru">
+              <svg class="map__canvas" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="640" fill="#E8D5B6"/>
+
+                <g transform="rotate(-9 320 320)">
+                  <!-- street gaps show through as the base colour -->
+                  <rect x="-100" y="-110" width="860" height="860" fill="#FAF3E6"/>
+
+                  <!-- row of blocks -->
+                  <rect x="-84" y="-84" width="250" height="152" rx="10" fill="#DEC9A8"/>
+                  <rect x="190" y="-84" width="146" height="152" rx="10" fill="#D8C19E"/>
+                  <rect x="360" y="-84" width="150" height="152" rx="10" fill="#AAB28F"/>
+                  <rect x="534" y="-84" width="190" height="152" rx="10" fill="#D8C19E"/>
+
+                  <!-- trees in the little park -->
+                  <g fill="#7E8968">
+                    <circle cx="392" cy="-42" r="11"/>
+                    <circle cx="420" cy="-10" r="8"/>
+                    <circle cx="450" cy="-50" r="14"/>
+                    <circle cx="478" cy="-14" r="9"/>
+                    <circle cx="438" cy="34" r="10"/>
+                  </g>
+
+                  <rect x="-84" y="94" width="250" height="118" rx="10" fill="#D8C19E"/>
+                  <rect x="190" y="94" width="146" height="118" rx="10" fill="#E0CBA9"/>
+                  <rect x="360" y="94" width="150" height="118" rx="10" fill="#D4BC98"/>
+                  <rect x="534" y="94" width="190" height="118" rx="10" fill="#DEC9A8"/>
+
+                  <rect x="-84" y="238" width="250" height="118" rx="10" fill="#E0CBA9"/>
+                  <rect x="190" y="238" width="146" height="118" rx="10" fill="#D8C19E"/>
+                  <rect x="360" y="238" width="150" height="118" rx="10" fill="#DEC9A8"/>
+                  <rect x="534" y="238" width="190" height="118" rx="10" fill="#D2B995"/>
+
+                  <rect x="-84" y="382" width="250" height="118" rx="10" fill="#D4BC98"/>
+                  <rect x="190" y="382" width="146" height="118" rx="10" fill="#DEC9A8"/>
+                  <rect x="360" y="382" width="150" height="118" rx="10" fill="#D8C19E"/>
+                  <rect x="534" y="382" width="190" height="118" rx="10" fill="#E0CBA9"/>
+
+                  <rect x="-84" y="526" width="250" height="190" rx="10" fill="#D8C19E"/>
+                  <rect x="190" y="526" width="146" height="190" rx="10" fill="#D4BC98"/>
+                  <rect x="360" y="526" width="150" height="190" rx="10" fill="#E0CBA9"/>
+                  <rect x="534" y="526" width="190" height="190" rx="10" fill="#D4BC98"/>
+
+                  <!-- secondary street names, aligned to the block grid -->
+                  <g font-size="10" font-weight="600" letter-spacing="2.2" fill="#816D59">
+                    <text x="538" y="231">JL. SURYO</text>
+                    <text x="430" y="519">JL. GUNAWARMAN</text>
+                  </g>
+                </g>
+
+                <!-- main avenue -->
+                <path d="M-40 540 L 700 236" fill="none" stroke="#CDB693" stroke-width="52" stroke-linecap="round"/>
+                <path d="M-40 540 L 700 236" fill="none" stroke="#FBF5EA" stroke-width="42" stroke-linecap="round"/>
+                <path id="senopatiRoad" d="M-40 540 L 700 236" fill="none" stroke="none"/>
+                <text font-size="11" font-weight="600" letter-spacing="2.4" fill="#7D6854">
+                  <textPath href="#senopatiRoad" startOffset="56%">JL. SENOPATI RAYA</textPath>
+                </text>
+              </svg>
+
+              <div class="map__card">
+                <span class="map__card-kicker">You’ll find us here</span>
+                <strong class="map__card-name">Kopi Sore</strong>
+                <span class="map__card-address">Jl. Senopati Raya No. 27</span>
+              </div>
+
+              <div class="map__pin" aria-hidden="true">
+                <span class="map__pin-pulse"></span>
+                <span class="map__pin-core">
+                  <svg viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+                    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M31.3 8.7l-3.5 3.5M12.2 27.8l-3.5 3.5"/>
+                    </g>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="map__compass" aria-hidden="true">
+                <span>N</span>
+                <svg viewBox="0 0 24 24"><path d="M12 3l4.2 15.2L12 15.5l-4.2 2.7z" fill="currentColor"/></svg>
+              </div>
+
+              <div class="map__chip">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 11h14M8.5 21l2-3M15.5 21l-2-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.8" cy="14.3" r="1" fill="currentColor"/><circle cx="15.2" cy="14.3" r="1" fill="currentColor"/></svg>
+                About 5 minutes by car from MRT Blok M
+              </div>
+
+              <div class="map__scale" aria-hidden="true">
+                <span class="map__scale-bar"></span>
+                <span>200 m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GALLERY ============================== -->
+    <section class="gallery section" id="gallery" aria-labelledby="galleryTitle">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <span class="section-tag"><span class="section-tag__no">05</span>On Instagram</span>
+          <span class="section-top__aside">@kopisore.jkt</span>
+        </div>
+
+        <div class="gallery__head">
+          <h2 class="display section-title reveal" id="galleryTitle">Afternoon, as seen by <em>you.</em></h2>
+          <div class="gallery__head-side reveal">
+            <p>Little moments from the bar, the roastery, and the walk home. Tag <strong>@kopisore.jkt</strong> and we might pour you the next one on the house.</p>
+            <a class="btn btn--outline" href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener">
+              Follow @kopisore.jkt
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <ul class="gallery__tiles">
+          <li class="tile reveal">
+            <a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener" aria-label="View on Instagram: A proper flat white at 3:14 pm">
+              <img src="images/gallery-1.jpg" alt="A flat white with leaf latte art in a white cup on dark wood" width="800" height="800" loading="lazy">
+              <span class="tile__overlay">
+                <span class="tile__likes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10.2 2 5.9A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 6 1.7c0 4.3-6 7.6-6 7.6z" fill="currentColor"/></svg>1,284</span>
+                <span class="tile__caption">A proper flat white, 3:14 pm.</span>
+              </span>
+            </a>
+          </li>
+          <li class="tile reveal" style="--delay: 70ms">
+            <a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener" aria-label="View on Instagram: The bar before the afternoon rush">
+              <img src="images/gallery-2.jpg" alt="The coffee bar at Kopi Sore with warm hanging lights and shelves of cups" width="800" height="800" loading="lazy">
+              <span class="tile__overlay">
+                <span class="tile__likes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10.2 2 5.9A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 6 1.7c0 4.3-6 7.6-6 7.6z" fill="currentColor"/></svg>962</span>
+                <span class="tile__caption">The bar before the afternoon rush.</span>
+              </span>
+            </a>
+          </li>
+          <li class="tile reveal" style="--delay: 140ms">
+            <a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener" aria-label="View on Instagram: Weekend toast, extra kaya">
+              <img src="images/gallery-3.jpg" alt="Golden toast stacked with banana and berries on a dark plate" width="800" height="800" loading="lazy">
+              <span class="tile__overlay">
+                <span class="tile__likes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10.2 2 5.9A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 6 1.7c0 4.3-6 7.6-6 7.6z" fill="currentColor"/></svg>1,105</span>
+                <span class="tile__caption">Weekend toast, extra kaya.</span>
+              </span>
+            </a>
+          </li>
+          <li class="tile reveal">
+            <a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener" aria-label="View on Instagram: Gayo Highlands, brewed slow">
+              <img src="images/gallery-4.jpg" alt="Hot water being poured from a kettle into a pour-over dripper" width="800" height="800" loading="lazy">
+              <span class="tile__overlay">
+                <span class="tile__likes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10.2 2 5.9A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 6 1.7c0 4.3-6 7.6-6 7.6z" fill="currentColor"/></svg>1,543</span>
+                <span class="tile__caption">Gayo Highlands, brewed slow.</span>
+              </span>
+            </a>
+          </li>
+          <li class="tile reveal" style="--delay: 70ms">
+            <a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener" aria-label="View on Instagram: Iced coffee weather, rain or shine">
+              <img src="images/gallery-5.jpg" alt="A tall glass of iced coffee with milk swirling through it" width="800" height="800" loading="lazy">
+              <span class="tile__overlay">
+                <span class="tile__likes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10.2 2 5.9A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 6 1.7c0 4.3-6 7.6-6 7.6z" fill="currentColor"/></svg>1,876</span>
+                <span class="tile__caption">Iced coffee weather, rain or shine.</span>
+              </span>
+            </a>
+          </li>
+          <li class="tile reveal" style="--delay: 140ms">
+            <a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener" aria-label="View on Instagram: Three flat whites and one good afternoon">
+              <img src="images/gallery-6.jpg" alt="Three friends holding their coffees together for a toast" width="800" height="800" loading="lazy">
+              <span class="tile__overlay">
+                <span class="tile__likes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10.2 2 5.9A3.2 3.2 0 0 1 8 4.2a3.2 3.2 0 0 1 6 1.7c0 4.3-6 7.6-6 7.6z" fill="currentColor"/></svg>2,021</span>
+                <span class="tile__caption">Three flat whites, one good afternoon.</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer" aria-labelledby="footerTitle">
+    <div class="wrap">
+      <div class="footer__top">
+        <h2 class="footer__headline display reveal" id="footerTitle">See you this <em>afternoon.</em></h2>
+        <a class="btn btn--ochre reveal" href="#visit">
+          Plan your visit
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#top" aria-label="Kopi Sore — back to top">
+            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+              <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M20 3v4.5M20 32.5V37M3 20h4.5M32.5 20H37M8 8l3.2 3.2M28.8 28.8L32 32M32 8l-3.2 3.2M11.2 28.8L8 32"/>
+              </g>
+            </svg>
+            <span class="brand__word">Kopi <em>Sore</em></span>
+          </a>
+          <p>Specialty coffee and small-batch roastery in Senopati, Jakarta. Roasted with patience since 2019.</p>
+          <p class="footer__clock"><span class="status-dot" aria-hidden="true"></span>Jakarta time — <span id="jakartaClock">16:42 WIB</span></p>
+        </div>
+
+        <div class="footer__col">
+          <h3>Visit</h3>
+          <address>Jl. Senopati Raya No. 27<br>Kebayoran Baru<br>Jakarta Selatan 12190</address>
+          <a href="mailto:hello@kopisore.id">hello@kopisore.id</a>
+        </div>
+
+        <div class="footer__col">
+          <h3>Hours</h3>
+          <ul class="footer__hours">
+            <li><span>Mon – Thu</span><span>07:30 – 22:00</span></li>
+            <li><span>Fri – Sat</span><span>07:30 – 23:30</span></li>
+            <li><span>Sunday</span><span>08:00 – 22:00</span></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3>Explore</h3>
+          <ul class="footer__links">
+            <li><a href="#story">Our story</a></li>
+            <li><a href="#menu">Menu highlights</a></li>
+            <li><a href="#roastery">The roastery</a></li>
+            <li><a href="#visit">Visit us</a></li>
+            <li><a href="https://www.instagram.com/kopisore.jkt/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Kopi Sore. All rights reserved.</span>
+        <span class="footer__bottom-mid">Made slowly in Jakarta.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
