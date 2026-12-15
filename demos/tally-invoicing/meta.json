@@ -1,0 +1,18 @@
+{
+  "slug": "tally-invoicing",
+  "title": "Tally - invoicing app landing page",
+  "blurb": "Landing page for Tally, an invoicing app that helps freelancers send invoices and get paid on time.",
+  "category": "Landing page",
+  "prompt": "Build a landing page for Tally, an invoicing app for freelancers. Include a hero, three features, two pricing plans, and a footer. Put everything in one index.html file and use Tailwind CSS from the CDN.",
+  "process": [
+    "Set a warm cream, deep green and lime palette with Bricolage Grotesque headlines, DM Sans body copy and italic Instrument Serif accents.",
+    "Built the hero with a layered CSS/SVG invoice mockup, floating payment and reminder cards, and copy written for freelancers.",
+    "Wrote three feature cards for invoicing, automatic reminders and payments, each with a small HTML/CSS illustration.",
+    "Added two pricing plans, Solo at $12 and Studio at $29, with a \"Most popular\" badge and placeholder email buttons.",
+    "Checked layouts from 360px to 1440px, fixed overlapping cards, and added reduced-motion support.",
+    "Compiled Tailwind to local CSS and self-hosted the WOFF2 fonts so the page runs from any static folder."
+  ],
+  "tags": ["invoicing", "saas", "landing page"],
+  "builtWith": "plain HTML/CSS/JS",
+  "sourceUrl": ""
+}
