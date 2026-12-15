@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loop — Subscription analytics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c9f27a'/%3E%3Cpath d='M9 8v13a4 4 0 0 0 4 4h10' fill='none' stroke='%2312231c' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='21.5' cy='10' r='3' fill='%2312231c'/%3E%3C/svg%3E" />
+  <meta name="description" content="Loop is a clear, fast dashboard for subscription revenue, churn, and customer activity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      background-color: #f4f5f1;
+      background-image: radial-gradient(1000px 460px at 92% -12%, rgba(201,242,122,.20), transparent 62%), radial-gradient(900px 440px at 12% 0%, rgba(255,255,255,.9), transparent 58%);
+      background-attachment: fixed;
+    }
+    .sidebar-bg {
+      background-color: #0f1f18;
+      background-image: radial-gradient(420px 320px at 0% 0%, rgba(201,242,122,.10), transparent 70%), linear-gradient(180deg, #10231b 0%, #0b1813 100%);
+    }
+    .nav-link { position: relative; display: flex; align-items: center; gap: .75rem; border-radius: .8rem; padding: .64rem .75rem .64rem 1rem; font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.62); transition: background-color .18s ease, color .18s ease; }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,.05); }
+    .nav-link:focus-visible { outline: 2px solid #c9f27a; outline-offset: 2px; }
+    .nav-link .nav-indicator { position: absolute; left: 0; top: 50%; height: 1.25rem; width: 3px; border-radius: 0 999px 999px 0; background: #c9f27a; opacity: 0; transform: translateY(-50%); transition: opacity .18s ease; }
+    .nav-link.is-active { color: #fff; background: rgba(255,255,255,.09); font-weight: 600; }
+    .nav-link.is-active .nav-indicator { opacity: 1; }
+    .range-btn { border-radius: 999px; padding: .34rem .72rem; font-size: .75rem; font-weight: 600; color: #7a847d; transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
+    .range-btn:hover { color: #18241d; }
+    .range-btn:focus-visible { outline: 2px solid #2a8a5b; outline-offset: 2px; }
+    .range-btn.is-active { background: #12241c; color: #fff; box-shadow: 0 1px 3px rgba(15,31,24,.22); }
+    .chart-tooltip { position: absolute; z-index: 20; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, calc(-100% - 14px)); transition: opacity .12s ease; }
+    .chart-tooltip.is-visible { opacity: 1; visibility: visible; }
+    .chart-tooltip.is-below { transform: translate(-50%, 16px); }
+    .toast { animation: toast-in .22s ease-out both; }
+    @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes pulse-ring { 0% { transform: scale(.7); opacity: .7; } 80%, 100% { transform: scale(2.1); opacity: 0; } }
+    .live-ring { animation: pulse-ring 2.2s cubic-bezier(0, 0, .2, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .live-ring, .toast { animation: none; }
+      .chart-tooltip, .nav-link, .nav-indicator, .range-btn { transition: none; }
+    }
+    .sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
+  </style>
+</head>
+<body class="min-h-screen text-[#17231d] antialiased selection:bg-[#c9f27a] selection:text-[#10231b]">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[#12241c] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
+
+  <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-[#07110c]/60 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="sidebar-bg sidebar-scroll fixed inset-y-0 left-0 z-50 flex w-[264px] -translate-x-full flex-col overflow-y-auto text-white shadow-2xl shadow-black/20 transition-transform duration-300 ease-out lg:translate-x-0 lg:shadow-none" aria-label="Sidebar navigation" inert>
+    <div class="flex items-center justify-between px-5 pb-5 pt-6">
+      <a href="#overview" class="flex items-center gap-2.5 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9f27a]" aria-label="Loop home">
+        <span class="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#c9f27a] text-[#10231b] shadow-[0_6px_18px_-6px_rgba(201,242,122,.6)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 5.5v10.7a3.3 3.3 0 0 0 3.3 3.3h7.7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16.2" cy="7.2" r="2.5" fill="currentColor"/></svg>
+        </span>
+        <span class="text-[22px] font-semibold leading-none tracking-[-0.045em]">loop<span class="text-[#c9f27a]">.</span></span>
+      </a>
+      <button id="closeSidebar" type="button" class="flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9f27a] lg:hidden" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="mx-5 h-px bg-white/[0.08]"></div>
+
+    <nav class="px-4 py-6" aria-label="Dashboard sections">
+      <p class="px-4 pb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">Workspace</p>
+      <ul class="space-y-1">
+        <li>
+          <a href="#overview" class="nav-link is-active" data-nav>
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#revenue" class="nav-link" data-nav>
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7.5 14.5 3.2-3.6 3 2.4 4.6-5.3"/></svg>
+            <span>Revenue</span>
+          </a>
+        </li>
+        <li>
+          <a href="#customers" class="nav-link" data-nav>
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.2a3.6 3.6 0 0 0-3.6-3.6H6.8a3.6 3.6 0 0 0-3.6 3.6V19"/><circle cx="9.6" cy="7.8" r="3.4"/><path d="M17 11.2a3.3 3.3 0 0 0 0-6.4M21 19v-1.2a3.6 3.6 0 0 0-2.6-3.5"/></svg>
+            <span>Customers</span>
+          </a>
+        </li>
+        <li>
+          <a href="#churn" class="nav-link" data-nav>
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5.2 5.2 3.2-3.2L20 17"/><path d="M20 11v6h-6"/></svg>
+            <span>Churn</span>
+          </a>
+        </li>
+        <li>
+          <a href="#events" class="nav-link" data-nav>
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.3-6 4.2 12 2.4-6H21"/></svg>
+            <span>Activity</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="mt-auto px-4 pb-4 pt-4">
+      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] p-4">
+        <div class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#c9f27a]/10 blur-2xl"></div>
+        <div class="relative flex items-center justify-between gap-2">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">Q4 revenue</p>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#c9f27a]/10 px-2 py-1 text-[10px] font-semibold text-[#c9f27a]"><span class="h-1 w-1 rounded-full bg-[#c9f27a]"></span>On track</span>
+        </div>
+        <p class="relative mt-3 text-[21px] font-semibold leading-none tracking-[-0.03em] text-white">$243.3k <span class="text-xs font-normal tracking-normal text-white/50">/ $260k</span></p>
+        <div class="relative mt-3.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div class="h-full w-[93.6%] rounded-full bg-[#c9f27a]"></div>
+        </div>
+        <p class="relative mt-2 text-[11px] text-white/55">93.6% of target</p>
+      </div>
+
+      <div class="mt-4 flex items-center gap-3 rounded-xl px-1 py-1.5">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1d3a2d] text-xs font-semibold text-[#d7efb0]">MC</span>
+        <div class="min-w-0">
+          <p class="truncate text-[13px] font-semibold text-white">Maya Chen</p>
+          <p class="truncate text-[11px] text-white/55">Acme Labs · Growth plan</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="min-h-screen lg:pl-[264px]">
+    <header class="sticky top-0 z-30 border-b border-[#e2e6de]/80 bg-[#f4f5f1]/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-10 lg:py-5">
+        <div class="flex min-w-0 items-center gap-3">
+          <button id="menuBtn" type="button" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#dfe4dc] bg-white text-[#33423a] transition hover:bg-[#fbfcf9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a8a5b] lg:hidden" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-[24px] font-semibold leading-none tracking-[-0.035em] text-[#15231c] sm:text-[28px]">Overview</h1>
+            <p class="mt-1.5 hidden text-sm text-[#7a847d] sm:block">How your recurring revenue is moving.</p>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div class="hidden h-10 items-center gap-2 rounded-full border border-[#dfe4dc] bg-white/70 px-4 text-xs font-medium text-[#4f5c54] md:inline-flex">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+            <span>Nov 16 – Dec 15, 2026</span>
+          </div>
+          <button id="exportBtn" type="button" class="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full bg-[#13251c] text-[13px] font-semibold text-white shadow-[0_3px_10px_-3px_rgba(19,37,28,.35)] transition hover:bg-[#1c372a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a8a5b] sm:w-auto sm:px-4" aria-label="Export revenue data as CSV">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            <span class="hidden sm:inline">Export</span>
+          </button>
+          <div class="relative">
+            <button id="notifBtn" type="button" class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#dfe4dc] bg-white text-[#4d5a53] transition hover:border-[#d3dbd1] hover:bg-[#fbfcf9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a8a5b]" aria-label="Notifications, 3 unread" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+              <span id="notifBadge" class="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-[#f4f5f1] bg-[#df6a4a] px-1 text-[9px] font-bold leading-none text-white">3</span>
+            </button>
+            <div id="notifPanel" class="absolute right-0 top-[calc(100%+12px)] z-50 hidden w-[min(340px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-[#e1e6de] bg-white shadow-[0_24px_60px_-16px_rgba(15,31,24,.28)]" role="region" aria-label="Notifications">
+              <div class="flex items-center justify-between border-b border-[#eef0eb] px-4 py-3.5">
+                <p class="text-sm font-semibold text-[#17231d]">Notifications</p>
+                <span id="notifCount" class="rounded-full bg-[#eef3e8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#56725f]">3 new</span>
+              </div>
+              <div id="notifList" class="space-y-0.5 p-1.5">
+                <div class="flex gap-3 rounded-xl px-2.5 py-2.5">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fbedeb] text-[#b54b3f]">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 2.7 16.6A2 2 0 0 0 4.4 19.6h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-[#1b2821]">Payment failed for Kite Studio</p>
+                    <p class="mt-0.5 text-[11.5px] leading-snug text-[#7c867f]">$299 invoice · 24 min ago</p>
+                  </div>
+                  <span class="unread-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f9b6c]"></span>
+                </div>
+                <div class="flex gap-3 rounded-xl px-2.5 py-2.5">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e9f4ed] text-[#23754b]">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-[#1b2821]">Brightline Labs upgraded to Scale</p>
+                    <p class="mt-0.5 text-[11.5px] leading-snug text-[#7c867f]">+$840 MRR · 6 min ago</p>
+                  </div>
+                  <span class="unread-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f9b6c]"></span>
+                </div>
+                <div class="flex gap-3 rounded-xl px-2.5 py-2.5">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ecf1fc] text-[#3c62c9]">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v4h4M9 13h6M9 16.5h4"/></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-[#1b2821]">Your November report is ready</p>
+                    <p class="mt-0.5 text-[11.5px] leading-snug text-[#7c867f]">PDF summary · 1 hr ago</p>
+                  </div>
+                  <span class="unread-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f9b6c]"></span>
+                </div>
+              </div>
+              <div class="border-t border-[#eef0eb] p-1.5">
+                <button id="markReadBtn" type="button" class="w-full rounded-xl px-3 py-2.5 text-xs font-semibold text-[#3b5b49] transition hover:bg-[#f4f7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2a8a5b] disabled:cursor-default disabled:text-[#8b948d] disabled:hover:bg-transparent">Mark all as read</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="scroll-mt-24">
+      <div id="overview" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 pb-2 pt-3 sm:px-8 lg:px-10 lg:pt-4">
+        <section aria-label="Key metrics" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article id="mrr" class="group relative scroll-mt-28 overflow-hidden rounded-[22px] border border-[#1d352a] bg-[#12241c] p-5 text-white shadow-[0_16px_36px_-20px_rgba(15,31,24,.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_-18px_rgba(15,31,24,.6)] xl:px-3.5 2xl:px-5">
+            <div class="pointer-events-none absolute -right-14 -top-16 h-40 w-40 rounded-full bg-[#c9f27a]/10 blur-2xl" aria-hidden="true"></div>
+            <div class="relative flex items-start justify-between gap-1.5">
+              <p class="pt-1 text-xs font-medium leading-snug text-white/60">Monthly recurring revenue</p>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#c9f27a] text-[#12241c]" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 16 5-5 3.5 3.5L20.5 6"/><path d="M15 6h5.5v5.5"/></svg>
+              </span>
+            </div>
+            <p class="relative mt-3 text-[30px] font-semibold leading-none tracking-[-0.045em] text-white tabular-nums">$84,290</p>
+            <div class="relative mt-4 flex items-center justify-between gap-1.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+                <span class="inline-flex items-center gap-0.5 rounded-full bg-[#c9f27a]/15 px-1.5 py-1 text-[11px] font-semibold leading-none text-[#d9f79c]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9"/></svg>
+                  4.8%
+                </span>
+                <span class="whitespace-nowrap text-[11px] text-white/55">vs last month</span>
+              </div>
+              <span class="sparkline h-8 w-11 shrink-0 2xl:w-16" data-values="64800,66200,67900,69100,71000,72400,74200,75100,77000,78600,80430,84290" data-color="#c9f27a" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article id="customers" class="group relative scroll-mt-28 rounded-[22px] border border-[#e3e7df] bg-white p-5 shadow-[0_1px_2px_rgba(16,35,27,.03),0_10px_28px_-18px_rgba(16,35,27,.16)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d6ddd3] hover:shadow-[0_2px_4px_rgba(16,35,27,.03),0_16px_34px_-18px_rgba(16,35,27,.2)] xl:px-3.5 2xl:px-5">
+            <div class="flex items-start justify-between gap-1.5">
+              <p class="pt-1 text-xs font-medium leading-snug text-[#6e7971]">Active customers</p>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#eef2fd] text-[#3d63c9]" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1.2a3.6 3.6 0 0 0-3.6-3.6H6.8a3.6 3.6 0 0 0-3.6 3.6V19"/><circle cx="9.6" cy="7.8" r="3.4"/><path d="M17 11.2a3.3 3.3 0 0 0 0-6.4M21 19v-1.2a3.6 3.6 0 0 0-2.6-3.5"/></svg>
+              </span>
+            </div>
+            <p class="mt-3 text-[30px] font-semibold leading-none tracking-[-0.045em] text-[#15231c] tabular-nums">1,284</p>
+            <div class="mt-4 flex items-center justify-between gap-1.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+                <span class="inline-flex items-center gap-0.5 rounded-full bg-[#e9f4ed] px-1.5 py-1 text-[11px] font-semibold leading-none text-[#23714a]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9"/></svg>
+                  2.7%
+                </span>
+                <span class="whitespace-nowrap text-[11px] text-[#818b84]">vs last month</span>
+              </div>
+              <span class="sparkline h-8 w-11 shrink-0 2xl:w-16" data-values="915,950,985,1018,1048,1080,1112,1148,1176,1218,1250,1284" data-color="#4a6ed6" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article id="churn" class="group relative scroll-mt-28 rounded-[22px] border border-[#e3e7df] bg-white p-5 shadow-[0_1px_2px_rgba(16,35,27,.03),0_10px_28px_-18px_rgba(16,35,27,.16)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d6ddd3] hover:shadow-[0_2px_4px_rgba(16,35,27,.03),0_16px_34px_-18px_rgba(16,35,27,.2)] xl:px-3.5 2xl:px-5">
+            <div class="flex items-start justify-between gap-1.5">
+              <p class="pt-1 text-xs font-medium leading-snug text-[#6e7971]">Monthly churn</p>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#fbf1e6] text-[#b46a26]" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5.2 5.2 3.2-3.2L20 17"/><path d="M20 11v6h-6"/></svg>
+              </span>
+            </div>
+            <p class="mt-3 text-[30px] font-semibold leading-none tracking-[-0.045em] text-[#15231c] tabular-nums">2.8%</p>
+            <div class="mt-4 flex items-center justify-between gap-1.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+                <span class="inline-flex items-center gap-0.5 rounded-full bg-[#e9f4ed] px-1.5 py-1 text-[11px] font-semibold leading-none text-[#23714a]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12m0 0V9m0 9H9"/></svg>
+                  0.4 pts
+                </span>
+                <span class="whitespace-nowrap text-[11px] text-[#818b84]">vs last month</span>
+              </div>
+              <span class="sparkline h-8 w-11 shrink-0 2xl:w-16" data-values="4.1,4.0,3.9,3.8,3.7,3.6,3.5,3.4,3.3,3.2,3.2,2.8" data-color="#d0843a" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article id="arpu" class="group relative scroll-mt-28 rounded-[22px] border border-[#e3e7df] bg-white p-5 shadow-[0_1px_2px_rgba(16,35,27,.03),0_10px_28px_-18px_rgba(16,35,27,.16)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d6ddd3] hover:shadow-[0_2px_4px_rgba(16,35,27,.03),0_16px_34px_-18px_rgba(16,35,27,.2)] xl:px-3.5 2xl:px-5" title="Average monthly revenue per customer">
+            <div class="flex items-start justify-between gap-1.5">
+              <p class="pt-1 text-xs font-medium leading-snug text-[#6e7971]">Revenue per user</p>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#f2eefb] text-[#7655bd]" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/></svg>
+              </span>
+            </div>
+            <p class="mt-3 text-[30px] font-semibold leading-none tracking-[-0.045em] text-[#15231c] tabular-nums">$65.65</p>
+            <div class="mt-4 flex items-center justify-between gap-1.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+                <span class="inline-flex items-center gap-0.5 rounded-full bg-[#e9f4ed] px-1.5 py-1 text-[11px] font-semibold leading-none text-[#23714a]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9"/></svg>
+                  2.0%
+                </span>
+                <span class="whitespace-nowrap text-[11px] text-[#818b84]">vs last month</span>
+              </div>
+              <span class="sparkline h-8 w-11 shrink-0 2xl:w-16" data-values="53.2,54.1,55.4,56.2,57.5,58.6,59.4,60.3,61.2,62.4,64.34,65.65" data-color="#8a67d1" aria-hidden="true"></span>
+            </div>
+          </article>
+        </section>
+
+        <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
+          <section id="revenue" class="scroll-mt-28 rounded-[24px] border border-[#e3e7df] bg-white p-5 shadow-[0_1px_2px_rgba(16,35,27,.03),0_14px_34px_-22px_rgba(16,35,27,.18)] sm:p-6 xl:col-span-8" aria-labelledby="revenueTitle">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h2 id="revenueTitle" class="text-[17px] font-semibold tracking-[-0.02em] text-[#17231d]">Revenue growth</h2>
+                  <span class="rounded-full border border-[#e6eae2] bg-[#f5f7f2] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#66756b]">MRR</span>
+                </div>
+                <p class="mt-1.5 text-sm text-[#7a847d]">Monthly recurring revenue over time.</p>
+              </div>
+              <div class="inline-flex items-center gap-0.5 rounded-full border border-[#e5e9e1] bg-[#f5f7f2] p-1" role="group" aria-label="Chart time range">
+                <button type="button" class="range-btn" data-range="3" aria-pressed="false">3M</button>
+                <button type="button" class="range-btn" data-range="6" aria-pressed="false">6M</button>
+                <button type="button" class="range-btn is-active" data-range="12" aria-pressed="true">12M</button>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span class="text-[30px] font-semibold leading-none tracking-[-0.04em] text-[#15231c] tabular-nums">$84,290</span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="inline-flex items-center gap-0.5 rounded-full bg-[#e9f4ed] px-2 py-1 text-[11px] font-semibold leading-none text-[#23714a]">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9"/></svg>
+                    <span id="chartDelta">+30.1%</span>
+                  </span>
+                  <span id="chartDeltaLabel" class="text-xs text-[#818b84]">since Jan</span>
+                </span>
+              </div>
+              <p class="text-xs text-[#818b84]"><span id="chartAvg" class="font-semibold text-[#26332c]">2.4%</span> avg. monthly growth</p>
+            </div>
+
+            <div id="chartWrap" class="relative mt-4 h-[250px] sm:h-[260px]">
+              <svg id="revenueChart" class="h-full w-full overflow-visible" role="img" aria-label="Monthly recurring revenue from January to December 2026, growing from $64,800 to $84,290."></svg>
+              <div id="chartTooltip" class="chart-tooltip w-max max-w-[180px] rounded-xl bg-[#11241b] px-3.5 py-2.5 text-white shadow-[0_14px_34px_-10px_rgba(10,25,18,.55)]" aria-hidden="true"></div>
+            </div>
+            <div class="sr-only">
+              <table id="chartTable">
+                <caption>Monthly recurring revenue by month</caption>
+                <thead><tr><th scope="col">Month</th><th scope="col">MRR</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#eef0eb] pt-4">
+              <span class="inline-flex items-center gap-2 whitespace-nowrap text-[11.5px] font-medium text-[#758078]">
+                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#e9f4ed]"><span class="h-1.5 w-1.5 rounded-full bg-[#2b8e5e]"></span></span>
+                <span class="sm:hidden">MRR</span>
+                <span class="hidden sm:inline">Monthly recurring revenue</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11.5px] text-[#8a938c]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                Updated 2 min ago
+              </span>
+            </div>
+          </section>
+
+          <aside id="events" class="scroll-mt-28 flex flex-col rounded-[24px] border border-[#e3e7df] bg-white p-5 shadow-[0_1px_2px_rgba(16,35,27,.03),0_14px_34px_-22px_rgba(16,35,27,.18)] sm:p-6 xl:col-span-4" aria-labelledby="eventsTitle">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h2 id="eventsTitle" class="text-[17px] font-semibold tracking-[-0.02em] text-[#17231d]">Recent events</h2>
+                  <span class="relative flex h-2 w-2" aria-hidden="true">
+                    <span class="live-ring absolute inline-flex h-full w-full rounded-full bg-[#3f9b6c]"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-[#3f9b6c]"></span>
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm text-[#7a847d]">Live billing activity.</p>
+              </div>
+              <span class="rounded-full border border-[#e5e9e1] bg-[#f7f8f5] px-2.5 py-1 text-[11px] font-medium text-[#68756c]">Today</span>
+            </div>
+
+            <ol class="mt-3 flex flex-1 flex-col" aria-label="Recent billing events">
+              <li class="flex flex-1 items-center gap-3 border-b border-[#eef0eb] py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e9f4ed] text-[#23754b]" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <p class="truncate text-[13px] font-semibold text-[#1b2821]">Brightline Labs</p>
+                    <span class="shrink-0 text-xs font-semibold tabular-nums text-[#23754b]">+$840</span>
+                  </div>
+                  <p class="mt-1 truncate text-[11.5px] leading-4 text-[#7c867f]">Upgraded to Scale · <time datetime="2026-12-15T09:12">6 min ago</time></p>
+                </div>
+              </li>
+
+              <li class="flex flex-1 items-center gap-3 border-b border-[#eef0eb] py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fbedeb] text-[#b54b3f]" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9 2.7 16.6A2 2 0 0 0 4.4 19.6h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <p class="truncate text-[13px] font-semibold text-[#1b2821]">Kite Studio</p>
+                    <span class="shrink-0 text-xs font-semibold tabular-nums text-[#b54b3f]">$299</span>
+                  </div>
+                  <p class="mt-1 truncate text-[11.5px] leading-4 text-[#7c867f]">Payment failed · <time datetime="2026-12-15T08:54">24 min ago</time></p>
+                </div>
+              </li>
+
+              <li class="flex flex-1 items-center gap-3 border-b border-[#eef0eb] py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ecf1fc] text-[#3c62c9]" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-4A3.5 3.5 0 0 0 4 18.5V20M9.5 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 8v6m3-3h-6"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <p class="truncate text-[13px] font-semibold text-[#1b2821]">Harbor &amp; Co.</p>
+                    <span class="shrink-0 text-xs font-semibold tabular-nums text-[#23754b]">+$199</span>
+                  </div>
+                  <p class="mt-1 truncate text-[11.5px] leading-4 text-[#7c867f]">New Growth plan · <time datetime="2026-12-15T08:20">58 min ago</time></p>
+                </div>
+              </li>
+
+              <li class="flex flex-1 items-center gap-3 border-b border-[#eef0eb] py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fbf1e6] text-[#b46a26]" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <p class="truncate text-[13px] font-semibold text-[#1b2821]">Northwind Traders</p>
+                    <span class="shrink-0 text-xs font-semibold tabular-nums text-[#a86222]">−$420</span>
+                  </div>
+                  <p class="mt-1 truncate text-[11.5px] leading-4 text-[#7c867f]">Downgraded to Starter · <time datetime="2026-12-15T07:18">2 hrs ago</time></p>
+                </div>
+              </li>
+
+              <li class="flex flex-1 items-center gap-3 border-b border-[#eef0eb] py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf4ee] text-[#23754b]" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.3 2.3 4.7-4.9"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <p class="truncate text-[13px] font-semibold text-[#1b2821]">Vertex Health</p>
+                    <span class="shrink-0 text-xs font-semibold tabular-nums text-[#23754b]">+$1,498</span>
+                  </div>
+                  <p class="mt-1 truncate text-[11.5px] leading-4 text-[#7c867f]">Invoice paid · <time datetime="2026-12-15T05:18">4 hrs ago</time></p>
+                </div>
+              </li>
+
+              <li class="flex flex-1 items-center gap-3 py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f4eff0] text-[#955a54]" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m9.5 9.5 5 5m0-5-5 5"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <p class="truncate text-[13px] font-semibold text-[#1b2821]">Fernwood Digital</p>
+                    <span class="shrink-0 text-xs font-semibold tabular-nums text-[#b54b3f]">−$349</span>
+                  </div>
+                  <p class="mt-1 truncate text-[11.5px] leading-4 text-[#7c867f]">Cancelled Pro plan · <time datetime="2026-12-14T16:40">Yesterday</time></p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mx-auto flex max-w-[1440px] flex-col gap-1 px-5 pb-8 text-[11px] text-[#8b948d] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+      <p>© 2026 Loop Analytics. Demo data for Acme Labs.</p>
+      <p class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-[#3f9b6c]"></span>All systems operational</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast pointer-events-none fixed bottom-5 left-1/2 z-[70] hidden -translate-x-1/2 items-center gap-2.5 rounded-full bg-[#11241b] px-4 py-2.5 text-xs font-medium text-white shadow-[0_18px_40px_-12px_rgba(10,25,18,.55)]" role="status" aria-live="polite">
+    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c9f27a] text-[#12241c]" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+    </span>
+    <span data-toast-text>Revenue data exported as CSV</span>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+    /* ---------- Data ---------- */
+    const MONTHS_LONG = {
+      Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June',
+      Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December',
+    };
+
+    const REVENUE = {
+      '3': { labels: ['Oct', 'Nov', 'Dec'], values: [78600, 80430, 84290], startLabel: 'Oct' },
+      '6': { labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], values: [74200, 75100, 77000, 78600, 80430, 84290], startLabel: 'Jul' },
+      '12': {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        values: [64800, 66200, 67900, 69100, 71000, 72400, 74200, 75100, 77000, 78600, 80430, 84290],
+        startLabel: 'Jan',
+      },
+    };
+
+    let activeRange = '12';
+    const currency0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const money = (value) => currency0.format(value);
+
+    /* ---------- Mobile sidebar ---------- */
+    const sidebar = $('#sidebar');
+    const overlay = $('#sidebarOverlay');
+    const menuBtn = $('#menuBtn');
+    const closeSidebarBtn = $('#closeSidebar');
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    let sidebarOpen = false;
+
+    function syncSidebarInert() {
+      const hidden = !sidebarOpen && !desktopQuery.matches;
+      if (hidden) sidebar.setAttribute('inert', '');
+      else sidebar.removeAttribute('inert');
+    }
+
+    function openSidebar() {
+      sidebarOpen = true;
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      sidebar.removeAttribute('inert');
+      closeSidebarBtn.focus({ preventScroll: true });
+    }
+
+    function closeSidebar({ restoreFocus = true } = {}) {
+      sidebarOpen = false;
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      syncSidebarInert();
+      if (restoreFocus) menuBtn.focus({ preventScroll: true });
+    }
+
+    menuBtn.addEventListener('click', openSidebar);
+    closeSidebarBtn.addEventListener('click', () => closeSidebar());
+    overlay.addEventListener('click', () => closeSidebar());
+
+    const handleDesktopChange = (event) => {
+      if (event.matches && sidebarOpen) closeSidebar({ restoreFocus: false });
+      syncSidebarInert();
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleDesktopChange);
+    else if (desktopQuery.addListener) desktopQuery.addListener(handleDesktopChange);
+    syncSidebarInert();
+
+    /* ---------- Notifications ---------- */
+    const notifBtn = $('#notifBtn');
+    const notifPanel = $('#notifPanel');
+    const notifBadge = $('#notifBadge');
+    const notifCount = $('#notifCount');
+    const markReadBtn = $('#markReadBtn');
+
+    function setNotifOpen(open) {
+      notifPanel.classList.toggle('hidden', !open);
+      notifBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    notifBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setNotifOpen(notifPanel.classList.contains('hidden'));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (notifPanel.classList.contains('hidden')) return;
+      if (notifPanel.contains(event.target) || notifBtn.contains(event.target)) return;
+      setNotifOpen(false);
+    });
+
+    markReadBtn.addEventListener('click', () => {
+      $$('.unread-dot', notifPanel).forEach((dot) => dot.classList.add('hidden'));
+      notifBadge.classList.add('hidden');
+      notifCount.textContent = '0 new';
+      notifBtn.setAttribute('aria-label', 'Notifications, no unread');
+      markReadBtn.textContent = 'All caught up';
+      markReadBtn.disabled = true;
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (!notifPanel.classList.contains('hidden')) {
+        setNotifOpen(false);
+        notifBtn.focus();
+      }
+      if (sidebarOpen) closeSidebar();
+    });
+
+    /* ---------- In-page navigation ---------- */
+    const navLinks = $$('[data-nav]');
+
+    function setActiveNav(link) {
+      navLinks.forEach((item) => item.classList.toggle('is-active', item === link));
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        setActiveNav(link);
+        if (!desktopQuery.matches && sidebarOpen) closeSidebar({ restoreFocus: false });
+      });
+    });
+
+    if (location.hash) {
+      const matchingLink = navLinks.find((link) => link.getAttribute('href') === location.hash);
+      if (matchingLink) setActiveNav(matchingLink);
+    }
+
+    const homeLink = $('a[aria-label="Loop home"]');
+    if (homeLink) {
+      homeLink.addEventListener('click', () => {
+        const overviewLink = navLinks.find((link) => link.getAttribute('href') === '#overview');
+        if (overviewLink) setActiveNav(overviewLink);
+        if (!desktopQuery.matches && sidebarOpen) closeSidebar({ restoreFocus: false });
+      });
+    }
+
+    /* ---------- Sparklines ---------- */
+    function smoothPath(points, tension = 0.16) {
+      if (points.length < 2) return '';
+      let path = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+      for (let i = 0; i < points.length - 1; i += 1) {
+        const p0 = points[i - 1] || points[i];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[i + 2] || p2;
+        const cp1x = p1.x + (p2.x - p0.x) * tension;
+        const cp1y = p1.y + (p2.y - p0.y) * tension;
+        const cp2x = p2.x - (p3.x - p1.x) * tension;
+        const cp2y = p2.y - (p3.y - p1.y) * tension;
+        path += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+      }
+      return path;
+    }
+
+    function renderSparkline(el) {
+      const values = el.dataset.values.split(',').map(Number);
+      const color = el.dataset.color || '#2d9463';
+      const rect = el.getBoundingClientRect();
+      const w = Math.max(36, Math.round(rect.width || 48));
+      const h = Math.max(24, Math.round(rect.height || 32));
+      el._sparkWidth = w;
+
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = max - min || 1;
+      const padX = 4;
+      const padY = 5;
+      const points = values.map((value, index) => ({
+        x: padX + (index / (values.length - 1)) * (w - padX * 2),
+        y: padY + (1 - (value - min) / span) * (h - padY * 2),
+      }));
+      const line = smoothPath(points, 0.16);
+      const first = points[0];
+      const last = points[points.length - 1];
+      const area = `${line} L ${last.x.toFixed(2)} ${h} L ${first.x.toFixed(2)} ${h} Z`;
+      const dotStroke = el.closest('#mrr') ? '#12241c' : '#ffffff';
+
+      el.innerHTML = `<svg class="block overflow-visible" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true"><path d="${area}" fill="${color}" opacity=".12"/><path d="${line}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${last.x.toFixed(2)}" cy="${last.y.toFixed(2)}" r="2.4" fill="${color}" stroke="${dotStroke}" stroke-width="1.2"/></svg>`;
+    }
+
+    const sparklines = $$('.sparkline');
+    sparklines.forEach(renderSparkline);
+
+    if ('ResizeObserver' in window) {
+      const sparkObserver = new ResizeObserver((entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          const width = Math.round(el.getBoundingClientRect().width);
+          if (el._sparkWidth !== width) renderSparkline(el);
+        });
+      });
+      sparklines.forEach((el) => sparkObserver.observe(el));
+    }
+
+    /* ---------- Toast ---------- */
+    const toast = $('#toast');
+    const toastText = $('[data-toast-text]', toast);
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.remove('toast');
+      void toast.offsetWidth;
+      toast.classList.add('toast');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    /* ---------- Revenue chart ---------- */
+    const chartSvg = $('#revenueChart');
+    const chartWrap = $('#chartWrap');
+    const chartTooltip = $('#chartTooltip');
+    const chartTableBody = $('#chartTable tbody');
+    const rangeButtons = $$('[data-range]');
+    const chartDelta = $('#chartDelta');
+    const chartDeltaLabel = $('#chartDeltaLabel');
+    const chartAvg = $('#chartAvg');
+    let chartGeom = null;
+
+    function niceStep(raw) {
+      const exponent = Math.floor(Math.log10(raw));
+      const fraction = raw / Math.pow(10, exponent);
+      let niceFraction;
+      if (fraction <= 1) niceFraction = 1;
+      else if (fraction <= 2) niceFraction = 2;
+      else if (fraction <= 2.5) niceFraction = 2.5;
+      else if (fraction <= 5) niceFraction = 5;
+      else niceFraction = 10;
+      return niceFraction * Math.pow(10, exponent);
+    }
+
+    function formatAxis(value) {
+      return value >= 1000 ? `$${Math.round(value / 1000)}k` : `$${Math.round(value)}`;
+    }
+
+    function updateSummary() {
+      const data = REVENUE[activeRange];
+      const first = data.values[0];
+      const last = data.values[data.values.length - 1];
+      const growth = (last / first - 1) * 100;
+      const avgMonthly = (Math.pow(last / first, 1 / (data.values.length - 1)) - 1) * 100;
+
+      chartDelta.textContent = `+${growth.toFixed(1)}%`;
+      chartDeltaLabel.textContent = `since ${data.startLabel}`;
+      chartAvg.textContent = `${avgMonthly.toFixed(1)}%`;
+      chartSvg.setAttribute(
+        'aria-label',
+        `Monthly recurring revenue from ${MONTHS_LONG[data.labels[0]]} to ${MONTHS_LONG[data.labels[data.labels.length - 1]]} 2026, growing from ${money(first)} to ${money(last)}.`
+      );
+      chartTableBody.innerHTML = data.labels
+        .map((label, index) => `<tr><th scope="row">${MONTHS_LONG[label]} 2026</th><td>${money(data.values[index])}</td></tr>`)
+        .join('');
+      rangeButtons.forEach((button) => {
+        const isActive = button.dataset.range === activeRange;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    function hideChartHover() {
+      const hover = $('#chartHover', chartSvg);
+      if (hover) hover.setAttribute('opacity', '0');
+      chartTooltip.classList.remove('is-visible');
+      chartTooltip.setAttribute('aria-hidden', 'true');
+    }
+
+    function showChartHover(index) {
+      if (!chartGeom) return;
+      const { W, points } = chartGeom;
+      const point = points[index];
+      const hover = $('#chartHover', chartSvg);
+      if (!point || !hover) return;
+
+      hover.setAttribute('opacity', '1');
+      const line = $('#hoverLine', chartSvg);
+      const halo = $('#hoverHalo', chartSvg);
+      const dot = $('#hoverDot', chartSvg);
+      line.setAttribute('x1', point.x.toFixed(2));
+      line.setAttribute('x2', point.x.toFixed(2));
+      halo.setAttribute('cx', point.x.toFixed(2));
+      halo.setAttribute('cy', point.y.toFixed(2));
+      dot.setAttribute('cx', point.x.toFixed(2));
+      dot.setAttribute('cy', point.y.toFixed(2));
+
+      let changeMarkup = '<span class="text-white/55">Start of range</span>';
+      if (index > 0) {
+        const previous = points[index - 1];
+        const change = (point.value / previous.value - 1) * 100;
+        const tone = change >= 0 ? 'text-[#c9f27a]' : 'text-[#ffb4a6]';
+        changeMarkup = `<span class="${tone}">${change >= 0 ? '+' : ''}${change.toFixed(1)}%</span><span class="text-white/55">vs ${previous.label}</span>`;
+      }
+
+      chartTooltip.innerHTML = `
+        <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">${MONTHS_LONG[point.label]} 2026</p>
+        <p class="mt-1 text-[17px] font-semibold leading-none tracking-[-0.02em] text-white tabular-nums">${money(point.value)}</p>
+        <p class="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium leading-none">${changeMarkup}</p>
+      `;
+
+      const left = Math.min(Math.max(point.x, 82), W - 82);
+      chartTooltip.style.left = `${left}px`;
+      chartTooltip.style.top = `${point.y}px`;
+      chartTooltip.classList.toggle('is-below', point.y < 92);
+      chartTooltip.classList.add('is-visible');
+      chartTooltip.setAttribute('aria-hidden', 'false');
+    }
+
+    function renderChart() {
+      const data = REVENUE[activeRange];
+      const count = data.values.length;
+      hideChartHover();
+
+      const rect = chartWrap.getBoundingClientRect();
+      const W = Math.max(280, Math.round(rect.width));
+      const H = Math.max(200, Math.round(rect.height));
+      const pad = { top: 14, right: 12, bottom: 28, left: 46 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const baseY = pad.top + plotH;
+
+      const minValue = Math.min(...data.values);
+      const maxValue = Math.max(...data.values);
+      const valueSpan = maxValue - minValue || 1;
+      const margin = Math.max(valueSpan * 0.18, 800);
+      const step = niceStep((maxValue + margin - (minValue - margin)) / 4);
+      const yMin = Math.floor((minValue - margin) / step) * step;
+      const yMax = Math.ceil((maxValue + margin) / step) * step;
+
+      const ticks = [];
+      for (let value = yMin; value <= yMax + step * 0.001; value += step) ticks.push(value);
+
+      const points = data.values.map((value, index) => ({
+        x: pad.left + (index / (count - 1)) * plotW,
+        y: pad.top + (1 - (value - yMin) / (yMax - yMin)) * plotH,
+        value,
+        label: data.labels[index],
+      }));
+
+      const linePath = smoothPath(points, 0.16);
+      const areaPath = `${linePath} L ${points[count - 1].x.toFixed(2)} ${baseY} L ${points[0].x.toFixed(2)} ${baseY} Z`;
+
+      let xLabels = '';
+      const maxLabels = Math.max(2, Math.floor(plotW / 40));
+      const labelStep = Math.ceil(count / maxLabels);
+      const labelStart = (count - 1) % labelStep;
+      for (let i = labelStart; i < count; i += labelStep) {
+        xLabels += `<text x="${points[i].x.toFixed(2)}" y="${H - 7}" text-anchor="middle" font-size="11" font-weight="500" fill="#8d9790">${points[i].label}</text>`;
+      }
+
+      let yGrid = '';
+      ticks.forEach((tick) => {
+        const y = pad.top + (1 - (tick - yMin) / (yMax - yMin)) * plotH;
+        yGrid += `<line x1="${pad.left}" x2="${W - pad.right}" y1="${y.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#e9ece6" stroke-width="1" stroke-dasharray="3 5"/>`;
+        yGrid += `<text x="${pad.left - 10}" y="${(y + 3.5).toFixed(2)}" text-anchor="end" font-size="11" font-weight="500" fill="#8d9790">${formatAxis(tick)}</text>`;
+      });
+
+      const last = points[count - 1];
+      chartSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      chartSvg.innerHTML = `
+        <defs>
+          <linearGradient id="revenueAreaGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d9b68" stop-opacity="0.26"/>
+            <stop offset="62%" stop-color="#2d9b68" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#2d9b68" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${yGrid}
+        ${xLabels}
+        <path d="${areaPath}" fill="url(#revenueAreaGradient)"/>
+        <path d="${linePath}" fill="none" stroke="#21875a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="chartHover" opacity="0" pointer-events="none">
+          <line id="hoverLine" x1="0" x2="0" y1="${pad.top}" y2="${baseY}" stroke="#b3beb6" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle id="hoverHalo" cx="0" cy="0" r="9" fill="#2d9b68" opacity="0.14"/>
+          <circle id="hoverDot" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#21875a" stroke-width="2.5"/>
+        </g>
+        <circle cx="${last.x.toFixed(2)}" cy="${last.y.toFixed(2)}" r="9" fill="#2d9b68" opacity="0.13" pointer-events="none"/>
+        <circle cx="${last.x.toFixed(2)}" cy="${last.y.toFixed(2)}" r="4.5" fill="#ffffff" stroke="#21875a" stroke-width="2.5" pointer-events="none"/>
+        <rect class="chart-overlay" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="touch-action: pan-y; cursor: crosshair;"/>
+      `;
+
+      chartGeom = { W, H, pad, plotW, plotH, baseY, points };
+
+      const overlay = $('.chart-overlay', chartSvg);
+      const handlePointer = (event) => {
+        if (!chartGeom) return;
+        const svgRect = chartSvg.getBoundingClientRect();
+        const svgX = (event.clientX - svgRect.left) * (chartGeom.W / svgRect.width);
+        const clampedX = Math.min(Math.max(svgX - chartGeom.pad.left, 0), chartGeom.plotW);
+        const index = Math.round((clampedX / chartGeom.plotW) * (chartGeom.points.length - 1));
+        showChartHover(index);
+      };
+      overlay.addEventListener('pointerenter', handlePointer);
+      overlay.addEventListener('pointermove', handlePointer);
+      overlay.addEventListener('pointerdown', handlePointer);
+      overlay.addEventListener('pointerleave', hideChartHover);
+      overlay.addEventListener('pointercancel', hideChartHover);
+    }
+
+    rangeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.range === activeRange) return;
+        activeRange = button.dataset.range;
+        updateSummary();
+        renderChart();
+      });
+    });
+
+    let chartFrame = 0;
+    if ('ResizeObserver' in window) {
+      const chartObserver = new ResizeObserver(() => {
+        window.cancelAnimationFrame(chartFrame);
+        chartFrame = window.requestAnimationFrame(renderChart);
+      });
+      chartObserver.observe(chartWrap);
+    } else {
+      window.addEventListener('resize', renderChart);
+    }
+
+    /* ---------- CSV export ---------- */
+    $('#exportBtn').addEventListener('click', () => {
+      const data = REVENUE[activeRange];
+      const rows = [['Month', 'MRR (USD)'], ...data.labels.map((label, index) => [`${MONTHS_LONG[label]} 2026`, data.values[index]] )];
+      const csv = rows.map((row) => row.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `loop-mrr-${activeRange}m.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`${data.labels.length} months exported as CSV`);
+    });
+
+    updateSummary();
+    renderChart();
+  })();
+  </script>
+</body>
+</html>

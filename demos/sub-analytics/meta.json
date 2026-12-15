@@ -1,0 +1,21 @@
+{
+  "slug": "sub-analytics",
+  "title": "Subscription analytics dashboard",
+  "blurb": "A subscription analytics dashboard showing MRR, churn, active customers, revenue growth, and recent billing events.",
+  "category": "Dashboard",
+  "prompt": "Build the main dashboard of a subscription analytics app. Show MRR, churn, number of customers, a revenue chart, and a list of recent events. Put everything in one index.html file and use Tailwind CSS from the CDN.",
+  "process": [
+    "Set a light warm-grey canvas with a dark forest sidebar, a dark MRR highlight card, a lime accent, and DM Sans type.",
+    "Built four KPI cards for MRR, active customers, monthly churn, and revenue per user, each with a small sparkline.",
+    "Drew the revenue chart as inline SVG and JavaScript with 3M, 6M, and 12M ranges, a hover tooltip, and a screen-reader table.",
+    "Added six recent billing events, CSV export, a notifications popover, and an off-canvas mobile menu.",
+    "Checked desktop and mobile layouts, fixed chart fill and spacing issues, and kept the demo in one index.html with Tailwind from the CDN."
+  ],
+  "tags": [
+    "dashboard",
+    "analytics",
+    "saas"
+  ],
+  "builtWith": "plain HTML/CSS/JS, Tailwind from the CDN",
+  "sourceUrl": ""
+}
