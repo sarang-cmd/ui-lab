@@ -1,0 +1,17 @@
+{
+  "slug": "north-form",
+  "title": "North Form - design studio homepage",
+  "blurb": "Warm editorial homepage for North Form, a small branding and web studio for early-stage startups.",
+  "category": "Landing page",
+  "prompt": "Build a homepage for \"North Form\", a branding and web design studio that works with early-stage startups. Sections: navigation, hero, selected work (4 projects), services, short about section with team, client testimonials, contact call to action, footer. Write all the copy yourself. Build it as a single responsive page with HTML, CSS and vanilla JavaScript. Use placeholder images where needed.",
+  "process": [
+    "Set a warm editorial Swiss direction with paper and ink colours, orange and deep forest accents, Instrument Serif headlines, Manrope body copy, IBM Plex Mono labels, and a light grain overlay.",
+    "Wrote all the copy: hero, four case studies with shared client results, services, studio story and team bios, founder testimonials, contact CTA, and footer.",
+    "Used a generated Onda brand still-life for the hero and Onda card, local placeholder portraits for the team, and art-directed HTML/CSS covers for Rill, Kestrel and Morrow.",
+    "Built vanilla JS for the sticky header, scroll spy, mobile menu, scroll reveals, testimonial tabs with keyboard support, copy-email button, and live Lisbon time.",
+    "Self-hosted the WOFF2 fonts, added reduced-motion support, and checked layouts from 320px to 1440px, including interactions and asset loading."
+  ],
+  "tags": ["studio", "branding", "landing page"],
+  "builtWith": "plain HTML/CSS/JS",
+  "sourceUrl": ""
+}

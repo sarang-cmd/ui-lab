@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Form — Brand &amp; web studio for early-stage startups</title>
+  <meta name="description" content="North Form is a small branding and web studio for early-stage startups. We turn early ideas into clear stories, sharp identities and websites people remember.">
+  <meta name="theme-color" content="#F3EFE5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 100 100">
+      <path d="M50 0C52.8 31.4 68.6 47.2 100 50C68.6 52.8 52.8 68.6 50 100C47.2 68.6 31.4 52.8 0 50C31.4 47.2 47.2 31.4 50 0Z"/>
+    </symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8.5 7H17v8.5"/>
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24">
+      <path d="M20 12H5M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-d" viewBox="0 0 24 24">
+      <path d="M12 4v15M6 13l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-arrow-u" viewBox="0 0 24 24">
+      <path d="M12 20V5M6 11l6-6 6 6"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/>
+      <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="North Form, home">
+        <svg class="star-icon brand-star" aria-hidden="true"><use href="#i-star"></use></svg>
+        <span class="brand-word">North Form<span class="brand-reg">®</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#studio">Studio</a>
+        <a href="#testimonials">Testimonials</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn btn-ink btn-small nav-cta" href="#contact">
+          Start a project
+          <svg class="icon icon--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#work"><span class="mobile-index">01</span>Selected work<svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+      <a href="#services"><span class="mobile-index">02</span>Services<svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+      <a href="#studio"><span class="mobile-index">03</span>Studio<svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+      <a href="#testimonials"><span class="mobile-index">04</span>Testimonials<svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+      <a href="#contact"><span class="mobile-index">05</span>Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <p><span>New business</span><a href="mailto:hello@northform.studio">hello@northform.studio</a></p>
+      <p><span>Currently</span>Booking February 2027 · 2 slots open</p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" data-intro style="--delay: 60ms">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Brand + web studio for early-stage startups</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title" data-intro style="--delay: 140ms">Early ideas,<br>given <em>form.</em><svg class="star-icon hero-title-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"></use></svg></h1>
+
+          <p class="hero-lede" data-intro style="--delay: 220ms">North Form is a small branding and web studio for founders at the start. We turn half-formed ideas into clear stories, sharp identities and websites people remember — and back.</p>
+
+          <div class="hero-actions" data-intro style="--delay: 300ms">
+            <a class="btn btn-ink btn-lg" href="#contact">
+              Start a project
+              <svg class="icon icon--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+            </a>
+            <a class="link-underline" href="#work">
+              See selected work
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-d"></use></svg>
+            </a>
+          </div>
+
+          <dl class="hero-proof" data-intro style="--delay: 380ms">
+            <div>
+              <dt>Early-stage brands launched since 2019</dt>
+              <dd>36</dd>
+            </div>
+            <div>
+              <dt>Average time from kickoff to launch</dt>
+              <dd>6 wks</dd>
+            </div>
+            <div>
+              <dt>New projects that come by referral</dt>
+              <dd>82%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" data-intro style="--delay: 240ms">
+          <div class="hero-frame" aria-hidden="true"></div>
+
+          <figure class="hero-photo">
+            <img src="assets/img/work-onda.webp" width="1184" height="880" alt="Onda brand identity mockup: a cream tote bag, a tomato-red poster with bold rounded shapes, and a phone showing a matching app interface." fetchpriority="high" decoding="async">
+            <figcaption class="hero-caption">Recent work — Onda, 2026</figcaption>
+          </figure>
+
+          <div class="hero-stat" aria-hidden="true">
+            <span class="hero-stat-num">6<span>wks</span></span>
+            <span class="hero-stat-text">from first call to launch day</span>
+          </div>
+
+          <div class="hero-badge" aria-hidden="true">
+            <svg class="hero-badge-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+              </defs>
+              <text><textPath href="#badge-circle" startOffset="0" textLength="272" lengthAdjust="spacing">BRAND · IDENTITY · WEB · LAUNCH · SINCE 2019 · </textPath></text>
+            </svg>
+            <svg class="star-icon hero-badge-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true" data-intro style="--delay: 440ms">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Brand strategy</span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+            <span><em>Visual identity</em></span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+            <span>Web design &amp; build</span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+            <span><em>Launch support</em></span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+          </div>
+          <div class="ticker-group">
+            <span>Brand strategy</span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+            <span><em>Visual identity</em></span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+            <span>Web design &amp; build</span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+            <span><em>Launch support</em></span>
+            <svg class="star-icon ticker-star" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker"><svg class="star-icon kicker-star" aria-hidden="true"><use href="#i-star"></use></svg>01 — Selected work</p>
+          <h2 class="section-title" id="work-title">Brands built to be <em>followed.</em></h2>
+          <p class="section-note">Four recent launches for founders who started with a hunch and a half-finished deck. Different industries, same job: make the idea impossible to ignore.</p>
+        </header>
+
+        <div class="work-grid">
+
+          <!-- Rill -->
+          <article class="project" data-reveal>
+            <div class="project-art art-rill" role="img" aria-label="Rill brand poster: a deep navy field with pale blue river contour lines, a large serif Rill wordmark, and a cream dashboard card showing water stress levels.">
+              <svg class="rill-waves" viewBox="0 0 600 520" fill="none" aria-hidden="true">
+                <g stroke="#BFDDEA" stroke-width="1.4">
+                  <ellipse cx="380" cy="250" rx="310" ry="222" transform="rotate(-24 380 250)"/>
+                  <ellipse cx="380" cy="250" rx="270" ry="194" transform="rotate(-24 380 250)"/>
+                  <ellipse cx="380" cy="250" rx="230" ry="166" transform="rotate(-24 380 250)"/>
+                  <ellipse cx="380" cy="250" rx="190" ry="138" transform="rotate(-24 380 250)"/>
+                  <ellipse cx="380" cy="250" rx="150" ry="110" transform="rotate(-24 380 250)"/>
+                  <ellipse cx="380" cy="250" rx="110" ry="82" transform="rotate(-24 380 250)"/>
+                  <ellipse cx="380" cy="250" rx="70" ry="54" transform="rotate(-24 380 250)"/>
+                </g>
+              </svg>
+              <span class="rill-kicker" aria-hidden="true">Rill® — Water risk intelligence</span>
+              <span class="rill-count" aria-hidden="true">01 / 04</span>
+              <span class="rill-tag" aria-hidden="true">Know what’s<br>downstream.</span>
+              <span class="rill-word" aria-hidden="true">Rill</span>
+              <span class="rill-dot" aria-hidden="true"></span>
+              <div class="rill-ui" aria-hidden="true">
+                <div class="rill-ui-top"><span>Basin stress</span><span>Q3 ’26</span></div>
+                <div class="rill-row is-hot">
+                  <span>Colorado</span>
+                  <span class="rill-bar"><i style="width: 86%"></i></span>
+                  <b>High</b>
+                </div>
+                <div class="rill-row">
+                  <span>Rio Grande</span>
+                  <span class="rill-bar"><i style="width: 61%"></i></span>
+                  <b>Med</b>
+                </div>
+                <div class="rill-row">
+                  <span>Columbia</span>
+                  <span class="rill-bar"><i style="width: 34%"></i></span>
+                  <b>Low</b>
+                </div>
+              </div>
+            </div>
+            <div class="project-meta">
+              <div class="project-head">
+                <h3 class="project-name"><span class="project-swatch" style="--swatch: #8FC7DC" aria-hidden="true"></span>Rill</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc">Brand identity, product story and website for a platform that makes water risk legible to the people who fund cities.</p>
+              <div class="project-foot">
+                <ul class="project-tags" aria-label="Project categories">
+                  <li>Climate tech</li>
+                  <li>Brand identity</li>
+                  <li>Website</li>
+                </ul>
+                <p class="project-result"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>3.1× qualified demos</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Onda -->
+          <article class="project" data-reveal style="--delay: 90ms">
+            <div class="project-art art-onda">
+              <img src="assets/img/work-onda.webp" width="1184" height="880" alt="Onda brand identity: a cream tote bag, a tomato-red poster with rounded abstract shapes and a phone showing a playful payroll app, on a wooden table in warm light." loading="lazy" decoding="async">
+              <span class="onda-chip" aria-hidden="true"><b>onda</b> · Payroll, with a pulse</span>
+            </div>
+            <div class="project-meta">
+              <div class="project-head">
+                <h3 class="project-name"><span class="project-swatch" style="--swatch: #EE5A2E" aria-hidden="true"></span>Onda</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc">Naming, identity and product site for a payroll platform built for hospitality teams — warm, quick and refreshingly human.</p>
+              <div class="project-foot">
+                <ul class="project-tags" aria-label="Project categories">
+                  <li>Fintech</li>
+                  <li>Identity &amp; naming</li>
+                  <li>Website</li>
+                </ul>
+                <p class="project-result"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>4.2× waitlist growth</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kestrel -->
+          <article class="project" data-reveal>
+            <div class="project-art art-kestrel" role="img" aria-label="Kestrel brand poster: an acid-yellow grid with a bold black Kestrel wordmark, an abstract wing mark and a white shipping label card.">
+              <span class="kestrel-kicker" aria-hidden="true">Kestrel — Freight, decarbonised</span>
+              <span class="kestrel-count" aria-hidden="true">03 / 04</span>
+              <span class="kestrel-tag" aria-hidden="true">Every tonne,<br>accounted for.</span>
+              <svg class="kestrel-mark" viewBox="0 0 200 200" aria-hidden="true">
+                <path d="M20 178 100 22l80 156-80-52Z" fill="#14150F"/>
+              </svg>
+              <span class="kestrel-word" aria-hidden="true">Kestrel<span>.</span></span>
+              <div class="kestrel-label" aria-hidden="true">
+                <span class="k-label-top"><span>KM / 204</span><span>Air</span></span>
+                <span class="k-label-bars"></span>
+                <span class="k-label-bottom">12 pilots · Q4 ’26</span>
+              </div>
+            </div>
+            <div class="project-meta">
+              <div class="project-head">
+                <h3 class="project-name"><span class="project-swatch" style="--swatch: #DCEB4D" aria-hidden="true"></span>Kestrel</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">Positioning, identity system and website for a freight emissions platform that turns messy logistics data into a clear climate case.</p>
+              <div class="project-foot">
+                <ul class="project-tags" aria-label="Project categories">
+                  <li>Logistics</li>
+                  <li>Positioning</li>
+                  <li>Identity &amp; web</li>
+                </ul>
+                <p class="project-result"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>12 enterprise pilots</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Morrow -->
+          <article class="project" data-reveal style="--delay: 90ms">
+            <div class="project-art art-morrow" role="img" aria-label="Morrow brand concept: a soft lilac background with cream and yellow shapes, a large plum serif Morrow wordmark and a cream app screen showing a nurse visit reminder.">
+              <span class="morrow-blob morrow-blob--one" aria-hidden="true"></span>
+              <span class="morrow-blob morrow-blob--two" aria-hidden="true"></span>
+              <span class="morrow-kicker" aria-hidden="true">Morrow — Care for new parents</span>
+              <span class="morrow-count" aria-hidden="true">04 / 04</span>
+              <span class="morrow-word" aria-hidden="true">Morrow</span>
+              <span class="morrow-tag" aria-hidden="true">Care that meets you<br>where you are.</span>
+              <span class="morrow-chip" aria-hidden="true">Here for the fourth trimester</span>
+              <div class="morrow-ui" aria-hidden="true">
+                <div class="morrow-ui-head">
+                  <span>Morning, Lea</span>
+                  <span class="morrow-avatar">L</span>
+                </div>
+                <div class="morrow-art">
+                  <i class="m-sun"></i>
+                  <i class="m-hill"></i>
+                  <i class="m-dot"></i>
+                </div>
+                <div class="morrow-visit">
+                  <span class="morrow-visit-dot"></span>
+                  <span class="morrow-visit-text"><b>Nurse visit</b><small>Thu · 10:30, at home</small></span>
+                  <span class="morrow-visit-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                </div>
+                <div class="morrow-pills"><span>Sleep</span><span>Feeding</span><span>Mood</span></div>
+              </div>
+            </div>
+            <div class="project-meta">
+              <div class="project-head">
+                <h3 class="project-name"><span class="project-swatch" style="--swatch: #C7AEEC" aria-hidden="true"></span>Morrow</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">Brand strategy, identity and digital product design for a modern care service for new parents — clinical rigour, without the coldness.</p>
+              <div class="project-foot">
+                <ul class="project-tags" aria-label="Project categories">
+                  <li>Health</li>
+                  <li>Brand strategy</li>
+                  <li>Product &amp; web</li>
+                </ul>
+                <p class="project-result"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>62% of patients by referral</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="work-more" data-reveal>
+          <p>Four of thirty-six launches. The rest are under NDA, or still in stealth.</p>
+          <a class="link-underline" href="#contact">
+            Ask about a case like yours
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker"><svg class="star-icon kicker-star" aria-hidden="true"><use href="#i-star"></use></svg>02 — Services</p>
+          <h2 class="section-title" id="services-title">Everything an early idea needs to <em>stand up.</em></h2>
+          <p class="section-note">We plug in as your brand and web team, from the first workshop to launch day. Senior people only. No layers, no hand-offs, no forty-slide deck that says “synergy”.</p>
+        </header>
+
+        <div class="service-list">
+          <article class="service" data-reveal>
+            <span class="service-num" aria-hidden="true">01</span>
+            <div class="service-main">
+              <h3 class="service-title">Strategy &amp; story</h3>
+              <div class="service-detail">
+                <p class="service-desc">We sharpen who you are for, what you stand for and why anyone should care. Then we write the words that carry it — from your one-liner to your homepage.</p>
+                <ul class="service-tags" aria-label="Strategy deliverables">
+                  <li>Positioning</li>
+                  <li>Messaging</li>
+                  <li>Naming</li>
+                  <li>Voice &amp; tone</li>
+                </ul>
+              </div>
+            </div>
+            <span class="service-icon" aria-hidden="true"><svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg></span>
+          </article>
+
+          <article class="service" data-reveal>
+            <span class="service-num" aria-hidden="true">02</span>
+            <div class="service-main">
+              <h3 class="service-title">Identity &amp; brand system</h3>
+              <div class="service-detail">
+                <p class="service-desc">A complete visual language, not just a logo. Built to look right on a pitch deck, a billboard and a 16-pixel favicon — and to still feel like you in year three.</p>
+                <ul class="service-tags" aria-label="Identity deliverables">
+                  <li>Logo &amp; marks</li>
+                  <li>Typography</li>
+                  <li>Colour</li>
+                  <li>Motion</li>
+                  <li>Guidelines</li>
+                </ul>
+              </div>
+            </div>
+            <span class="service-icon" aria-hidden="true"><svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg></span>
+          </article>
+
+          <article class="service" data-reveal>
+            <span class="service-num" aria-hidden="true">03</span>
+            <div class="service-main">
+              <h3 class="service-title">Website &amp; product design</h3>
+              <div class="service-detail">
+                <p class="service-desc">Fast, clear, responsive websites that turn a curious visitor into a booked call. Designed and built by the same people, so nothing gets lost in translation.</p>
+                <ul class="service-tags" aria-label="Web deliverables">
+                  <li>UX &amp; UI</li>
+                  <li>Copywriting</li>
+                  <li>Webflow / Framer</li>
+                  <li>Custom build</li>
+                </ul>
+              </div>
+            </div>
+            <span class="service-icon" aria-hidden="true"><svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg></span>
+          </article>
+
+          <article class="service" data-reveal>
+            <span class="service-num" aria-hidden="true">04</span>
+            <div class="service-main">
+              <h3 class="service-title">Launch &amp; momentum</h3>
+              <div class="service-detail">
+                <p class="service-desc">The first ninety days matter most. We arm your team with the decks, templates and campaign assets to keep the story moving long after the site goes live.</p>
+                <ul class="service-tags" aria-label="Launch deliverables">
+                  <li>Pitch decks</li>
+                  <li>Launch kits</li>
+                  <li>Social templates</li>
+                  <li>Design partner</li>
+                </ul>
+              </div>
+            </div>
+            <span class="service-icon" aria-hidden="true"><svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg></span>
+          </article>
+        </div>
+
+        <div class="services-foot" data-reveal>
+          <p><svg class="star-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"></use></svg><span>Not sure what you need yet? Most founders aren’t. That is exactly what the first call is for.</span></p>
+          <a class="btn btn-cream" href="#contact">
+            Let’s figure it out
+            <svg class="icon icon--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio & team -->
+    <section class="studio section" id="studio" aria-labelledby="studio-title">
+      <div class="wrap">
+        <div class="studio-top">
+          <div class="studio-copy" data-reveal>
+            <p class="kicker"><svg class="star-icon kicker-star" aria-hidden="true"><use href="#i-star"></use></svg>03 — The studio</p>
+            <h2 class="section-title" id="studio-title">Small on purpose.<br><em>Senior by design.</em></h2>
+            <p>North Form began in 2019 with a hunch: early-stage founders do not need a bigger agency. They need a sharper one. So we built a studio of three senior partners who do the thinking, the designing and the building themselves.</p>
+            <p>We take on six projects a year. That is small on purpose. It means you get our full attention from the first call to launch day — and a partner who knows your business well enough to challenge it.</p>
+            <a class="link-underline" href="#contact">
+              Work with us
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"></use></svg>
+            </a>
+          </div>
+
+          <aside class="studio-note" data-reveal style="--delay: 140ms" aria-label="A note from the studio">
+            <svg class="star-icon studio-note-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"></use></svg>
+            <p class="studio-note-quote">“We’re not here to make startups look bigger than they are. We’re here to make them look like what they’re about to become.”</p>
+            <p class="studio-note-by">Maya Chen, co-founder</p>
+          </aside>
+        </div>
+
+        <div class="team-head" data-reveal>
+          <h3 class="team-heading">The <em>partners</em></h3>
+          <span class="team-heading-note">The people you meet are the people who do the work.</span>
+        </div>
+
+        <div class="team-grid">
+          <article class="member" data-reveal>
+            <div class="member-photo">
+              <img src="assets/img/team-maya.jpg" width="700" height="840" alt="Portrait of Maya Chen, co-founder and brand director at North Form." loading="lazy" decoding="async">
+              <span class="member-index" aria-hidden="true">01</span>
+            </div>
+            <div class="member-info">
+              <div class="member-name-row">
+                <h3 class="member-name">Maya Chen</h3>
+                <span class="member-role">Co-founder, Brand Director</span>
+              </div>
+              <p class="member-bio">Former brand lead at two fintech scale-ups. Maya turns fuzzy ideas into sentences founders can repeat from memory — and has strong opinions about your pitch deck.</p>
+            </div>
+          </article>
+
+          <article class="member" data-reveal style="--delay: 90ms">
+            <div class="member-photo">
+              <img src="assets/img/team-theo.jpg" width="700" height="840" alt="Portrait of Theo Almeida, co-founder and design and web director at North Form." loading="lazy" decoding="async">
+              <span class="member-index" aria-hidden="true">02</span>
+            </div>
+            <div class="member-info">
+              <div class="member-name-row">
+                <h3 class="member-name">Theo Almeida</h3>
+                <span class="member-role">Co-founder, Design &amp; Web Director</span>
+              </div>
+              <p class="member-bio">The reason your site loads fast and still feels like you. Theo moves between identity, interface and front-end code without dropping a detail.</p>
+            </div>
+          </article>
+
+          <article class="member" data-reveal style="--delay: 180ms">
+            <div class="member-photo">
+              <img src="assets/img/team-ada.jpg" width="700" height="840" alt="Portrait of Ada Laurent, strategy director at North Form." loading="lazy" decoding="async">
+              <span class="member-index" aria-hidden="true">03</span>
+            </div>
+            <div class="member-info">
+              <div class="member-name-row">
+                <h3 class="member-name">Ada Laurent</h3>
+                <span class="member-role">Strategy Director</span>
+              </div>
+              <p class="member-bio">A recovering VC analyst who has sat on the other side of the table. Ada pressure-tests the story until it holds up in a real investor meeting.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="wrap">
+        <div class="testimonial-shell">
+          <div class="testimonial-intro" data-reveal>
+            <p class="kicker"><svg class="star-icon kicker-star" aria-hidden="true"><use href="#i-star"></use></svg>04 — Kind words</p>
+            <h2 class="section-title" id="testimonials-title">Founders, in their <em>own words.</em></h2>
+            <p class="testimonial-lede">We measure success in pipeline, yes. But also in how calm our founders sound on launch day.</p>
+            <p class="testimonial-rating">
+              <span class="testimonial-stars" aria-hidden="true">
+                <svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+                <svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+                <svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+                <svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+                <svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg>
+              </span>
+              4.9 / 5 average partner rating
+            </p>
+          </div>
+
+          <div class="quote-panel" data-quote-root data-reveal style="--delay: 120ms">
+            <svg class="star-icon quote-panel-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"></use></svg>
+
+            <div class="quote-stage">
+              <figure class="quote is-active" id="quote-rill" role="tabpanel" aria-labelledby="tab-rill" data-slide>
+                <blockquote>
+                  <p>“We came in with a pitch deck and a half-formed idea. Six weeks later we had a brand investors kept screenshotting, and a site that finally explained why we mattered.”</p>
+                </blockquote>
+                <figcaption>
+                  <span class="quote-avatar qa-rill" aria-hidden="true">PR</span>
+                  <span class="quote-who">
+                    <strong>Priya Raman</strong>
+                    <span>Co-founder &amp; CEO, Rill</span>
+                  </span>
+                  <span class="quote-result">3.1× qualified demos</span>
+                </figcaption>
+              </figure>
+
+              <figure class="quote" id="quote-onda" role="tabpanel" aria-labelledby="tab-onda" aria-hidden="true" data-slide>
+                <blockquote>
+                  <p>“North Form asked better questions than our board did. They found the one sentence we’d been circling for a year, then built every touchpoint around it. Our waitlist has not slowed down since.”</p>
+                </blockquote>
+                <figcaption>
+                  <span class="quote-avatar qa-onda" aria-hidden="true">MB</span>
+                  <span class="quote-who">
+                    <strong>Marcus Bell</strong>
+                    <span>Founder, Onda</span>
+                  </span>
+                  <span class="quote-result">4.2× waitlist growth</span>
+                </figcaption>
+              </figure>
+
+              <figure class="quote" id="quote-kestrel" role="tabpanel" aria-labelledby="tab-kestrel" aria-hidden="true" data-slide>
+                <blockquote>
+                  <p>“Most studios hand you a logo and disappear. This team stayed until the pipeline moved. Demo requests tripled, and our sales calls got a lot shorter.”</p>
+                </blockquote>
+                <figcaption>
+                  <span class="quote-avatar qa-kestrel" aria-hidden="true">ES</span>
+                  <span class="quote-who">
+                    <strong>Elena Sørensen</strong>
+                    <span>COO, Kestrel</span>
+                  </span>
+                  <span class="quote-result">12 enterprise pilots</span>
+                </figcaption>
+              </figure>
+
+              <figure class="quote" id="quote-morrow" role="tabpanel" aria-labelledby="tab-morrow" aria-hidden="true" data-slide>
+                <blockquote>
+                  <p>“They made a complicated care model feel warm and human without losing a shred of clinical credibility. Patients noticed first. Then the press did.”</p>
+                </blockquote>
+                <figcaption>
+                  <span class="quote-avatar qa-morrow" aria-hidden="true">AO</span>
+                  <span class="quote-who">
+                    <strong>Dr. Amara Osei</strong>
+                    <span>Founder, Morrow</span>
+                  </span>
+                  <span class="quote-result">62% of patients by referral</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="quote-footer">
+              <div class="quote-tabs" role="tablist" aria-label="Choose a client testimonial">
+                <button class="quote-tab" type="button" role="tab" id="tab-rill" aria-controls="quote-rill" aria-selected="true" tabindex="0" data-tab>Rill</button>
+                <button class="quote-tab" type="button" role="tab" id="tab-onda" aria-controls="quote-onda" aria-selected="false" tabindex="-1" data-tab>onda</button>
+                <button class="quote-tab" type="button" role="tab" id="tab-kestrel" aria-controls="quote-kestrel" aria-selected="false" tabindex="-1" data-tab>Kestrel</button>
+                <button class="quote-tab" type="button" role="tab" id="tab-morrow" aria-controls="quote-morrow" aria-selected="false" tabindex="-1" data-tab>Morrow</button>
+              </div>
+              <div class="quote-nav">
+                <button class="quote-arrow" type="button" aria-label="Previous testimonial" data-quote-prev>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-l"></use></svg>
+                </button>
+                <span class="quote-count" aria-hidden="true"><span data-quote-current>01</span> / <span data-quote-total>04</span></span>
+                <button class="quote-arrow" type="button" aria-label="Next testimonial" data-quote-next>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"></use></svg>
+                </button>
+              </div>
+            </div>
+            <p class="sr-only" aria-live="polite" data-quote-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact call to action -->
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <svg class="star-icon cta-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"></use></svg>
+      <div class="wrap">
+        <p class="kicker" data-reveal><svg class="star-icon kicker-star" aria-hidden="true"><use href="#i-star"></use></svg>05 — Start a project</p>
+        <h2 class="cta-title" id="cta-title" data-reveal style="--delay: 80ms">Have an early idea?<br>Let’s give it <em>form.</em></h2>
+
+        <div class="cta-row">
+          <div class="cta-copy" data-reveal style="--delay: 140ms">
+            <p>Tell us what you’re building, who it’s for and where it’s stuck. We’ll reply within two working days with honest thoughts and a clear next step.</p>
+            <div class="cta-actions">
+              <a class="btn btn-ink btn-lg" href="mailto:hello@northform.studio?subject=Project%20inquiry%20%E2%80%94%20North%20Form&amp;body=Hi%20North%20Form%2C%0A%0AWe%27re%20building%3A%20%0AWho%20it%27s%20for%3A%20%0AStage%3A%20%0AWhat%20we%20need%20help%20with%3A%20%0ATimeline%3A%20%0A%0AThanks%21">
+                Start a project
+                <svg class="icon icon--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+              </a>
+              <button class="btn btn-ghost btn-lg" type="button" data-copy-email data-email="hello@northform.studio">
+                <span data-copy-label>Copy email</span>
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+          </div>
+
+          <dl class="cta-meta" data-reveal style="--delay: 220ms">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:hello@northform.studio">hello@northform.studio</a></dd>
+            </div>
+            <div>
+              <dt>Currently</dt>
+              <dd>Booking February 2027<br>2 project slots open</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>Lisbon &amp; Brooklyn<br>Working worldwide</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--light" href="#top" aria-label="North Form, back to top">
+            <svg class="star-icon brand-star" aria-hidden="true"><use href="#i-star"></use></svg>
+            <span class="brand-word">North Form<span class="brand-reg">®</span></span>
+          </a>
+          <p class="footer-blurb">A branding and web studio for early-stage startups. Small team, senior hands, clear thinking.</p>
+          <p class="footer-status"><span class="dot" aria-hidden="true"></span>Available for Q1 2027</p>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-explore">
+          <h2 class="footer-heading" id="footer-explore">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#studio">Studio &amp; team</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Start a project</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Say hello</h2>
+          <div class="footer-contact">
+            <a href="mailto:hello@northform.studio">hello@northform.studio</a>
+            <p class="footer-note">Lisbon, Portugal<br>Brooklyn, New York<br>Working worldwide</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-word" aria-hidden="true">North <em>Form</em><svg class="star-icon" viewBox="0 0 100 100"><use href="#i-star"></use></svg></div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> North Form Studio Lda. All rights reserved.</span>
+        <span>Lisbon time — <span data-local-time>--:--</span></span>
+        <a class="to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-u"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
