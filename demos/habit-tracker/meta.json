@@ -1,0 +1,17 @@
+{
+  "slug": "habit-tracker",
+  "title": "Habit tracker - home screen",
+  "blurb": "A mobile habit tracker home screen with today's habits, a current streak, progress, and bottom tabs.",
+  "category": "App screen",
+  "prompt": "Build the home screen of a habit tracker app, sized for a 390×844 phone screen. Show today's habits, the current streak, and a bottom tab bar. Put everything in one index.html file and use Tailwind CSS from the CDN.",
+  "process": [
+    "Built a single Tailwind CDN page with a warm cream palette, DM Sans text, Fraunces numerals, and inline SVG icons.",
+    "Framed the home screen at 390 x 844 with a status bar, greeting, forest-green streak card, five habit rows, and a floating bottom tab bar.",
+    "Added a last-7-days streak strip, completed count, progress bar, and a raised orange Add button.",
+    "Made each habit toggle update its checked state, the completed count, the progress bar, and the streak when all five habits are done.",
+    "Hid the phone until Tailwind's generated CSS loads to prevent an unstyled flash, and scaled the phone to fit desktop previews."
+  ],
+  "tags": ["mobile", "habit tracker", "tailwind"],
+  "builtWith": "plain HTML/CSS/JS, Tailwind from CDN",
+  "sourceUrl": ""
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F4ED" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23173E2C'/%3E%3Cpath d='M33 12c1.5 9 8 13 8 23a9 9 0 0 1-18 0c0-5 3-9 5-13 1 3 2 5 4 6 0-6 0-11 1-16Z' fill='%23D7F58A'/%3E%3C/svg%3E" />
+  <title>Ritual — Today</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Fraunces"', 'ui-serif', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(23, 62, 44, 0.04)',
+            phone: '0 45px 90px -25px rgba(19, 40, 29, 0.5), 0 12px 28px -12px rgba(19, 40, 29, 0.25)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { -webkit-text-size-adjust: 100%; background-color: #E7E2D6; }
+    body { margin: 0; background-color: #E7E2D6; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible { outline: 2px solid #173E2C; outline-offset: 2px; }
+    nav button[aria-current="page"]:focus-visible { outline-color: #FFB68A; }
+
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .habit {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .habit[aria-pressed="true"] {
+      background-color: #FDFDFA;
+      border-color: #DDE7D9;
+    }
+    .habit[aria-pressed="true"] .habit-check {
+      background-color: #173E2C;
+      border-color: #173E2C;
+      color: #D7F58A;
+    }
+    .habit[aria-pressed="true"] .habit-title {
+      color: #5B6A61;
+    }
+    .habit[aria-pressed="true"] .habit-icon {
+      filter: saturate(0.82);
+    }
+
+    .phone-frame { transform-origin: center; background-color: #F7F4ED; }
+
+    /* Reveal the phone only after Tailwind's generated CSS is in place. */
+    .phone-stage { opacity: 0; }
+    html.tw-ready .phone-stage { opacity: 1; transition: opacity 0.18s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#E7E2D6] font-sans text-[#1B2A22] antialiased selection:bg-[#D7F58A] selection:text-[#173E2C]">
+  <!-- Soft desktop backdrop -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -left-28 top-[-4rem] h-[26rem] w-[26rem] rounded-full bg-[#D7F58A]/35 blur-3xl"></div>
+    <div class="absolute -right-24 bottom-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#F3B68D]/30 blur-3xl"></div>
+    <div class="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-3xl"></div>
+  </div>
+
+  <div class="phone-stage relative flex min-h-screen items-center justify-center overflow-hidden sm:h-[100dvh] sm:min-h-0">
+    <!-- Phone screen: 390 × 844 -->
+    <div class="phone-frame relative flex h-[844px] w-[390px] shrink-0 flex-col overflow-hidden bg-[#F7F4ED] shadow-phone ring-1 ring-black/5 max-[430px]:h-[100dvh] max-[430px]:w-full max-[430px]:shadow-none max-[430px]:ring-0 sm:rounded-[44px] sm:ring-[7px] sm:ring-[#1B241F]">
+
+      <!-- Status bar -->
+      <div class="relative z-20 flex h-11 shrink-0 items-center justify-between px-7 pt-1.5 text-[#1B2A22]">
+        <span class="text-[13px] font-semibold tracking-[0.01em]">9:41</span>
+        <div class="absolute left-1/2 top-[9px] h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-[#1B241F]" aria-hidden="true"></div>
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <!-- Signal -->
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
+            <rect x="0" y="7" width="2.6" height="4" rx="0.8" />
+            <rect x="4.2" y="5" width="2.6" height="6" rx="0.8" />
+            <rect x="8.4" y="2.7" width="2.6" height="8.3" rx="0.8" />
+            <rect x="12.6" y="0" width="2.6" height="11" rx="0.8" />
+          </svg>
+          <!-- Wi-Fi -->
+          <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M1.5 4.2a9.4 9.4 0 0 1 13 0" />
+            <path d="M4.2 6.9a5.6 5.6 0 0 1 7.6 0" />
+            <circle cx="8" cy="10" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+          <!-- Battery -->
+          <svg width="24" height="12" viewBox="0 0 25 12" fill="none">
+            <rect x="0.7" y="0.7" width="20.6" height="10.6" rx="3.1" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2" />
+            <rect x="2.4" y="2.4" width="15.2" height="7.2" rx="1.7" fill="currentColor" />
+            <path d="M23.2 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity="0.45" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Scrollable content -->
+      <main class="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-1 pt-1.5">
+
+        <!-- Greeting -->
+        <header class="flex shrink-0 items-center justify-between">
+          <div class="min-w-0">
+            <p class="mb-1 text-[10.5px] font-bold uppercase tracking-[0.17em] text-[#8A9187]">Tuesday, 15 December</p>
+            <h1 class="truncate text-[23px] font-bold leading-tight tracking-[-0.025em] text-[#1B2A22]">Good morning, Maya</h1>
+          </div>
+          <button type="button" aria-label="Notifications" class="relative ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] border border-[#E9E3D7] bg-white text-[#233A2D] shadow-card transition hover:bg-[#FCFAF4] active:scale-95">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="absolute right-[11px] top-[10px] h-2 w-2 rounded-full bg-[#F29B6B] ring-2 ring-white" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <!-- Current streak -->
+        <section aria-label="Current streak" class="relative mt-3.5 shrink-0 overflow-hidden rounded-[28px] bg-[#173E2C] p-[18px] text-white shadow-[0_16px_32px_-14px_rgba(23,62,44,0.65)]">
+          <div class="pointer-events-none absolute -right-12 -top-20 h-48 w-48 rounded-full bg-[#3D7C58]/70 blur-2xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-[#D7F58A]/15 blur-2xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -right-8 top-8 h-32 w-32 rounded-full border border-white/[0.07]" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -right-1 top-16 h-20 w-20 rounded-full border border-white/[0.06]" aria-hidden="true"></div>
+
+          <div class="relative">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-[10px] bg-[#D7F58A] text-[#173E2C]" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.6 2.2c.4 2.3 1.8 3.9 3.2 5.3 1.8 1.8 3.2 3.8 3.2 6.6A7 7 0 0 1 5 14.1c0-1.6.7-3.1 1.8-4.2.2 1 .8 1.9 1.6 2.4.3-3.2 2-6.1 4.2-10.1Z" />
+                    <path d="M12 12.2c1.6 1.5 2.6 2.8 2.6 4.3a2.6 2.6 0 0 1-5.2 0c0-1.5 1-2.8 2.6-4.3Z" fill="#173E2C" fill-opacity="0.28" />
+                  </svg>
+                </span>
+                <span class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#C7D8CB]">Current streak</span>
+              </div>
+              <span class="rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-[10.5px] font-semibold text-[#E7F4E9]">Best · 21 days</span>
+            </div>
+
+            <div class="mt-3 flex items-end gap-2.5">
+              <span id="streak-count" class="font-display text-[56px] font-semibold leading-[0.8] tracking-[-0.04em] text-white" aria-live="polite">12</span>
+              <div class="pb-0.5">
+                <p class="text-[15px] font-semibold leading-tight text-white">day streak</p>
+                <p id="streak-note" class="mt-1 text-[11.5px] leading-tight text-[#B8CDBE]">You’re on a roll. Keep it going.</p>
+              </div>
+            </div>
+
+            <!-- Last 7 days -->
+            <div id="streak-week" class="mt-3.5 flex items-end justify-between" aria-label="Last 7 days: 6 days complete, today in progress">
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/40">W</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.13] text-[#D7F58A]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/40">T</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.13] text-[#D7F58A]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/40">F</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.13] text-[#D7F58A]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/40">S</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.13] text-[#D7F58A]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/40">S</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.13] text-[#D7F58A]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/40">M</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.13] text-[#D7F58A]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5" aria-current="date">
+                <span class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#D7F58A]">T</span>
+                <span id="today-marker" class="flex h-6 w-6 items-center justify-center rounded-full bg-[#D7F58A] text-[#173E2C] shadow-[0_0_0_4px_rgba(215,245,138,0.14)]">
+                  <span id="today-dot" class="h-2 w-2 rounded-full bg-[#173E2C]" aria-hidden="true"></span>
+                  <svg id="today-check" class="hidden" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Today's habits heading -->
+        <section class="mt-4 flex shrink-0 items-end justify-between" aria-labelledby="today-heading">
+          <div>
+            <h2 id="today-heading" class="text-[21px] font-bold leading-tight tracking-[-0.025em] text-[#1B2A22]">Today’s habits</h2>
+            <p class="mt-1 text-[12px] leading-none text-[#7D877F]" aria-live="polite" aria-atomic="true"><span id="done-count">2</span> of 5 complete</p>
+          </div>
+          <div class="flex items-center gap-2.5 pb-0.5">
+            <div class="h-1.5 w-[74px] overflow-hidden rounded-full bg-[#E6E0D4]" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-label="Today’s progress">
+              <div id="progress-bar" class="h-full w-[40%] rounded-full bg-[#173E2C] transition-[width] duration-300 ease-out"></div>
+            </div>
+            <span id="progress-pct" class="w-8 text-right text-[12px] font-bold tabular-nums text-[#173E2C]">40%</span>
+          </div>
+        </section>
+
+        <!-- Habits -->
+        <ul class="mt-2.5 flex shrink-0 flex-col gap-2" aria-label="Today’s habit checklist">
+
+          <!-- Morning stretch -->
+          <li>
+            <button type="button" class="habit flex h-[68px] w-full items-center gap-3 rounded-[22px] border border-[#EBE5D9] bg-white px-3.5 text-left shadow-card transition duration-200 active:scale-[0.985]" aria-pressed="true">
+              <span class="habit-icon flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[14px] bg-[#FFE6D5] text-[#BF5E2D]" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v5" />
+                  <path d="m4.93 10.93 1.41 1.41" />
+                  <path d="M2 18h2" />
+                  <path d="M20 18h2" />
+                  <path d="m19.07 10.93-1.41 1.41" />
+                  <path d="M22 22H2" />
+                  <path d="m8 7 4-4 4 4" />
+                  <path d="M16 18a4 4 0 0 0-8 0" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="habit-title block truncate text-[14.5px] font-semibold leading-tight tracking-[-0.01em] text-[#1B2A22] transition-colors">Morning stretch</span>
+                <span class="mt-1 block truncate text-[11.5px] leading-none text-[#858D85]">5 min · Mobility</span>
+              </span>
+              <span class="habit-check flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#DDD8CC] bg-white text-transparent transition duration-200" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7" /></svg>
+              </span>
+            </button>
+          </li>
+
+          <!-- Read 20 pages -->
+          <li>
+            <button type="button" class="habit flex h-[68px] w-full items-center gap-3 rounded-[22px] border border-[#EBE5D9] bg-white px-3.5 text-left shadow-card transition duration-200 active:scale-[0.985]" aria-pressed="true">
+              <span class="habit-icon flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[14px] bg-[#E4EFD8] text-[#456F3C]" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="habit-title block truncate text-[14.5px] font-semibold leading-tight tracking-[-0.01em] text-[#1B2A22] transition-colors">Read 20 pages</span>
+                <span class="mt-1 block truncate text-[11.5px] leading-none text-[#858D85]">Atomic Habits · Evening</span>
+              </span>
+              <span class="habit-check flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#DDD8CC] bg-white text-transparent transition duration-200" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7" /></svg>
+              </span>
+            </button>
+          </li>
+
+          <!-- Drink 2L water -->
+          <li>
+            <button type="button" class="habit flex h-[68px] w-full items-center gap-3 rounded-[22px] border border-[#EBE5D9] bg-white px-3.5 text-left shadow-card transition duration-200 active:scale-[0.985]" aria-pressed="false">
+              <span class="habit-icon flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[14px] bg-[#DFEFFA] text-[#3B7BA8]" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+                  <path d="M9 15.5a3 3 0 0 0 2.2 2.8" stroke-opacity="0.55" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="habit-title block truncate text-[14.5px] font-semibold leading-tight tracking-[-0.01em] text-[#1B2A22] transition-colors">Drink 2L water</span>
+                <span class="mt-1 flex items-center gap-2 text-[11.5px] leading-none text-[#858D85]">
+                  <span class="whitespace-nowrap">5 of 8 glasses</span>
+                  <span class="h-1 w-9 shrink-0 overflow-hidden rounded-full bg-[#E6EEF3]" aria-hidden="true">
+                    <span class="block h-full w-[62%] rounded-full bg-[#6CA6CE]"></span>
+                  </span>
+                </span>
+              </span>
+              <span class="habit-check flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#DDD8CC] bg-white text-transparent transition duration-200" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7" /></svg>
+              </span>
+            </button>
+          </li>
+
+          <!-- Meditate 10 min -->
+          <li>
+            <button type="button" class="habit flex h-[68px] w-full items-center gap-3 rounded-[22px] border border-[#EBE5D9] bg-white px-3.5 text-left shadow-card transition duration-200 active:scale-[0.985]" aria-pressed="false">
+              <span class="habit-icon flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[14px] bg-[#ECE5F9] text-[#7457A6]" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20c-2.4-1.9-3.8-4.2-3.8-6.7 1.9 0 3.2.7 3.8 1.9.6-1.2 1.9-1.9 3.8-1.9 0 2.5-1.4 4.8-3.8 6.7Z" />
+                  <path d="M12 20c-3.8 0-6.6-1.7-7.6-4.4 2.2-.5 4.1 0 5.6 1.2" />
+                  <path d="M12 20c3.8 0 6.6-1.7 7.6-4.4-2.2-.5-4.1 0-5.6 1.2" />
+                  <path d="M12 3c1.3 1.5 2 2.9 2 4.2 0 1.3-.7 2.3-2 2.9-1.3-.6-2-1.6-2-2.9C10 5.9 10.7 4.5 12 3Z" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="habit-title block truncate text-[14.5px] font-semibold leading-tight tracking-[-0.01em] text-[#1B2A22] transition-colors">Meditate 10 min</span>
+                <span class="mt-1 block truncate text-[11.5px] leading-none text-[#858D85]">Wind down · Before bed</span>
+              </span>
+              <span class="habit-check flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#DDD8CC] bg-white text-transparent transition duration-200" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7" /></svg>
+              </span>
+            </button>
+          </li>
+
+          <!-- Walk 8,000 steps -->
+          <li>
+            <button type="button" class="habit flex h-[68px] w-full items-center gap-3 rounded-[22px] border border-[#EBE5D9] bg-white px-3.5 text-left shadow-card transition duration-200 active:scale-[0.985]" aria-pressed="false">
+              <span class="habit-icon flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[14px] bg-[#FAEFC9] text-[#98721A]" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" />
+                  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" />
+                  <path d="M16 17h4" />
+                  <path d="M4 13h4" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="habit-title block truncate text-[14.5px] font-semibold leading-tight tracking-[-0.01em] text-[#1B2A22] transition-colors">Walk 8,000 steps</span>
+                <span class="mt-1 block truncate text-[11.5px] leading-none text-[#858D85]">6,240 of 8,000 steps</span>
+              </span>
+              <span class="habit-check flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#DDD8CC] bg-white text-transparent transition duration-200" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7" /></svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </main>
+
+      <!-- Bottom tab bar -->
+      <nav aria-label="Primary" class="relative z-10 mx-4 mb-5 mt-2 flex h-[70px] shrink-0 items-center justify-between rounded-[26px] border border-white/80 bg-white/95 px-2.5 shadow-[0_18px_38px_-14px_rgba(23,62,44,0.3)] backdrop-blur">
+        <!-- Today (active) -->
+        <button type="button" aria-current="page" class="flex h-[54px] min-w-[68px] flex-col items-center justify-center gap-1 rounded-[19px] bg-[#173E2C] px-4 text-[#F7F4ED] shadow-[0_8px_16px_-8px_rgba(23,62,44,0.7)]">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.42 1.42" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <span class="text-[10px] font-semibold leading-none tracking-[0.01em]">Today</span>
+        </button>
+
+        <!-- Stats -->
+        <button type="button" class="flex h-[54px] min-w-[52px] flex-col items-center justify-center gap-1 rounded-[18px] px-2 text-[#7B857C] transition hover:bg-[#F5F1E8] hover:text-[#173E2C] active:scale-95">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M8 17v-5" />
+            <path d="M13 17V8" />
+            <path d="M18 17v-8" />
+          </svg>
+          <span class="text-[10px] font-semibold leading-none tracking-[0.01em]">Stats</span>
+        </button>
+
+        <!-- Add habit -->
+        <button type="button" aria-label="Add habit" class="-mt-8 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[20px] bg-[#FFB68A] text-[#173E2C] shadow-[0_12px_22px_-8px_rgba(180,93,42,0.6)] ring-4 ring-[#F7F4ED] transition hover:bg-[#FFAD7C] active:scale-95">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+        </button>
+
+        <!-- Habits -->
+        <button type="button" class="flex h-[54px] min-w-[52px] flex-col items-center justify-center gap-1 rounded-[18px] px-2 text-[#7B857C] transition hover:bg-[#F5F1E8] hover:text-[#173E2C] active:scale-95">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 6 2 2 4-4" />
+            <path d="m3 13 2 2 4-4" />
+            <path d="m3 20 2 2 4-4" />
+            <path d="M13 6h8" />
+            <path d="M13 13h8" />
+            <path d="M13 20h8" />
+          </svg>
+          <span class="text-[10px] font-semibold leading-none tracking-[0.01em]">Habits</span>
+        </button>
+
+        <!-- Profile -->
+        <button type="button" class="flex h-[54px] min-w-[52px] flex-col items-center justify-center gap-1 rounded-[18px] px-2 text-[#7B857C] transition hover:bg-[#F5F1E8] hover:text-[#173E2C] active:scale-95">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+          <span class="text-[10px] font-semibold leading-none tracking-[0.01em]">Profile</span>
+        </button>
+      </nav>
+
+      <!-- Home indicator -->
+      <div class="pointer-events-none absolute bottom-[7px] left-1/2 z-20 h-[4px] w-[112px] -translate-x-1/2 rounded-full bg-[#1B2A22]/80" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Wait for Tailwind's generated utility CSS before showing the phone.
+      // This prevents a flash of unstyled content while the CDN script runs.
+      (function revealWhenStyled(attempt) {
+        const root = document.documentElement;
+        const tailwindReady = Array.from(document.querySelectorAll('style'))
+          .some((sheet) => sheet.textContent.includes('--tw-'));
+
+        if (tailwindReady || attempt >= 30) {
+          requestAnimationFrame(() => root.classList.add('tw-ready'));
+          return;
+        }
+        requestAnimationFrame(() => revealWhenStyled(attempt + 1));
+      })(0);
+
+      // Keep the full 390 × 844 phone visible on shorter desktop windows.
+      const phoneFrame = document.querySelector('.phone-frame');
+      function fitPhone() {
+        if (window.innerWidth <= 430) {
+          phoneFrame.style.scale = '1';
+          return;
+        }
+        const availableHeight = window.innerHeight - 36;
+        const scale = Math.min(1, availableHeight / 858);
+        phoneFrame.style.scale = String(Math.max(0.5, scale));
+      }
+      fitPhone();
+      window.addEventListener('resize', fitPhone);
+
+      const habits = Array.from(document.querySelectorAll('.habit'));
+      const total = habits.length;
+      const doneCount = document.getElementById('done-count');
+      const progressBar = document.getElementById('progress-bar');
+      const progressWrap = progressBar.parentElement;
+      const progressPct = document.getElementById('progress-pct');
+      const streakCount = document.getElementById('streak-count');
+      const streakNote = document.getElementById('streak-note');
+      const streakWeek = document.getElementById('streak-week');
+      const todayDot = document.getElementById('today-dot');
+      const todayCheck = document.getElementById('today-check');
+      const baseStreak = 12;
+
+      function updateProgress() {
+        const done = habits.filter((habit) => habit.getAttribute('aria-pressed') === 'true').length;
+        const pct = Math.round((done / total) * 100);
+        const allDone = done === total;
+
+        doneCount.textContent = String(done);
+        progressPct.textContent = pct + '%';
+        progressBar.style.width = pct + '%';
+        progressWrap.setAttribute('aria-valuenow', String(done));
+
+        // The 12-day streak covers the six completed days in the strip + earlier days.
+        // Today joins the streak only when all five habits are complete.
+        streakCount.textContent = String(baseStreak + (allDone ? 1 : 0));
+        todayDot.classList.toggle('hidden', allDone);
+        todayCheck.classList.toggle('hidden', !allDone);
+        streakNote.textContent = allDone
+          ? 'Today is complete. See you tomorrow.'
+          : 'You’re on a roll. Keep it going.';
+        streakWeek.setAttribute('aria-label', allDone
+          ? 'Last 7 days: 7 days complete, including today'
+          : 'Last 7 days: 6 days complete, today in progress');
+      }
+
+      updateProgress();
+
+      habits.forEach((habit) => {
+        habit.addEventListener('click', () => {
+          const isDone = habit.getAttribute('aria-pressed') === 'true';
+          habit.setAttribute('aria-pressed', String(!isDone));
+          updateProgress();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
