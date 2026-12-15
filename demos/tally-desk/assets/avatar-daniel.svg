@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Placeholder portrait: Daniel Okafor -->
+  <rect width="120" height="120" rx="60" fill="#CFE3C1"/>
+  <path d="M13 122c3-22 21-35 47-35s44 13 47 35Z" fill="#1D3D36"/>
+  <rect x="50" y="71" width="20" height="24" rx="9" fill="#70452F"/>
+  <path d="M49 86 60 99l11-13-6-3H55Z" fill="#FFF7EA"/>
+  <path d="M49 86 60 99l-13 23H29c2-17 10-29 20-36ZM71 86 60 99l13 23h18c-2-17-10-29-20-36Z" fill="#2B554B"/>
+  <circle cx="39" cy="56" r="4" fill="#7D4F37"/>
+  <circle cx="81" cy="56" r="4" fill="#7D4F37"/>
+  <ellipse cx="60" cy="52" rx="19" ry="23" fill="#8A573C"/>
+  <path d="M40 48c0-15 9-24 20-24 13 0 21 9 20 24-5-7-12-9-20-9-8 0-15 2-20 9Z" fill="#18120F"/>
+  <circle cx="53" cy="55" r="7" fill="none" stroke="#F1C66A" stroke-width="1.8"/>
+  <circle cx="68" cy="55" r="7" fill="none" stroke="#F1C66A" stroke-width="1.8"/>
+  <path d="M60 55h1" stroke="#F1C66A" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="53" cy="55" r="1.8" fill="#18120F"/>
+  <circle cx="68" cy="55" r="1.8" fill="#18120F"/>
+  <path d="M54 66c4 4 9 4 13 0" fill="none" stroke="#18120F" stroke-width="2" stroke-linecap="round"/>
+</svg>

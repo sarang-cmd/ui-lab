@@ -1,0 +1,21 @@
+{
+  "slug": "tally-desk",
+  "title": "Tally Desk - SaaS landing page",
+  "blurb": "A responsive landing page for Tally Desk, an AI invoice tool for small accounting firms.",
+  "category": "Landing page",
+  "prompt": "Build a landing page for \"Tally Desk\", an AI tool that helps small accounting firms automate invoice processing. Sections: navigation, hero with headline and call to action, logo strip, 3 key features, how it works (3 steps), pricing with 3 plans, testimonials, FAQ, footer. Write all the copy yourself. Build it as a single responsive page with HTML, CSS and vanilla JavaScript. Use placeholder images where needed.",
+  "process": [
+    "Built a forest-green and warm-paper landing page with Instrument Serif headlines, DM Sans body copy, and DM Mono labels.",
+    "Wrote all the copy: hero, six-firm logo strip, three feature cards, three-step workflow, three pricing plans, three testimonials, six FAQs, and footer.",
+    "Built the invoice preview in HTML/CSS with local SVG portraits and local WOFF2 fonts.",
+    "Added vanilla JS for the mobile menu, pricing toggle, FAQ accordion, sticky header link tracking, and scroll reveals.",
+    "Pointed demo and trial buttons at pre-filled email links because there is no backend, and added reduced-motion support.",
+    "Checked the page in Chromium from 320px to 1440px, fixed overflow and mobile issues, and verified clicks and asset loading."
+  ],
+  "tags": [
+    "saas",
+    "landing page"
+  ],
+  "builtWith": "plain HTML/CSS/JS",
+  "sourceUrl": ""
+}

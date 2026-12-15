@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Placeholder portrait: Priya Raman -->
+  <rect width="120" height="120" rx="60" fill="#F3C8B6"/>
+  <path d="M35 58c0-25 10-39 25-39s25 14 25 39v24c0 7-5 12-11 15H46c-6-3-11-8-11-15Z" fill="#241B18"/>
+  <path d="M13 122c3-22 21-35 47-35s44 13 47 35Z" fill="#1B463B"/>
+  <rect x="50" y="71" width="20" height="24" rx="9" fill="#AD6445"/>
+  <path d="M49 86 60 99l11-13-5-3H54Z" fill="#FFF7EA"/>
+  <path d="M49 86 60 99l-13 23H30c2-17 9-29 19-36ZM71 86 60 99l13 23h17c-2-17-9-29-19-36Z" fill="#25594B"/>
+  <circle cx="39" cy="58" r="4" fill="#B96F4E"/>
+  <circle cx="81" cy="58" r="4" fill="#B96F4E"/>
+  <ellipse cx="60" cy="54" rx="19" ry="23" fill="#C47A57"/>
+  <path d="M41 52c0-17 8-27 20-27 13 0 20 10 19 27-4-10-11-15-19-15-8 0-15 6-20 15Z" fill="#241B18"/>
+  <circle cx="53" cy="55" r="1.8" fill="#2A1A13"/>
+  <circle cx="68" cy="55" r="1.8" fill="#2A1A13"/>
+  <path d="M54 65c4 4 9 4 13 0" fill="none" stroke="#2A1A13" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="38" cy="68" r="2.8" fill="#F0643A"/>
+  <circle cx="82" cy="68" r="2.8" fill="#F0643A"/>
+</svg>

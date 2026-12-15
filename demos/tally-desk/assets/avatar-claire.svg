@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Placeholder portrait: Claire Dubois -->
+  <rect width="120" height="120" rx="60" fill="#F5D7A7"/>
+  <path d="M35 62c0-28 10-43 25-43s25 15 25 43v20c0 9-6 16-13 20H48c-7-4-13-11-13-20Z" fill="#6B3D2A"/>
+  <path d="M13 122c3-22 21-35 47-35s44 13 47 35Z" fill="#E15F34"/>
+  <rect x="50" y="73" width="20" height="22" rx="9" fill="#DDA482"/>
+  <path d="M49 86 60 99l11-13-5-3H54Z" fill="#FFF7EA"/>
+  <path d="M49 86 60 99l-13 23H31c2-16 9-28 18-36ZM71 86 60 99l13 23h16c-2-16-9-28-18-36Z" fill="#F27A50"/>
+  <circle cx="39" cy="58" r="4" fill="#E7B08F"/>
+  <circle cx="81" cy="58" r="4" fill="#E7B08F"/>
+  <ellipse cx="60" cy="54" rx="19" ry="23" fill="#F0BD9E"/>
+  <path d="M40 54c0-19 8-29 21-29 14 0 22 12 19 35-2-8-5-15-10-20-8 5-19 7-30 6v8Z" fill="#6B3D2A"/>
+  <circle cx="53" cy="56" r="1.8" fill="#342018"/>
+  <circle cx="68" cy="56" r="1.8" fill="#342018"/>
+  <path d="M54 66c4 4 9 4 13 0" fill="none" stroke="#342018" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="38" cy="67" r="2.5" fill="#FFF7EA"/>
+  <circle cx="82" cy="67" r="2.5" fill="#FFF7EA"/>
+</svg>
