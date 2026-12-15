@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Still is a meditation app with short, gentle practices for calmer mornings, softer evenings, and the moments in between.">
+  <meta name="theme-color" content="#f3eee3">
+  <title>Still — Let the quiet find you</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%231f352b'/%3E%3Cpath d='M11 21c3-4.5 6-4.5 9 0s6 4.5 9 0' stroke='%23f5e6ca' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='13.5' r='2' fill='%23e2a47d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f352b;
+      --ink-soft: #4d6055;
+      --ink-muted: #63746a;
+      --cream: #f6f1e6;
+      --terracotta: #d38d69;
+      --sage: #8eae9e;
+      --ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #f3eee3;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(95% 80% at 88% 12%, rgba(246, 210, 176, 0.62) 0%, rgba(246, 210, 176, 0) 58%),
+        radial-gradient(85% 75% at 2% 96%, rgba(177, 201, 180, 0.6) 0%, rgba(177, 201, 180, 0) 60%),
+        linear-gradient(155deg, #f8f4eb 0%, #f2ecdf 55%, #ebe6d9 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: #f0c8a8;
+      color: var(--ink);
+    }
+
+    /* ---------- Ambient background ---------- */
+    .ambient {
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ambient--peach {
+      top: -24vw;
+      right: -14vw;
+      width: 58vw;
+      height: 58vw;
+      background: radial-gradient(circle, rgba(243, 190, 148, 0.42) 0%, rgba(243, 190, 148, 0) 68%);
+      animation: ambient-drift 24s ease-in-out infinite alternate;
+    }
+
+    .ambient--sage {
+      bottom: -26vw;
+      left: -18vw;
+      width: 52vw;
+      height: 52vw;
+      background: radial-gradient(circle, rgba(154, 184, 164, 0.4) 0%, rgba(154, 184, 164, 0) 68%);
+      animation: ambient-drift 28s ease-in-out -9s infinite alternate-reverse;
+    }
+
+    @keyframes ambient-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-3vw, 2.5vw, 0) scale(1.08); }
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0.16;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* ---------- Layout ---------- */
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1500px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: clamp(22px, 3vw, 40px) clamp(22px, 5.2vw, 78px) clamp(28px, 4vw, 48px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      opacity: 0;
+      animation: topbar-in 0.9s var(--ease-out) 0.1s both;
+    }
+
+    @keyframes topbar-in {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 3px 4px 3px 0;
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid #b46d50;
+      outline-offset: 5px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      filter: drop-shadow(0 6px 12px rgba(31, 53, 43, 0.18));
+    }
+
+    .brand-word {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-word span {
+      color: var(--terracotta);
+    }
+
+    .top-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0;
+      color: #5a6b61;
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .top-note-dot {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--terracotta);
+      animation: pulse-dot 3.6s ease-out 1.4s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(211, 141, 105, 0.55); }
+      60%, 100% { box-shadow: 0 0 0 9px rgba(211, 141, 105, 0); }
+    }
+
+    .hero-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(20px, 3.5vw, 60px);
+      padding-block: clamp(26px, 4vh, 52px) clamp(6px, 2vh, 22px);
+    }
+
+    /* ---------- Copy ---------- */
+    .copy {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .reveal {
+      opacity: 0;
+      animation: rise 0.95s var(--ease-out) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      margin: 0 0 clamp(18px, 2.6vh, 28px);
+      color: #53645a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation-delay: 0.26s;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      flex: none;
+      background: #c47f5c;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(4rem, 7.8vw, 8.2rem);
+      font-weight: 340;
+      font-variation-settings: "opsz" 144, "SOFT" 35, "WONK" 1;
+      line-height: 1.08;
+      letter-spacing: -0.048em;
+    }
+
+    h1 .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.2em;
+      margin-bottom: -0.2em;
+    }
+
+    h1 .line > span {
+      display: inline-block;
+      transform-origin: left bottom;
+      animation: line-up 1.05s var(--ease-out) both;
+    }
+
+    h1 .line:nth-child(1) > span { animation-delay: 0.32s; }
+    h1 .line:nth-child(2) > span { animation-delay: 0.44s; }
+    h1 .line:nth-child(3) > span { animation-delay: 0.56s; }
+
+    @keyframes line-up {
+      from { opacity: 0; transform: translateY(112%) rotate(2.5deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0); }
+    }
+
+    h1 em {
+      position: relative;
+      display: inline-block;
+      font-weight: 360;
+      font-style: italic;
+      letter-spacing: -0.04em;
+    }
+
+    .swash {
+      position: absolute;
+      left: 1%;
+      bottom: -0.12em;
+      width: 100%;
+      height: 0.22em;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .swash path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw-line 0.95s var(--ease-soft) 1.12s both;
+    }
+
+    @keyframes draw-line {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .lead {
+      max-width: 43ch;
+      margin: clamp(20px, 2.8vh, 30px) 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.25vw, 1.17rem);
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: -0.006em;
+      animation-delay: 0.74s;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 17px;
+      margin-top: clamp(26px, 3.6vh, 38px);
+      animation-delay: 0.88s;
+    }
+
+    .download-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 9px 9px 9px 27px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow:
+        0 18px 36px -14px rgba(31, 53, 43, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f8f2e5;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition:
+        transform 0.35s var(--ease-out),
+        box-shadow 0.35s ease,
+        background-color 0.35s ease;
+    }
+
+    .download-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.18) 50%, transparent 72%);
+      transform: translateX(-130%);
+      transition: transform 0.85s var(--ease-soft);
+    }
+
+    .download-btn:hover {
+      background: #274438;
+      box-shadow:
+        0 24px 42px -14px rgba(31, 53, 43, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .download-btn:hover::before {
+      transform: translateX(130%);
+    }
+
+    .download-btn:active {
+      transform: translateY(-1px) scale(0.985);
+    }
+
+    .download-btn:focus-visible {
+      outline: 2px solid #b46d50;
+      outline-offset: 4px;
+    }
+
+    .btn-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 50%;
+      background: #f0c7a4;
+      color: var(--ink);
+      transition: background-color 0.35s ease;
+    }
+
+    .btn-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .download-btn:hover .btn-icon {
+      background: #f7d7ba;
+    }
+
+    .download-btn:hover .btn-icon svg {
+      animation: arrow-nudge 1.1s ease-in-out infinite;
+    }
+
+    .download-btn:active .btn-icon svg {
+      animation: none;
+    }
+
+    @keyframes arrow-nudge {
+      0%, 100% { transform: translateY(-1px); }
+      50% { transform: translateY(3px); }
+    }
+
+    .cta-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 9px;
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.005em;
+      transition: color 0.35s ease;
+    }
+
+    .cta-note .dot {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .cta-note.is-coming {
+      color: var(--ink);
+    }
+
+    /* ---------- Breathing visual ---------- */
+    .visual {
+      justify-self: end;
+      width: min(100%, 590px);
+      opacity: 0;
+      animation: visual-in 1.35s var(--ease-out) 0.34s both;
+    }
+
+    @keyframes visual-in {
+      from { opacity: 0; transform: translateY(26px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      width: 86%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 191, 146, 0.9) 0%, rgba(244, 199, 162, 0.5) 37%, rgba(244, 199, 162, 0) 70%);
+      filter: blur(14px);
+      opacity: 0.55;
+      animation: halo-breathe 10s var(--ease-soft) 1.8s infinite both;
+    }
+
+    @keyframes halo-breathe {
+      0%, 100% { opacity: 0.55; transform: scale(0.93); }
+      40%, 50% { opacity: 0.92; transform: scale(1.07); }
+      90% { opacity: 0.55; transform: scale(0.93); }
+    }
+
+    .orbit-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .orbit-lines .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw-line 1.9s var(--ease-soft) both;
+    }
+
+    .orbit-lines .arc-a { animation-delay: 0.95s; }
+    .orbit-lines .arc-b { animation-delay: 1.2s; }
+    .orbit-lines .arc-c { animation-delay: 1.35s; }
+    .orbit-lines .arc-d { animation-delay: 1.05s; }
+
+    .orbit-lines .spin-dash {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin 95s linear infinite;
+    }
+
+    .orbit-lines .mark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mark-in 0.8s var(--ease-out) 1.7s both;
+    }
+
+    @keyframes mark-in {
+      from { opacity: 0; transform: scale(0); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit--one {
+      width: 86%;
+      aspect-ratio: 1;
+      animation: spin 34s linear infinite;
+    }
+
+    .orbit--two {
+      width: 66%;
+      aspect-ratio: 1;
+      animation: spin 50s linear infinite reverse;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-dot {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #e2a079;
+      box-shadow:
+        0 0 0 5px rgba(226, 160, 121, 0.18),
+        0 0 18px rgba(226, 160, 121, 0.55);
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-dot--small {
+      width: 9px;
+      height: 9px;
+      background: #2f5141;
+      box-shadow:
+        0 0 0 4px rgba(47, 81, 65, 0.12),
+        0 0 14px rgba(47, 81, 65, 0.28);
+    }
+
+    .breath {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 55%;
+      aspect-ratio: 1;
+      animation: breathe 10s var(--ease-soft) 1.8s infinite both;
+      will-change: transform;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.92); }
+      40%, 50% { transform: scale(1.055); }
+      90% { transform: scale(0.92); }
+    }
+
+    .orb {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 33% 28%, #fffdf8 0%, #fff4e2 12%, rgba(255, 244, 226, 0) 38%),
+        radial-gradient(circle at 70% 24%, rgba(255, 232, 205, 0.9) 0%, rgba(255, 232, 205, 0) 44%),
+        radial-gradient(circle at 82% 82%, #e8a47d 0%, rgba(232, 164, 125, 0.7) 22%, rgba(232, 164, 125, 0) 53%),
+        radial-gradient(circle at 18% 80%, #7fa28e 0%, rgba(127, 162, 142, 0.8) 20%, rgba(127, 162, 142, 0) 56%),
+        linear-gradient(145deg, #f9e9cf 0%, #f2cfae 43%, #cdbfa3 68%, #9eb8a6 100%);
+      box-shadow:
+        inset -30px -36px 64px rgba(37, 65, 52, 0.24),
+        inset 22px 22px 52px rgba(255, 250, 240, 0.8),
+        0 46px 90px -30px rgba(32, 55, 44, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: 7%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 0 0 1px rgba(31, 53, 43, 0.035);
+    }
+
+    .orb::after {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: 11%;
+      width: 56%;
+      height: 34%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0) 70%);
+      filter: blur(2px);
+      transform: rotate(-24deg);
+      pointer-events: none;
+    }
+
+    .orb-copy {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .label {
+      grid-area: 1 / 1;
+      color: #1c3228;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.35rem, 2.15vw, 1.75rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .label--in {
+      animation: label-in 10s var(--ease-soft) 1.8s infinite both;
+    }
+
+    .label--out {
+      animation: label-out 10s var(--ease-soft) 1.8s infinite both;
+    }
+
+    @keyframes label-in {
+      0%, 7% { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+      16% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      38% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      47%, 100% { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+    }
+
+    @keyframes label-out {
+      0%, 52% { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+      62% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      86% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      95%, 100% { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+    }
+
+    .mote {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: drift var(--dur, 8s) ease-in-out var(--delay, 0s) infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(var(--x, 8px), var(--y, -12px), 0) scale(var(--s, 1.12)); }
+    }
+
+    .mote--1 {
+      top: 13%;
+      left: 14%;
+      width: 13px;
+      height: 13px;
+      background: #e4a37c;
+      box-shadow: 0 6px 14px rgba(196, 127, 92, 0.25);
+      opacity: 0.88;
+      --x: 11px;
+      --y: -15px;
+      --s: 1.18;
+      --dur: 7.5s;
+      --delay: -1.2s;
+    }
+
+    .mote--2 {
+      top: 20%;
+      right: 9%;
+      width: 7px;
+      height: 7px;
+      background: #2f5141;
+      opacity: 0.55;
+      --x: -9px;
+      --y: 11px;
+      --s: 1.3;
+      --dur: 9.5s;
+      --delay: -3s;
+    }
+
+    .mote--3 {
+      bottom: 13%;
+      left: 10%;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #6f927f;
+      opacity: 0.7;
+      --x: 10px;
+      --y: -10px;
+      --s: 1.14;
+      --dur: 8.5s;
+      --delay: -4.4s;
+    }
+
+    .mote--4 {
+      right: 12%;
+      bottom: 22%;
+      width: 9px;
+      height: 9px;
+      background: #e8b28f;
+      box-shadow: 0 5px 12px rgba(196, 127, 92, 0.2);
+      opacity: 0.9;
+      --x: -8px;
+      --y: -13px;
+      --s: 1.22;
+      --dur: 10.5s;
+      --delay: -2.2s;
+    }
+
+    .mote--5 {
+      top: 6%;
+      left: 47%;
+      width: 5px;
+      height: 5px;
+      background: #2f5141;
+      opacity: 0.42;
+      --x: 5px;
+      --y: 10px;
+      --s: 1.3;
+      --dur: 6.8s;
+      --delay: -3.8s;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px), (max-width: 960px) and (max-height: 560px) {
+      .hero {
+        padding: 22px clamp(22px, 5vw, 42px) 34px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: clamp(8px, 2.6vh, 26px);
+        padding-block: clamp(34px, 6vh, 64px) 0;
+      }
+
+      .copy {
+        max-width: 640px;
+      }
+
+      h1 {
+        font-size: clamp(3.7rem, 12vw, 6.6rem);
+      }
+
+      .lead {
+        max-width: 40ch;
+      }
+
+      .visual {
+        justify-self: center;
+        width: min(100%, 470px);
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 17px 20px 26px;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-word {
+        font-size: 1.62rem;
+      }
+
+      .top-note {
+        display: none;
+      }
+
+      .hero-grid {
+        gap: 20px;
+        padding-block: clamp(26px, 5vh, 46px) 0;
+      }
+
+      .eyebrow {
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 0.64rem;
+        letter-spacing: 0.15em;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 14.8vw, 4.35rem);
+      }
+
+      .lead {
+        max-width: 36ch;
+        margin-top: 20px;
+        font-size: 0.98rem;
+        line-height: 1.62;
+      }
+
+      .actions {
+        gap: 14px;
+        margin-top: 25px;
+      }
+
+      .download-btn {
+        gap: 16px;
+        padding: 8px 8px 8px 22px;
+        font-size: 0.94rem;
+      }
+
+      .btn-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .cta-note {
+        font-size: 0.76rem;
+      }
+
+      .visual {
+        width: min(100%, 336px);
+      }
+    }
+
+    @media (max-height: 880px) and (min-width: 761px) {
+      .hero {
+        padding-top: clamp(16px, 2.6vh, 30px);
+        padding-bottom: clamp(16px, 2.8vh, 28px);
+      }
+
+      .hero-grid {
+        padding-block: clamp(10px, 2.2vh, 22px) 0;
+      }
+
+      .visual {
+        width: min(100%, 520px);
+      }
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .ambient,
+      .top-note-dot,
+      .topbar,
+      .reveal,
+      h1 .line > span,
+      .visual,
+      .swash path,
+      .orbit-lines .draw,
+      .orbit-lines .spin-dash,
+      .orbit-lines .mark,
+      .orbit,
+      .glow,
+      .breath,
+      .label--in,
+      .label--out,
+      .mote,
+      .download-btn::before,
+      .download-btn:hover .btn-icon svg {
+        animation: none;
+      }
+
+      .topbar,
+      .reveal,
+      .visual,
+      h1 .line > span {
+        opacity: 1;
+        transform: none;
+      }
+
+      .swash path,
+      .orbit-lines .draw {
+        stroke-dashoffset: 0;
+      }
+
+      .orbit-lines .mark {
+        opacity: 1;
+        transform: none;
+      }
+
+      .glow {
+        opacity: 0.78;
+        transform: none;
+      }
+
+      .breath {
+        transform: scale(1);
+        will-change: auto;
+      }
+
+      .label--in,
+      .label--out {
+        display: none;
+      }
+
+      .label--rest {
+        opacity: 1;
+      }
+
+      .mote {
+        transform: none;
+      }
+
+      .download-btn,
+      .btn-icon {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="ambient ambient--peach" aria-hidden="true"></div>
+  <div class="ambient ambient--sage" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="hero">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Still, back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="19" fill="#1f352b"/>
+          <path d="M10.5 21.5c3.2-4.8 6.4-4.8 9.5 0s6.3 4.8 9.5 0" fill="none" stroke="#f5e6ca" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="20" cy="13.2" r="2.1" fill="#e2a47d"/>
+        </svg>
+        <span class="brand-word">still<span>.</span></span>
+      </a>
+      <p class="top-note">
+        <span class="top-note-dot" aria-hidden="true"></span>
+        A quieter way to begin
+      </p>
+    </header>
+
+    <div class="hero-grid">
+      <section class="copy" aria-labelledby="hero-title">
+        <p class="eyebrow reveal">Meditation, made gentle</p>
+
+        <h1 id="hero-title" aria-label="Let the quiet find you.">
+          <span class="line" aria-hidden="true"><span>Let the</span></span>
+          <span class="line" aria-hidden="true"><span><em>quiet<svg class="swash" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13 C 48 4, 108 3, 158 8 C 184 11, 212 11, 236 5" fill="none" stroke="#d18b67" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/></svg></em></span></span>
+          <span class="line" aria-hidden="true"><span>find you.</span></span>
+        </h1>
+
+        <p class="lead reveal">Short, soothing meditations for calmer mornings, softer evenings, and all the moments in between.</p>
+
+        <div class="actions reveal">
+          <button class="download-btn" type="button" id="download-btn" aria-describedby="cta-note">
+            <span>Download Still</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 4v15m0 0-6-6m6 6 6-6"/>
+              </svg>
+            </span>
+          </button>
+          <p class="cta-note" id="cta-note" role="status" aria-live="polite">
+            <span>Free on iOS &amp; Android</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>No experience needed</span>
+          </p>
+        </div>
+      </section>
+
+      <div class="visual" aria-hidden="true">
+        <div class="scene">
+          <div class="glow"></div>
+
+          <svg class="orbit-lines" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="arc-peach" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d18b67" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#d18b67" stop-opacity="0.05"/>
+              </linearGradient>
+              <linearGradient id="arc-green" x1="1" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#335647" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#335647" stop-opacity="0.03"/>
+              </linearGradient>
+              <linearGradient id="arc-mix" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#6f927f" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#d18b67" stop-opacity="0.2"/>
+              </linearGradient>
+            </defs>
+
+            <circle cx="300" cy="300" r="284" fill="none" stroke="#2a4438" stroke-opacity="0.1" stroke-width="1"/>
+            <circle class="spin-dash" cx="300" cy="300" r="228" fill="none" stroke="#2a4438" stroke-opacity="0.2" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.5 11"/>
+
+            <path class="draw arc-a" d="M404.9 40.4 A280 280 0 0 1 579.3 280.5" fill="none" stroke="url(#arc-peach)" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>
+            <path class="draw arc-b" d="M195.1 559.6 A280 280 0 0 1 20.7 319.5" fill="none" stroke="url(#arc-green)" stroke-width="2.2" stroke-linecap="round" pathLength="1"/>
+            <path class="draw arc-c" d="M61.6 231.6 A248 248 0 0 1 223.4 64.1" fill="none" stroke="url(#arc-mix)" stroke-width="1.8" stroke-linecap="round" pathLength="1"/>
+            <path class="draw arc-d" d="M419 93.9 A238 238 0 0 1 529.9 238.4" fill="none" stroke="url(#arc-peach)" stroke-width="1.8" stroke-linecap="round" pathLength="1"/>
+
+            <circle class="mark" cx="404.9" cy="40.4" r="4" fill="#d18b67"/>
+            <circle class="mark" cx="20.7" cy="319.5" r="3" fill="#335647" fill-opacity="0.7"/>
+          </svg>
+
+          <div class="orbit orbit--one"><span class="orbit-dot"></span></div>
+          <div class="orbit orbit--two"><span class="orbit-dot orbit-dot--small"></span></div>
+
+          <div class="breath">
+            <div class="orb">
+              <div class="orb-copy">
+                <span class="label label--rest">be still</span>
+                <span class="label label--in">breathe in</span>
+                <span class="label label--out">breathe out</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="mote mote--1"></span>
+          <span class="mote mote--2"></span>
+          <span class="mote mote--3"></span>
+          <span class="mote mote--4"></span>
+          <span class="mote mote--5"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var button = document.getElementById("download-btn");
+      var note = document.getElementById("cta-note");
+
+      if (!button || !note) return;
+
+      button.addEventListener("click", function () {
+        note.innerHTML = '<span>Still is almost ready</span><span class="dot" aria-hidden="true">·</span><span>Check back soon for the download link</span>';
+        note.classList.add("is-coming");
+      });
+    })();
+  </script>
+</body>
+</html>

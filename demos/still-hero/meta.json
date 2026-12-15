@@ -1,0 +1,17 @@
+{
+  "slug": "still-hero",
+  "title": "Still - animated hero",
+  "blurb": "An animated hero for Still, a meditation app, with a breathing orb and gentle motion.",
+  "category": "Motion",
+  "prompt": "Build an animated hero section for a meditation app called Still: the headline, a short line of copy, a download button, and an animation that plays on load and keeps moving gently. Respect prefers-reduced-motion. Put everything in one index.html file.",
+  "process": [
+    "Built a self-contained hero with a warm cream, sage, and terracotta palette, an editorial serif headline, and a soft central orb.",
+    "Added a 10-second breathing loop with changing labels, slow orbit rings, drifting specks, and slowly moving background light.",
+    "Staggered the load-in for the headline, copy, button, and visual, then checked the layout at desktop, tablet, and mobile widths.",
+    "Made the download button show a short coming-soon note on click because there is no store link yet.",
+    "Added reduced-motion support that stops the motion and shows a static orb labeled be still."
+  ],
+  "tags": ["hero", "animation", "meditation"],
+  "builtWith": "plain HTML/CSS/JS, Google Fonts",
+  "sourceUrl": ""
+}
