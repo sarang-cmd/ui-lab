@@ -1,2 +1,64 @@
-# ui-lab
-A dashboard of my Freebuff UI demos, with the prompts and workflow behind each one.
+# UI Lab
+
+A dashboard of my Freebuff UI demos. Each demo shows the live page, the exact prompt that started it, and the steps it took to build.
+
+Static site: no build step. Open `index.html`, or serve the repo root with any static server.
+
+## Structure
+
+```
+index.html            the dashboard (list + detail view)
+styles.css            all styles
+app.js                loads the data, renders cards, search, filters, routing
+assets/config.js      site settings (referral link, title, owner)
+demos/index.json      array of demo slugs, in display order
+demos/<slug>/         the demo itself: its page and its files
+demos/<slug>/meta.json   title, blurb, category, prompt, process, tags
+```
+
+## Data contract
+
+`demos/index.json` is only a list of slugs:
+
+```json
+["halo-speaker", "still-hero"]
+```
+
+Each slug needs `demos/<slug>/index.html` and `demos/<slug>/meta.json`:
+
+```json
+{
+  "slug": "halo-speaker",
+  "title": "Halo - 3D product page",
+  "blurb": "One sentence about the page, 18 words at most.",
+  "category": "3D",
+  "prompt": "The exact prompt that started the demo, word for word.",
+  "process": ["First step", "Second step", "Third step"],
+  "tags": ["three.js", "product page"],
+  "builtWith": "three.js from jsDelivr, plain HTML/CSS/JS",
+  "sourceUrl": ""
+}
+```
+
+Categories used by the filters: `Landing page`, `3D`, `Motion`, `App screen`, `Dashboard`. Any other value still works; it just becomes its own filter chip.
+
+The page fetches `meta.json` for every slug. A slug without a readable `meta.json` is skipped, and an empty list shows "Demos are coming soon."
+
+## Adding a demo
+
+1. Copy the demo files into `demos/<slug>/`, with all paths relative inside that folder.
+2. Add `demos/<slug>/meta.json` in the shape above.
+3. Add the slug to `demos/index.json`.
+4. Commit and push.
+
+## Settings
+
+`assets/config.js` holds `referralUrl`, `siteTitle` and `owner`. Every referral button and the footer read from it.
+
+## Deep links
+
+`#/demo/<slug>` opens one demo directly. `#/` returns to the list. Escape closes a demo.
+
+## Deploy
+
+Any static host works. The site expects to be served from a folder root, with `demos/` next to `index.html`.

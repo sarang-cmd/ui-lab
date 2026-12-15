@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Lab — small UI experiments</title>
+<meta name="description" content="A dashboard of my Freebuff UI demos, with the exact prompt and the process behind each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="wordmark" href="#/">UI Lab<span class="dot">.</span></a>
+    <a class="btn btn-ghost" data-referral href="https://freebuff.com" target="_blank" rel="noopener">Get Freebuff</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap">
+    <p class="eyebrow"><span id="count">0</span> demos · built with Freebuff</p>
+    <h1>Small UI experiments<br>built with Freebuff.</h1>
+    <p class="lede">Landing pages, 3D scenes, motion tests and app screens. Each one keeps the exact prompt that started it and the steps it took to get there.</p>
+    <a class="btn btn-solid" data-referral href="https://freebuff.com" target="_blank" rel="noopener">Make your own with Freebuff</a>
+  </section>
+
+  <section class="toolbar wrap">
+    <div class="search">
+      <label class="visually-hidden" for="search">Search demos</label>
+      <input id="search" type="search" placeholder="Search demos, tags, prompts" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </section>
+
+  <section class="wrap list-region">
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+    <p id="loading" class="empty">Loading demos…</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-text">Built by <span id="owner">Sarang Batra</span>. Every demo here started as a sentence typed into Freebuff.</p>
+    <a class="btn btn-ghost" data-referral href="https://freebuff.com" target="_blank" rel="noopener">Start your own UI Lab →</a>
+  </div>
+</footer>
+
+<article id="detail" class="detail" hidden aria-labelledby="d-title">
+  <div class="wrap detail-inner">
+    <div class="detail-top">
+      <a class="back" href="#/">← All demos</a>
+      <span class="pill" id="d-cat"></span>
+    </div>
+    <h2 id="d-title"></h2>
+    <p class="lede" id="d-blurb"></p>
+
+    <div class="detail-layout">
+      <div class="stage">
+        <iframe id="d-frame" title="Live demo" loading="lazy"></iframe>
+      </div>
+
+      <aside class="panel">
+        <section class="panel-block">
+          <h3>The prompt</h3>
+          <pre id="d-prompt"></pre>
+          <button class="btn btn-ghost" id="copy" type="button">Copy prompt</button>
+        </section>
+        <section class="panel-block">
+          <h3>How it was made</h3>
+          <ol id="d-process" class="steps"></ol>
+        </section>
+        <section class="panel-block">
+          <h3>Built with</h3>
+          <p id="d-built" class="small"></p>
+          <div class="tags" id="d-tags"></div>
+        </section>
+        <a class="btn btn-solid btn-wide" id="d-open" href="#" target="_blank" rel="noopener">Open full demo</a>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<script src="assets/config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
