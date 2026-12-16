@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hush — The world can wait.</title>
+    <meta
+      name="description"
+      content="Hush One over-ear headphones. Adaptive noise cancellation, 40 mm beryllium drivers and a 60-hour battery. Quiet, engineered."
+    />
+    <meta name="theme-color" content="#EDE8DE" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js');
+      window.setTimeout(function () {
+        if (!document.documentElement.classList.contains('loaded')) {
+          document.documentElement.classList.add('loaded');
+        }
+      }, 3500);
+    </script>
+    <noscript><style>.loader{display:none!important}</style></noscript>
+    <script type="module" crossorigin src="./assets/index-jDQ1Z4Iq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B4sbLCcn.css">
+  </head>
+  <body data-theme="light">
+    <!-- Loading screen -->
+    <div class="loader" role="status" aria-live="polite" aria-label="Loading Hush">
+      <div class="loader-word">hush<span>.</span></div>
+      <div class="loader-bar"><span></span></div>
+      <div class="loader-text">Tuning out the noise</div>
+    </div>
+
+    <!-- Fixed colour backdrop and soft light pools -->
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb--warm"></span>
+      <span class="orb orb--sand"></span>
+      <span class="orb orb--dark"></span>
+    </div>
+
+    <!-- Scroll-driven 3D stage -->
+    <canvas id="gl" class="gl" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top" aria-label="Hush — home">
+          <span class="brand-word">hush</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <div class="nav-links" aria-label="Sections">
+          <a class="nav-link" href="#sound" data-spy="sound">Sound</a>
+          <a class="nav-link" href="#design" data-spy="design">Design</a>
+          <a class="nav-link" href="#colour" data-spy="colour">Colour</a>
+          <a class="nav-link" href="#reserve" data-spy="reserve">Reserve</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="btn nav-cta" href="#reserve">
+            Pre-order
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 13L13 3M5 3h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="menu-list" aria-label="Mobile">
+        <a class="menu-link" href="#sound"><small>01</small> Sound</a>
+        <a class="menu-link" href="#design"><small>02</small> Design</a>
+        <a class="menu-link" href="#colour"><small>03</small> <span>Colour</span></a>
+        <a class="menu-link" href="#reserve"><small>04</small> <em>Reserve</em></a>
+      </nav>
+      <div class="menu-foot">
+        <p>Hush One · Over-ear headphones</p>
+        <p>Adaptive silence. 60-hour battery. <strong>$349</strong></p>
+        <a class="btn btn-orange" href="#reserve">Pre-order Hush One <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- 00 · Hero -->
+      <section class="hero" id="top" data-bg="light" aria-labelledby="hero-title">
+        <div class="hero-inner container">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow fade" style="--d: 0.05s">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Hush One · Over-ear headphones
+            </p>
+            <h1 class="hero-title" id="hero-title">
+              <span class="line"><span class="rise">The world</span></span>
+              <span class="line"><span class="rise" style="--d: 0.1s">can <em>wait.</em></span></span>
+            </h1>
+          </div>
+
+          <div class="hero-stage-space" id="hero-stage-space" aria-hidden="true"></div>
+
+          <div class="hero-bottom">
+            <p class="hero-lede fade" style="--d: 0.34s">
+              Adaptive noise cancellation, studio-grade sound and a 60-hour battery. Meet the headphones that make quiet feel like yours again.
+            </p>
+            <div class="hero-actions fade" style="--d: 0.44s">
+              <a class="btn btn-dark" href="#reserve">
+                Pre-order — $349
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="link-arrow" href="#design">
+                See it come apart
+                <span class="link-arrow-icon" aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p class="hero-trust fade" style="--d: 0.54s">Free shipping <span>·</span> 30-night trial <span>·</span> 2-year warranty</p>
+          </div>
+        </div>
+
+        <!-- Floating product notes (desktop) -->
+        <div class="hero-tag hero-tag--anc" aria-hidden="true">
+          <span class="live-dot"></span> Adaptive ANC <span class="tag-muted">On</span>
+        </div>
+        <div class="hero-tag hero-tag--weight" aria-hidden="true">
+          <strong>248 g</strong><span class="tag-muted">featherlight</span>
+        </div>
+        <div class="hero-seal" aria-hidden="true">
+          <svg class="seal-ring" viewBox="0 0 120 120">
+            <defs>
+              <path id="seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+            </defs>
+            <text>
+              <textPath href="#seal-path" startOffset="0" textLength="276" lengthAdjust="spacing">ADAPTIVE SILENCE · HUSH ONE · EST. 2026 ·</textPath>
+            </text>
+          </svg>
+          <span class="seal-core"><span class="spark"></span></span>
+        </div>
+
+        <!-- Static fallback when WebGL is not available -->
+        <div class="webgl-fallback" aria-hidden="true">
+          <svg viewBox="0 0 360 400" fill="none">
+            <path d="M78 230V152C78 78 126 36 180 36s102 42 102 116v78" stroke="#1B201B" stroke-width="18" stroke-linecap="round" />
+            <path d="M92 166v82M268 166v82" stroke="#C9AB7D" stroke-width="10" stroke-linecap="round" />
+            <rect x="46" y="196" width="66" height="148" rx="31" fill="#252924" />
+            <rect x="248" y="196" width="66" height="148" rx="31" fill="#252924" />
+            <rect x="43" y="210" width="8" height="120" rx="4" fill="#171816" />
+            <rect x="309" y="210" width="8" height="120" rx="4" fill="#171816" />
+            <circle cx="79" cy="270" r="24" stroke="#C9AB7D" stroke-width="3" />
+            <circle cx="281" cy="270" r="24" stroke="#C9AB7D" stroke-width="3" />
+            <circle cx="79" cy="301" r="3.5" fill="#FF5B35" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Moving strip -->
+      <div class="ticker" data-bg="light" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Adaptive ANC · −42 dB</span><i class="tick-star"></i>
+            <span>60-hour battery</span><i class="tick-star"></i>
+            <span>40 mm beryllium drivers</span><i class="tick-star"></i>
+            <span>248 g featherlight</span><i class="tick-star"></i>
+            <span>Spatial audio</span><i class="tick-star"></i>
+            <span>30-night quiet trial</span><i class="tick-star"></i>
+          </div>
+          <div class="ticker-group">
+            <span>Adaptive ANC · −42 dB</span><i class="tick-star"></i>
+            <span>60-hour battery</span><i class="tick-star"></i>
+            <span>40 mm beryllium drivers</span><i class="tick-star"></i>
+            <span>248 g featherlight</span><i class="tick-star"></i>
+            <span>Spatial audio</span><i class="tick-star"></i>
+            <span>30-night quiet trial</span><i class="tick-star"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01 · Statement -->
+      <section class="statement" data-bg="dark" aria-labelledby="statement-title">
+        <div class="statement-inner container">
+          <div class="statement-top">
+            <span class="eyebrow eyebrow-light">(01) — The idea</span>
+            <span class="eyebrow eyebrow-light statement-side">Hush manifesto</span>
+          </div>
+          <h2 class="statement-title reveal" id="statement-title">
+            <span class="statement-line">Silence isn't empty.</span>
+            <span class="statement-line statement-indent"><em>It's where</em> everything</span>
+            <span class="statement-line">gets <em class="orange">clear.</em></span>
+          </h2>
+          <div class="statement-foot reveal" style="--d: 0.1s">
+            <span class="statement-mark"><span class="spark"></span></span>
+            <p>
+              Hush blends adaptive noise cancellation with room for the music to breathe. The result feels less like wearing headphones. More like turning the world down.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Anatomy, pinned scroll sequence -->
+      <section class="anatomy" id="design" data-bg="dark" aria-labelledby="anatomy-title">
+        <div class="anatomy-sticky">
+          <div class="anatomy-content container">
+            <div class="anatomy-progress" aria-hidden="true">
+              <div class="progress-meta"><span>Inside Hush One</span><span id="anatomy-count">01 / 04</span></div>
+              <div class="progress-track"><span id="anatomy-bar"></span></div>
+            </div>
+
+            <div class="anatomy-head">
+              <p class="eyebrow eyebrow-light">(02) — Under the surface</p>
+              <h2 class="anatomy-title" id="anatomy-title">Anatomy of <em class="orange">quiet.</em></h2>
+            </div>
+
+            <div class="anatomy-rail" id="anatomy-rail" aria-label="Inside Hush One">
+              <div class="anatomy-step is-active" data-step="0">
+                <div class="step-head"><span class="step-num">01</span><h3>Beryllium driver</h3><span class="step-plus" aria-hidden="true"></span></div>
+                <p class="step-body"><span>A 40 mm beryllium-coated diaphragm moves faster and cleaner, so every layer stays in its place.</span></p>
+              </div>
+              <div class="anatomy-step" data-step="1">
+                <div class="step-head"><span class="step-num">02</span><h3>Adaptive ANC</h3><span class="step-plus" aria-hidden="true"></span></div>
+                <p class="step-body"><span>Eight microphones read the room 48,000 times a second and cancel up to 42 dB of noise.</span></p>
+              </div>
+              <div class="anatomy-step" data-step="2">
+                <div class="step-head"><span class="step-num">03</span><h3>Memory-foam seal</h3><span class="step-plus" aria-hidden="true"></span></div>
+                <p class="step-body"><span>Slow-release foam and vegan nappa seal softly around your ears, without squeezing.</span></p>
+              </div>
+              <div class="anatomy-step" data-step="3">
+                <div class="step-head"><span class="step-num">04</span><h3>60-hour cell</h3><span class="step-plus" aria-hidden="true"></span></div>
+                <p class="step-body"><span>Sixty hours of playback on one charge. Five minutes on USB-C gives you four more.</span></p>
+              </div>
+            </div>
+
+            <div class="anatomy-cue" aria-hidden="true"><span>Scroll to unfold</span><span class="cue-line"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · Features -->
+      <section class="features" id="sound" data-bg="light" aria-labelledby="features-title">
+        <div class="container">
+          <header class="features-head">
+            <div>
+              <p class="eyebrow reveal">(03) — The essentials</p>
+              <h2 class="section-title reveal" id="features-title" style="--d: 0.06s">Small details.<br /><em>Deep quiet.</em></h2>
+            </div>
+            <p class="section-lede reveal" style="--d: 0.12s">
+              Three years of tuning went into <strong>less</strong> — fewer seams, fewer distractions, and nothing standing between you and the music.
+            </p>
+          </header>
+
+          <div class="bento">
+            <article class="bento-card card-anc reveal">
+              <div class="card-top"><span class="card-label">Adaptive ANC</span><span class="card-num">01</span></div>
+              <div class="anc-copy">
+                <div class="card-stat"><span class="stat-pre">up to</span><span class="stat-big">−42</span><span class="stat-unit">dB</span></div>
+                <p>Eight microphones read the room 48,000 times a second. Hush cancels the roar, not the music.</p>
+              </div>
+              <div class="anc-visual" aria-hidden="true">
+                <svg viewBox="0 0 560 120" preserveAspectRatio="none">
+                  <path id="wave-noise" class="wave wave--noise" />
+                  <path id="wave-quiet" class="wave wave--quiet" />
+                  <circle class="wave-end" cx="536" cy="60" r="4" />
+                </svg>
+                <div class="anc-legend"><span>Noise in</span><span>Quiet out</span></div>
+              </div>
+            </article>
+
+            <article class="bento-card card-battery reveal" style="--d: 0.08s">
+              <div class="card-top"><span class="card-label">Battery</span><span class="card-num">02</span></div>
+              <div class="card-stat card-stat--row"><span class="stat-big">60</span><span class="stat-unit">hours</span></div>
+              <p>A week of listening on one charge. Five minutes on USB-C gives you four more hours.</p>
+              <div class="battery-gauge" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-foot"><span>USB-C fast charge</span><span>5 min = 4 h</span></div>
+            </article>
+
+            <article class="bento-card card-driver reveal" style="--d: 0.04s">
+              <div class="driver-art" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+              <div class="card-top"><span class="card-label">Sound</span><span class="card-num">03</span></div>
+              <div class="card-stat card-stat--row"><span class="stat-big">40</span><span class="stat-unit">mm</span></div>
+              <p class="card-title-sm">Beryllium-coated drivers.</p>
+              <p>Spatial audio and lossless USB-C. Studio detail, without the studio.</p>
+            </article>
+
+            <article class="bento-card card-comfort reveal" style="--d: 0.1s">
+              <div class="comfort-orb" aria-hidden="true"></div>
+              <div class="card-top"><span class="card-label">Comfort</span><span class="card-num">04</span></div>
+              <div class="comfort-copy">
+                <div class="card-stat card-stat--row"><span class="stat-big">248</span><span class="stat-unit">g</span></div>
+                <p class="card-title-sm">Light enough to forget.</p>
+                <p>Memory-foam cushions wrapped in vegan nappa, balanced to sit softly all day.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · Colourway -->
+      <section class="colorway" id="colour" data-bg="sand" aria-labelledby="color-title">
+        <div class="colorway-inner container">
+          <div class="colorway-copy">
+            <p class="eyebrow reveal">(04) — Three finishes</p>
+            <h2 class="section-title reveal" id="color-title" style="--d: 0.06s">Pick your kind<br />of <em>quiet<span class="orange">.</span></em></h2>
+            <p class="section-lede reveal" style="--d: 0.12s">
+              Soft-touch shells, machined aluminium accents and vegan nappa cushions. Choose the Hush that fits your everyday.
+            </p>
+          </div>
+
+          <div class="colorway-space" id="colorway-space" aria-hidden="true"></div>
+
+          <div class="drag-zone" id="drag-zone" role="img" aria-label="Hush One headphones in 3D. Drag left or right to turn them.">
+            <span class="drag-hint">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M1.5 8h13M4.5 5 1.5 8l3 3M11.5 5l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Drag to turn
+            </span>
+          </div>
+
+          <div class="colorway-controls">
+            <div class="swatches reveal" role="radiogroup" aria-label="Choose a finish" style="--d: 0.16s">
+              <button class="swatch is-active" type="button" role="radio" aria-checked="true" data-color="graphite" tabindex="0" style="--chip: #252924; --chip-ring: #c9ab7d">
+                <span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">Graphite</span>
+              </button>
+              <button class="swatch" type="button" role="radio" aria-checked="false" data-color="chalk" tabindex="-1" style="--chip: #e6decf; --chip-ring: #b79b72">
+                <span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">Chalk</span>
+              </button>
+              <button class="swatch" type="button" role="radio" aria-checked="false" data-color="sienna" tabindex="-1" style="--chip: #b94a2b; --chip-ring: #e8c294">
+                <span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">Sienna</span>
+              </button>
+            </div>
+
+            <div class="colorway-buy reveal" style="--d: 0.22s">
+              <div class="colorway-price">
+                <div>
+                  <span class="colorway-current" id="color-current">Graphite</span>
+                  <span class="colorway-tag" id="color-tag">Matte black. Quietly bold.</span>
+                </div>
+                <span class="price">$349</span>
+              </div>
+              <a class="btn btn-dark btn-wide" href="#reserve"><span id="color-cta-label">Pre-order Graphite</span><span aria-hidden="true">→</span></a>
+              <p class="micro">Free shipping · 30-night trial · 2-year warranty</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · Voices -->
+      <section class="voices" data-bg="light" aria-labelledby="voices-title">
+        <div class="container">
+          <header class="voices-head">
+            <div>
+              <p class="eyebrow reveal">(05) — Notes from the quiet club</p>
+              <h2 class="voices-title reveal" id="voices-title" style="--d: 0.06s">Turn it on.<br /><em>Turn the world off.</em></h2>
+            </div>
+            <div class="voices-score reveal" style="--d: 0.12s">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span><strong>4.9</strong> from our first listening panel</span>
+            </div>
+          </header>
+
+          <div class="quotes">
+            <figure class="quote reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>I put them on in a crowded train and the city just… left.</blockquote>
+              <figcaption><span class="avatar avatar--a" aria-hidden="true">MR</span><span><strong>Maya R.</strong>Product designer, Lisbon</span></figcaption>
+            </figure>
+            <figure class="quote reveal" style="--d: 0.08s">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>Warm, detailed, alive. I heard things in albums I've played for ten years.</blockquote>
+              <figcaption><span class="avatar avatar--b" aria-hidden="true">JK</span><span><strong>Jonas K.</strong>Sound engineer, Copenhagen</span></figcaption>
+            </figure>
+            <figure class="quote reveal" style="--d: 0.16s">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>Eight hours in and I forgot I was wearing them. That's the highest praise I have.</blockquote>
+              <figcaption><span class="avatar avatar--c" aria-hidden="true">AO</span><span><strong>Amara O.</strong>Writer, London</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · Reserve -->
+      <section class="reserve" id="reserve" data-bg="ink" aria-labelledby="reserve-title">
+        <div class="reserve-glow" aria-hidden="true"></div>
+        <div class="reserve-inner container">
+          <div class="reserve-copy">
+            <p class="eyebrow eyebrow-light reveal">(06) — Reserve your quiet</p>
+            <h2 class="section-title section-title--light reveal" id="reserve-title" style="--d: 0.06s">The world can wait.<br /><em>So can <span class="orange">yours.</span></em></h2>
+            <p class="section-lede section-lede--light reveal" style="--d: 0.12s">
+              First pairs ship in March 2027. Reserve now with no payment today, and be first in line when the quiet begins.
+            </p>
+            <ul class="reserve-perks reveal" style="--d: 0.18s">
+              <li><span class="perk-check" aria-hidden="true">✓</span> Free carbon-neutral shipping</li>
+              <li><span class="perk-check" aria-hidden="true">✓</span> 30-night quiet trial</li>
+              <li><span class="perk-check" aria-hidden="true">✓</span> 2-year warranty</li>
+            </ul>
+          </div>
+
+          <div class="reserve-card reveal" style="--d: 0.1s">
+            <div class="reserve-card-head">
+              <span class="card-label">Your reservation</span>
+              <span class="reserve-badge">Founders' batch</span>
+            </div>
+
+            <div class="reserve-product">
+              <div class="reserve-thumb" id="reserve-thumb" aria-hidden="true" style="--thumb-shell: #252924; --thumb-ring: #c9ab7d"><span></span></div>
+              <div class="reserve-product-info">
+                <strong>Hush One</strong>
+                <span id="reserve-color">Graphite</span>
+              </div>
+              <span class="reserve-price">$349</span>
+            </div>
+
+            <div class="reserve-divider"></div>
+
+            <form id="reserve-form" novalidate>
+              <label class="field-label" for="reserve-email">Email address</label>
+              <div class="field-wrap">
+                <input id="reserve-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="reserve-error" />
+                <button class="btn btn-orange" type="submit"><span id="reserve-submit-label">Reserve Graphite</span><span aria-hidden="true">→</span></button>
+              </div>
+              <p class="field-error" id="reserve-error" role="alert"></p>
+              <p class="reserve-fine">No payment today. We'll email you a secure checkout link when your pair is ready. No spam, ever.</p>
+            </form>
+
+            <div class="reserve-success" id="reserve-success" tabindex="-1" hidden>
+              <span class="success-icon" aria-hidden="true">✓</span>
+              <h3>You're in line.</h3>
+              <p id="reserve-success-text"></p>
+              <button class="text-btn" id="reserve-reset" type="button">Make another reservation</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" data-bg="ink">
+      <div class="footer-inner container">
+        <div class="footer-brand">
+          <a class="footer-wordmark" href="#top" aria-label="Hush — back to top">hush<span>.</span></a>
+          <p>Quiet, engineered.<br />For wherever you are.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-label">Explore</span>
+            <a href="#sound">Sound</a>
+            <a href="#design">Design</a>
+            <a href="#colour">Colour</a>
+            <a href="#reserve">Reserve</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-label">The promise</span>
+            <span>Free shipping</span>
+            <span>30-night trial</span>
+            <span>2-year warranty</span>
+          </div>
+          <div class="footer-col">
+            <span class="footer-label">Say hello</span>
+            <a href="mailto:hello@hush.audio">hello@hush.audio</a>
+            <span>Lisbon · Copenhagen</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base container">
+        <span>© 2026 Hush Audio. All rights reserved.</span>
+        <span>Designed for the space between.</span>
+      </div>
+    </footer>
+
+      <script src="../../assets/back-banner.js"></script>
+  </body>
+</html>

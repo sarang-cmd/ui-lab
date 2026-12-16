@@ -1,0 +1,22 @@
+{
+  "slug": "hush-headphones",
+  "rank": 0,
+  "title": "Hush - 3D headphones page",
+  "blurb": "Scroll-driven 3D product page for Hush noise-cancelling headphones with three finishes, exploded views and a reservation form.",
+  "category": "3D",
+  "prompt": "Design and build a product website for Hush, a new brand of wireless noise-cancelling headphones, with a 3D model of the headphones that moves, turns or comes apart as you scroll. It should make people want to buy them and still look good on a phone. How the model looks, the colours, the fonts and the camera moves are all your call. Work autonomously, open it in the browser to check it yourself, and only tell me it's done when it's finished.",
+  "process": [
+    "Built the Hush One headphones as a procedural three.js model with studio reflections, then drove a fixed 3D canvas from the page scroll.",
+    "Choreographed three scroll acts: a hero turn and exit, a pinned anatomy sequence that explodes, holds and closes, and a colourway showcase.",
+    "Added Graphite, Chalk and Sienna finishes that blend materials live, desktop drag-to-turn and a keyboard-friendly swatch picker.",
+    "Built the full page: header, ticker, dark statement, feature grid, colour picker, reviews, reservation form, footer and mobile menu.",
+    "Checked six widths from 320px to 1440px in Chrome for overflow, errors, scroll poses and interactions."
+  ],
+  "tags": [
+    "three.js",
+    "product page",
+    "scroll animation"
+  ],
+  "builtWith": "three.js, Vite, plain HTML/CSS/JS, self-hosted fonts",
+  "sourceUrl": ""
+}
