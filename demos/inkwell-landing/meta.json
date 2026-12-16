@@ -1,0 +1,22 @@
+{
+  "slug": "inkwell-landing",
+  "rank": 0,
+  "title": "Inkwell - note-taking landing page",
+  "blurb": "A calm, premium landing page for Inkwell, an AI note-taking app for people who think better in writing.",
+  "category": "Landing page",
+  "prompt": "Design and build a landing page for Inkwell, an AI note-taking app for people who think better in writing. It should feel calm and a little bit premium. You choose the colours, fonts, layout and sections, so surprise me. It should work on desktop and on mobile. Work autonomously, open the page in the browser to check it yourself, and only tell me it's done when it's finished.",
+  "process": [
+    "Built a static landing page with a warm paper and ink palette, Newsreader display type, Inter body copy, and self-hosted fonts.",
+    "Wrote the full page: hero editor mock, manifesto, method, bento features, dark quiet section, reader voices, pricing, FAQ, invite form, and footer.",
+    "Made the margin note demo an offline rule-based simulation with three sample pages, chips, and labelled notes.",
+    "Added responsive layouts, a mobile menu, scroll reveals, a pricing toggle, and reduced-motion support.",
+    "Checked every section and key interactions in headless Chromium at desktop, tablet, and mobile widths, plus overflow, fonts, reduced motion, and console errors."
+  ],
+  "tags": [
+    "landing page",
+    "note-taking",
+    "editorial"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}
