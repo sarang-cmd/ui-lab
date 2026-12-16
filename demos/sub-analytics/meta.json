@@ -1,6 +1,6 @@
 {
   "slug": "sub-analytics",
-  "rank": 6,
+  "rank": 9,
   "title": "Subscription analytics dashboard",
   "blurb": "A subscription analytics dashboard showing MRR, churn, active customers, revenue growth, and recent billing events.",
   "category": "Dashboard",
