@@ -1,0 +1,22 @@
+{
+  "slug": "coffee-shop-dashboard",
+  "rank": 0,
+  "title": "Coffee shop - analytics dashboard",
+  "blurb": "A plain-English weekly dashboard for a three-shop coffee chain, with working filters and charts.",
+  "category": "Dashboard",
+  "prompt": "Design and build an analytics dashboard for the owner of a small chain of three coffee shops. They aren't a numbers person and just want to understand how the business is doing this week at a glance. Use realistic sample data, and make the filters and charts actually work. Everything else about the look and layout is up to you. Work autonomously, open it in the browser to check it yourself, and only tell me it's done when it's finished.",
+  "process": [
+    "Built a static dashboard with plain HTML, CSS, and JavaScript, a cream and dark green palette, and local Fraunces and DM Sans fonts.",
+    "Generated deterministic sample data for eight weeks, three shops, 21 products, and four dayparts so every chart agrees.",
+    "Added working period and shop filters plus a Sales and Orders toggle that update the summary, KPIs, and charts.",
+    "Drew the weekly chart, shop comparison, category donut, busy-time heatmap, and top sellers list with hover tooltips and tap controls.",
+    "Checked layouts from 320px to 1440px in a real browser, verified each filter and chart interaction, fixed a previous-period chart bug, and saw no console errors."
+  ],
+  "tags": [
+    "dashboard",
+    "analytics",
+    "coffee"
+  ],
+  "builtWith": "plain HTML/CSS/JS",
+  "sourceUrl": ""
+}
