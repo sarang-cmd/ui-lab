@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-labelledby="dexTitle dexDesc">
+  <title id="dexTitle">Dex Calloway</title>
+  <desc id="dexDesc">Retro screen-print style portrait of Dex Calloway, a bearded host in a denim shirt with a cream collar, beside a chrome radio microphone.</desc>
+  <defs>
+    <pattern id="dexDots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#111426"/>
+    </pattern>
+    <clipPath id="dexFrame"><rect width="600" height="720"/></clipPath>
+  </defs>
+  <g clip-path="url(#dexFrame)">
+    <rect width="600" height="720" fill="#1f6d67"/>
+    <path d="M86 720V340a214 214 0 0 1 428 0v380Z" fill="#f1b63f" stroke="#111426" stroke-width="7"/>
+    <path d="M112 720V342a188 188 0 0 1 376 0v378Z" fill="none" stroke="#111426" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round" opacity=".55"/>
+    <rect width="600" height="720" fill="url(#dexDots)" opacity=".45"/>
+
+    <!-- night-sky details -->
+    <path d="M52 88a27 27 0 1 0 30 36 21 21 0 1 1-30-36Z" fill="#f5ead2"/>
+    <path d="M534 90l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#f5ead2"/>
+    <path d="M62 300l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f5ead2"/>
+    <path d="M544 322l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#111426"/>
+
+    <!-- shoulders -->
+    <path d="M104 720c8-84 42-144 116-168 32-12 54-32 80-32s48 20 80 32c74 24 108 84 116 168Z" fill="#24365c" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+    <!-- stitching -->
+    <path d="M150 588c20-18 42-30 70-38M450 588c-20-18-42-30-70-38" fill="none" stroke="#f1b63f" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9"/>
+    <path d="M300 608v112" fill="none" stroke="#111426" stroke-width="5" stroke-linecap="round" stroke-dasharray="13 12"/>
+    <circle cx="300" cy="654" r="7" fill="#f1b63f" stroke="#111426" stroke-width="4"/>
+    <circle cx="300" cy="696" r="7" fill="#f1b63f" stroke="#111426" stroke-width="4"/>
+    <!-- chest pocket -->
+    <path d="M188 604h64v58l-32 16-32-16Z" fill="none" stroke="#f1b63f" stroke-width="5" stroke-linejoin="round" stroke-dasharray="9 8"/>
+    <path d="M212 604v-20" fill="none" stroke="#e9572b" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- neck -->
+    <path d="M262 404v102c12 18 64 18 76 0V404Z" fill="#99573c" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M276 452c14 9 34 9 48 0" fill="none" stroke="#773e28" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+    <!-- open collar -->
+    <path d="M272 540l28 62 28-62Z" fill="#99573c" stroke="#111426" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M258 526 300 604 262 634 208 560Z" fill="#f5ead2" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M342 526 300 604 338 634 392 560Z" fill="#f5ead2" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M222 566l54 48M378 566l-54 48" fill="none" stroke="#e9572b" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/>
+
+    <!-- ears -->
+    <ellipse cx="204" cy="320" rx="20" ry="31" fill="#a86446" stroke="#111426" stroke-width="7"/>
+    <ellipse cx="396" cy="320" rx="20" ry="31" fill="#a86446" stroke="#111426" stroke-width="7"/>
+
+    <!-- face -->
+    <path d="M208 262c0-56 40-82 92-82s92 26 92 82v68c0 68-38 108-92 112-54-4-92-44-92-112Z" fill="#a86446" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- hair -->
+    <path d="M210 254c-8-58 28-100 90-102 62 2 98 44 90 102-12-32-34-46-58-50-28-18-70-16-90 6-14 10-26 24-32 44Z" fill="#1b2132" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M206 246c-6 26-4 54 2 78l22-4c-6-24-8-48-4-72ZM394 246c6 26 4 54-2 78l-22-4c6-24 8-48 4-72Z" fill="#1b2132" stroke="#111426" stroke-width="6" stroke-linejoin="round"/>
+    <g fill="none" stroke="#cfd3d6" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M238 206c10-12 24-16 38-12"/>
+      <path d="M282 178c12-8 28-8 40 0"/>
+      <path d="M332 186c12 2 24 10 30 22"/>
+      <path d="M362 220c8 6 14 16 16 26"/>
+      <path d="M222 238c2 8 2 18 0 26"/>
+    </g>
+
+    <!-- wrinkles and eyes -->
+    <path d="M262 258c12-4 24-4 34 2M304 260c12-6 24-6 36-2" fill="none" stroke="#7c412b" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M239 282c13-10 30-10 44-2M317 280c14-8 31-8 44 2" fill="none" stroke="#111426" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="263" cy="300" rx="21" ry="12" fill="#f5ead2" stroke="#111426" stroke-width="5"/>
+    <ellipse cx="337" cy="300" rx="21" ry="12" fill="#f5ead2" stroke="#111426" stroke-width="5"/>
+    <circle cx="259" cy="301" r="7" fill="#111426"/>
+    <circle cx="333" cy="301" r="7" fill="#111426"/>
+    <circle cx="257" cy="298" r="2.2" fill="#f5ead2"/>
+    <circle cx="331" cy="298" r="2.2" fill="#f5ead2"/>
+    <path d="M232 304l-10 5M232 310l-9 10M368 304l10 5M368 310l9 10" fill="none" stroke="#111426" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M300 303c-2 14-8 25-6 32 2 7 12 8 20 4" fill="none" stroke="#111426" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 352c11-4 22-4 32 0M357 352c-11-4-22-4-32 0" fill="none" stroke="#7c412b" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+
+    <!-- salt-and-pepper beard -->
+    <path d="M211 338c5 66 41 110 89 114 48-4 84-48 89-114-17 26-46 38-89 40-43-2-72-14-89-40Z" fill="#232838" stroke="#111426" stroke-width="7" stroke-linejoin="round"/>
+    <g fill="none" stroke="#d7d3c7" stroke-width="5" stroke-linecap="round" opacity=".85">
+      <path d="M238 384c2 10 6 18 12 24"/><path d="M262 412c2 8 6 14 12 18"/>
+      <path d="M300 430v18"/><path d="M330 418c-2 8-6 14-12 18"/>
+      <path d="M356 388c-2 10-6 18-12 24"/><path d="M282 434c0 6 0 12 2 18"/>
+      <path d="M318 434c0 6 0 12-2 18"/>
+    </g>
+    <g fill="none" stroke="#5e7a86" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M228 372c2 8 4 14 8 20"/><path d="M274 424c2 8 4 14 8 18"/>
+      <path d="M340 396c-2 8-4 14-8 20"/><path d="M310 444v12"/>
+    </g>
+
+    <!-- moustache and easy smile -->
+    <path d="M300 371c-9-12-26-12-38 0 14-2 28 4 38 10 10-6 24-12 38-10-12-12-29-12-38 0Z" fill="#181d2c" stroke="#111426" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M266 386c12 22 56 22 68 0-12 6-24 9-34 9s-22-3-34-9Z" fill="#f5ead2" stroke="#111426" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M276 392c14 8 34 8 48 0" fill="none" stroke="#111426" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+
+    <!-- vintage microphone -->
+    <g>
+      <rect x="72" y="336" width="86" height="156" rx="43" fill="#f5ead2" stroke="#111426" stroke-width="7"/>
+      <rect x="90" y="354" width="50" height="98" rx="25" fill="#111426"/>
+      <g stroke="#f5ead2" stroke-width="5" stroke-linecap="round">
+        <path d="M100 374h30"/><path d="M96 392h38"/><path d="M96 410h38"/><path d="M100 428h30"/>
+      </g>
+      <path d="M115 362v82" fill="none" stroke="#f5ead2" stroke-width="4" opacity=".7"/>
+      <path d="M74 462h82" fill="none" stroke="#e9572b" stroke-width="12"/>
+      <rect x="106" y="492" width="18" height="78" fill="#111426"/>
+      <rect x="74" y="566" width="82" height="16" rx="8" fill="#111426"/>
+      <path d="M182 380c11 14 11 44 0 58M196 368c17 22 17 62 0 84" fill="none" stroke="#f5ead2" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    </g>
+
+    <rect width="600" height="720" fill="url(#dexDots)" opacity=".22"/>
+  </g>
+</svg>

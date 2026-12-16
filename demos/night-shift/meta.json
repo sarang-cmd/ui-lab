@@ -1,0 +1,22 @@
+{
+  "slug": "night-shift",
+  "rank": 0,
+  "title": "Night Shift - late night radio",
+  "blurb": "A 1970s late-night FM radio station with a working sample player, show schedule, hosts, and dedications.",
+  "category": "Landing page",
+  "prompt": "Design and build a website for Night Shift, a made-up late-night radio station, in a retro style. Pick whichever era you like and commit to it. It should have a player I can play and pause (sample audio is fine), the show schedule and the hosts. Make it fun to click around. Work autonomously, open it in the browser to check it yourself, and only tell me it's done when it's finished.",
+  "process": [
+    "Built a static 1970s late-night FM radio site for Night Shift 94.7 FM with a midnight navy, cream, burnt orange, mustard, and teal palette, local fonts, and screen-print host portraits.",
+    "Wrote the hero radio, show schedule, three host profiles, dedication board, and fixed player dock.",
+    "Made the player play, pause, seek, change volume, switch shows, and advance through three CC0 instrumental tracks by Maarten Schellekens.",
+    "Added show switching, host flips, a local dedication form and board, Escape and focus handling, and reduced-motion support.",
+    "Checked playback, track metadata, core interactions, overflow from 320px to 1920px, and console errors in headless Chrome."
+  ],
+  "tags": [
+    "radio",
+    "retro",
+    "audio"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted WOFF2 fonts, CC0 instrumental MP3s",
+  "sourceUrl": ""
+}

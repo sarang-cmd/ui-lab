@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Shift 94.7 FM - Good company for the wide awake</title>
+  <meta name="description" content="Night Shift 94.7 FM is a fictional late-night radio station. Soul, stories and slow songs from 10 p.m. until the sun clocks in. Meet the hosts, cue a show and leave a dedication.">
+  <meta name="theme-color" content="#111426">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.2 12Z" fill="currentColor"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4.2" height="14" rx="1.1" fill="currentColor"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.1" fill="currentColor"/></symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><rect x="5.5" y="5" width="2.6" height="14" rx="1" fill="currentColor"/><path d="M19 5.4v13.2L8.8 12Z" fill="currentColor"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><rect x="15.9" y="5" width="2.6" height="14" rx="1" fill="currentColor"/><path d="M5 5.4v13.2L15.2 12Z" fill="currentColor"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9.4h3.6L12.4 5.3v13.4L7.6 14.6H4Z" fill="currentColor"/><path d="M15.3 9.1a4.2 4.2 0 0 1 0 5.8M17.9 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24"><path d="M4 9.4h3.6L12.4 5.3v13.4L7.6 14.6H4Z" fill="currentColor"/><path d="m15.6 9.2 5 5.6m0-5.6-5 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.8 7H17v8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.4-5.9L20 8.6M20 4.2v4.6h-4.5M20 12a8 8 0 0 1-13.4 5.9L4 15.4M4 19.8v-4.6h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span>Broadcasting nightly · 10 PM - 6 AM</span>
+      <span class="topbar__mid">★ Top of the Meridian Building ★</span>
+      <span>Request line · 555-0194</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="Night Shift 94.7 FM - back to top">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M40 11a22 22 0 1 0 15 36A18 18 0 1 1 40 11Z" fill="#f5ead2"/><path d="M45 17l2.4 6.6 6.6 2.4-6.6 2.4L45 35l-2.4-6.6L36 26l6.6-2.4z" fill="#f1b63f"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Night Shift</strong>
+          <small>94.7 FM · Meridian</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#station">The station</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#hosts">Hosts</a>
+        <a href="#dedications">Dedications</a>
+      </nav>
+      <span class="header-tag"><span class="lamp" aria-hidden="true"></span> On air 10p-6a</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="station" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Live from the Meridian Building · Est. 1976</p>
+          <h1 id="hero-title">Good company<br>for the <em>wide awake.</em></h1>
+          <p class="hero__lede">Night Shift 94.7 FM keeps the lights low and the dial warm. Soul, stories and slow songs, every night from 10 p.m. until the sun clocks in.</p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" id="hero-cta" type="button" aria-label="Tune in live">
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+              <span id="hero-cta-label">Tune in live</span>
+            </button>
+            <a class="btn btn--ghost" href="#schedule">
+              See tonight’s line-up
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+            </a>
+          </div>
+          <ul class="hero__facts" aria-label="Station facts">
+            <li><strong>10 PM - 6 AM</strong><span>Every single night</span></li>
+            <li><strong>94.7 FM</strong><span>Stereo, naturally</span></li>
+            <li><strong>Zero</strong><span>Morning people</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__art">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="hero__record" aria-hidden="true"></div>
+          <span class="sticker" aria-hidden="true">
+            <span class="sticker__top">On air</span>
+            <span class="sticker__big">All night</span>
+            <span class="sticker__bottom">★ 94.7 ★</span>
+          </span>
+
+          <div class="radio" id="hero-radio" role="group" aria-label="Night Shift radio receiver">
+            <div class="radio__top">
+              <span class="radio__brand">Night Shift</span>
+              <span class="radio__model">Solid state FM · Model NS-76</span>
+            </div>
+            <div class="tuner" aria-hidden="true">
+              <span class="tuner__band">FM</span>
+              <div class="tuner__scale">
+                <div class="tuner__numbers">
+                  <span>88</span><span>90</span><span>92</span><span>94</span><span>96</span><span>98</span><span>100</span><span>104</span><span>108</span>
+                </div>
+                <div class="tuner__needle"></div>
+              </div>
+              <div class="tuner__readout">
+                <span class="tuner__freq">94.7</span>
+                <span class="tuner__unit">MHz · stereo</span>
+              </div>
+            </div>
+            <div class="radio__body">
+              <div class="radio__grille" aria-hidden="true"><span class="radio__badge">NS</span></div>
+              <div class="radio__console">
+                <div class="radio__screen" aria-hidden="true">
+                  <span class="radio__lamp"></span>
+                  <div>
+                    <span class="radio__status" id="radio-status">STANDBY</span>
+                    <span class="radio__track" id="radio-track">Sax and Piano</span>
+                  </div>
+                </div>
+                <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="radio__controls">
+                  <div class="knob" aria-hidden="true"><span class="knob__face"></span><span class="knob__label">Tune</span></div>
+                  <button class="power" id="hero-toggle" type="button" aria-label="Tune in to Night Shift 94.7 FM" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+                    <span id="hero-toggle-label">Tune in</span>
+                  </button>
+                  <div class="knob" aria-hidden="true"><span class="knob__face"></span><span class="knob__label">Volume</span></div>
+                </div>
+              </div>
+            </div>
+            <span class="radio__screw radio__screw--a" aria-hidden="true"></span>
+            <span class="radio__screw radio__screw--b" aria-hidden="true"></span>
+          </div>
+
+          <div class="radio-note" aria-hidden="true">
+            <span class="radio-note__tape"></span>
+            <span class="radio-note__kicker">Request line</span>
+            <strong>555-0194</strong>
+            <span class="radio-note__small">After midnight, ask for Dex.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="ticker ticker--band" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Good company for the wide awake</span><i>✦</i>
+          <span>Call the studio · 555-0194</span><i>✦</i>
+          <span>Dedications all night</span><i>✦</i>
+          <span>No morning people</span><i>✦</i>
+          <span>Night Shift 94.7 FM</span><i>✦</i>
+        </div>
+        <div class="ticker__group">
+          <span>Good company for the wide awake</span><i>✦</i>
+          <span>Call the studio · 555-0194</span><i>✦</i>
+          <span>Dedications all night</span><i>✦</i>
+          <span>No morning people</span><i>✦</i>
+          <span>Night Shift 94.7 FM</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <section class="schedule section" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>01</span> Tonight’s line-up</p>
+            <h2 id="schedule-title">Three shows. One long, <em>good night.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p>Every hour has its own weather. Start with something slow, stay for the callers, then let Juno walk you to sunrise. Tap any show to cue its sample track.</p>
+            <p class="tonight-chip"><span class="lamp" aria-hidden="true"></span> <span id="tonight-date">Tonight · all times local</span></p>
+          </div>
+        </header>
+
+        <div class="night-rail" aria-hidden="true">
+          <div class="night-rail__bar">
+            <span class="night-rail__seg night-rail__seg--one">10 PM</span>
+            <span class="night-rail__seg night-rail__seg--two">1 AM</span>
+            <span class="night-rail__seg night-rail__seg--three">4 AM</span>
+            <span class="night-rail__end">6 AM</span>
+          </div>
+        </div>
+
+        <div class="shows" id="shows">
+          <button class="show-card show-card--velvet is-selected" type="button" data-show="0" data-num="01" aria-label="The Velvet Hour, 10 PM to 1 AM, with Mara Voss. Play this show.">
+            <span class="show-card__top">
+              <span class="show-card__time">10 PM <i>- 1 AM</i></span>
+              <span class="show-card__status"><span class="status-dot" aria-hidden="true"></span><span data-status>Cued up</span></span>
+            </span>
+            <span class="show-card__mid">
+              <span class="show-card__title">The Velvet Hour</span>
+              <span class="show-card__desc">Soul, soft rock and slow jams for the ride home. Mara opens the request line at ten and keeps the tempo low until one.</span>
+              <span class="show-card__tags"><span>Soul</span><span>Soft rock</span><span>Slow jams</span></span>
+            </span>
+            <span class="show-card__foot">
+              <span class="show-card__host">
+                <img src="assets/hosts/mara-voss.svg" alt="" width="46" height="46">
+                <span><small>With</small><strong>Mara Voss</strong></span>
+              </span>
+              <span class="show-card__cue"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg><span data-cue>Play this hour</span></span>
+            </span>
+          </button>
+
+          <button class="show-card show-card--lines" type="button" data-show="1" data-num="02" aria-label="Night Lines, 1 AM to 4 AM, with Dex Calloway. Play this show.">
+            <span class="show-card__top">
+              <span class="show-card__time">1 AM <i>- 4 AM</i></span>
+              <span class="show-card__status"><span class="status-dot" aria-hidden="true"></span><span data-status>Tonight</span></span>
+            </span>
+            <span class="show-card__mid">
+              <span class="show-card__title">Night Lines</span>
+              <span class="show-card__desc">Callers, long-haul stories and electric blues. Dex keeps the phone line open for anyone who is still driving, working or thinking.</span>
+              <span class="show-card__tags"><span>Call-ins</span><span>Blues</span><span>Road songs</span></span>
+            </span>
+            <span class="show-card__foot">
+              <span class="show-card__host">
+                <img src="assets/hosts/dex-calloway.svg" alt="" width="46" height="46">
+                <span><small>With</small><strong>Dex Calloway</strong></span>
+              </span>
+              <span class="show-card__cue"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg><span data-cue>Play this hour</span></span>
+            </span>
+          </button>
+
+          <button class="show-card show-card--bloom" type="button" data-show="2" data-num="03" aria-label="The Slow Bloom, 4 AM to 6 AM, with Juno Park. Play this show.">
+            <span class="show-card__top">
+              <span class="show-card__time">4 AM <i>- 6 AM</i></span>
+              <span class="show-card__status"><span class="status-dot" aria-hidden="true"></span><span data-status>Tonight</span></span>
+            </span>
+            <span class="show-card__mid">
+              <span class="show-card__title">The Slow Bloom</span>
+              <span class="show-card__desc">Ambient folk, fingerpicked guitar and songs that sound like first light. Juno is here for the early risers and the late finishers.</span>
+              <span class="show-card__tags"><span>Ambient folk</span><span>Sunrise</span><span>Soft focus</span></span>
+            </span>
+            <span class="show-card__foot">
+              <span class="show-card__host">
+                <img src="assets/hosts/juno-park.svg" alt="" width="46" height="46">
+                <span><small>With</small><strong>Juno Park</strong></span>
+              </span>
+              <span class="show-card__cue"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg><span data-cue>Play this hour</span></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="signoff">
+          <span class="signoff__moon" aria-hidden="true">☾</span>
+          <p><strong>6:00 AM - Sunrise sign-off.</strong> We hand the microphone to the birds. Back on air at 10 tonight.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSTS -->
+    <section class="hosts section" id="hosts" aria-labelledby="hosts-title">
+      <div class="wrap">
+        <header class="section-head section-head--light">
+          <div>
+            <p class="kicker kicker--light"><span>02</span> The company in the dark</p>
+            <h2 id="hosts-title">Meet your <span class="nowrap">late-night</span> <em>company.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p>Three hosts, three very different ideas of a good night. Tap a portrait or the little button to see what they get up to when the microphone is off.</p>
+            <p class="tonight-chip tonight-chip--light"><span class="lamp" aria-hidden="true"></span> Three hosts · no morning people</p>
+          </div>
+        </header>
+
+        <div class="host-grid">
+          <!-- Mara -->
+          <article class="host-card host-card--velvet">
+            <div class="host-front">
+              <div class="host-media" data-flip-trigger>
+                <img src="assets/hosts/mara-voss.svg" width="600" height="720" alt="Illustrated portrait of Mara Voss with big curls and mustard headphones, beside a studio microphone.">
+                <span class="host-show-tag">10 PM - 1 AM</span>
+                <span class="host-flip-hint" aria-hidden="true">Tap to flip <svg class="icon"><use href="#icon-flip"/></svg></span>
+              </div>
+              <div class="host-info">
+                <div class="host-info__top">
+                  <div>
+                    <p class="host-role">Host · The Velvet Hour</p>
+                    <h3 class="host-name">Mara Voss</h3>
+                  </div>
+                  <button class="host-flip-btn" type="button" data-flip="open" aria-expanded="false" aria-label="See Mara Voss’s off-air facts">
+                    Off-air facts <svg class="icon" aria-hidden="true"><use href="#icon-flip"/></svg>
+                  </button>
+                </div>
+                <p class="host-teaser">“The city gets honest after ten. I just hold the microphone.”</p>
+              </div>
+            </div>
+            <div class="host-back" hidden>
+              <p class="host-role">Mara Voss · Off air</p>
+              <blockquote>“The city gets honest after ten. I just hold the microphone.”</blockquote>
+              <dl class="host-facts">
+                <div><dt>Midnight snack</dt><dd>Rye toast with honey, cut into soldiers.</dd></div>
+                <div><dt>First single</dt><dd>A scratched 45 of “Moonlight Ferry” by The Velvetines.</dd></div>
+                <div><dt>Never without</dt><dd>Ginger tea and a lint-free record brush.</dd></div>
+                <div><dt>Hidden talent</dt><dd>Names any soul bassline in three notes.</dd></div>
+              </dl>
+              <div class="host-back__actions">
+                <button class="btn btn--dark host-play" type="button" data-play-show="0" data-host-name="Mara">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Hear Mara’s show
+                </button>
+                <button class="host-flip-btn host-flip-btn--back" type="button" data-flip="close">Back to portrait <svg class="icon" aria-hidden="true"><use href="#icon-flip"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dex -->
+          <article class="host-card host-card--lines">
+            <div class="host-front">
+              <div class="host-media" data-flip-trigger>
+                <img src="assets/hosts/dex-calloway.svg" width="600" height="720" alt="Illustrated portrait of Dex Calloway, smiling with a salt-and-pepper beard beside a chrome radio microphone.">
+                <span class="host-show-tag">1 AM - 4 AM</span>
+                <span class="host-flip-hint" aria-hidden="true">Tap to flip <svg class="icon"><use href="#icon-flip"/></svg></span>
+              </div>
+              <div class="host-info">
+                <div class="host-info__top">
+                  <div>
+                    <p class="host-role">Host · Night Lines</p>
+                    <h3 class="host-name">Dex Calloway</h3>
+                  </div>
+                  <button class="host-flip-btn" type="button" data-flip="open" aria-expanded="false" aria-label="See Dex Calloway’s off-air facts">
+                    Off-air facts <svg class="icon" aria-hidden="true"><use href="#icon-flip"/></svg>
+                  </button>
+                </div>
+                <p class="host-teaser">“Everybody’s got a story. Most of them start with a long drive.”</p>
+              </div>
+            </div>
+            <div class="host-back" hidden>
+              <p class="host-role">Dex Calloway · Off air</p>
+              <blockquote>“Everybody’s got a story. Most of them start with a long drive.”</blockquote>
+              <dl class="host-facts">
+                <div><dt>Midnight snack</dt><dd>Truck-stop peanuts and a slice of cherry pie.</dd></div>
+                <div><dt>Best call ever</dt><dd>A woman who dedicated a song to her night-shift parrot.</dd></div>
+                <div><dt>Never without</dt><dd>A pocket notebook and a very soft pencil.</dd></div>
+                <div><dt>Hidden talent</dt><dd>Can stretch a three-minute story into twenty.</dd></div>
+              </dl>
+              <div class="host-back__actions">
+                <button class="btn btn--dark host-play" type="button" data-play-show="1" data-host-name="Dex">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Hear Dex’s show
+                </button>
+                <button class="host-flip-btn host-flip-btn--back" type="button" data-flip="close">Back to portrait <svg class="icon" aria-hidden="true"><use href="#icon-flip"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Juno -->
+          <article class="host-card host-card--bloom">
+            <div class="host-front">
+              <div class="host-media" data-flip-trigger>
+                <img src="assets/hosts/juno-park.svg" width="600" height="720" alt="Illustrated portrait of Juno Park in round glasses and cream headphones, holding a steaming mug in front of a dawn window.">
+                <span class="host-show-tag">4 AM - 6 AM</span>
+                <span class="host-flip-hint" aria-hidden="true">Tap to flip <svg class="icon"><use href="#icon-flip"/></svg></span>
+              </div>
+              <div class="host-info">
+                <div class="host-info__top">
+                  <div>
+                    <p class="host-role">Host · The Slow Bloom</p>
+                    <h3 class="host-name">Juno Park</h3>
+                  </div>
+                  <button class="host-flip-btn" type="button" data-flip="open" aria-expanded="false" aria-label="See Juno Park’s off-air facts">
+                    Off-air facts <svg class="icon" aria-hidden="true"><use href="#icon-flip"/></svg>
+                  </button>
+                </div>
+                <p class="host-teaser">“The best songs sound like the sky deciding to get lighter.”</p>
+              </div>
+            </div>
+            <div class="host-back" hidden>
+              <p class="host-role">Juno Park · Off air</p>
+              <blockquote>“The best songs sound like the sky deciding to get lighter.”</blockquote>
+              <dl class="host-facts">
+                <div><dt>Midnight snack</dt><dd>Leftover birthday cake. Any birthday.</dd></div>
+                <div><dt>Always in the booth</dt><dd>A sketchbook and three different pens.</dd></div>
+                <div><dt>Signature sign-off</dt><dd>“Go easy on yourself today.”</dd></div>
+                <div><dt>Morning ritual</dt><dd>Waves at the first bus from the studio window.</dd></div>
+              </dl>
+              <div class="host-back__actions">
+                <button class="btn btn--dark host-play" type="button" data-play-show="2" data-host-name="Juno">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Hear Juno’s show
+                </button>
+                <button class="host-flip-btn host-flip-btn--back" type="button" data-flip="close">Back to portrait <svg class="icon" aria-hidden="true"><use href="#icon-flip"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATIONS -->
+    <section class="dedications section" id="dedications" aria-labelledby="dedications-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>03</span> The dedication wall</p>
+            <h2 id="dedications-title">Send a song out to <em>someone.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p>Write a note, pick a mood and pin it to our studio board. Dex reads the best ones on Night Lines after 1 a.m. Keep it kind, keep it short.</p>
+            <p class="tonight-chip"><span class="lamp" aria-hidden="true"></span> 555-0194 · or yell out the window</p>
+          </div>
+        </header>
+
+        <div class="dedication-grid">
+          <form class="request-card" id="dedication-form" novalidate>
+            <span class="request-card__clip" aria-hidden="true"></span>
+            <div class="request-card__head">
+              <p class="kicker kicker--ink">Night Shift request slip</p>
+              <span class="request-card__no">No. 947</span>
+            </div>
+            <h3>Who needs a song tonight?</h3>
+
+            <div class="field">
+              <label for="ded-name">Your name <span>(optional)</span></label>
+              <input id="ded-name" name="name" type="text" maxlength="28" placeholder="A night owl" autocomplete="off">
+            </div>
+
+            <fieldset class="field mood-field">
+              <legend>What’s the mood?</legend>
+              <div class="mood-grid">
+                <label class="mood-chip"><input type="radio" name="mood" value="Missing someone"><span>Missing someone</span></label>
+                <label class="mood-chip"><input type="radio" name="mood" value="Long drive"><span>Long drive</span></label>
+                <label class="mood-chip"><input type="radio" name="mood" value="Can't sleep" checked><span>Can’t sleep</span></label>
+                <label class="mood-chip"><input type="radio" name="mood" value="Just because"><span>Just because</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label for="ded-text">Your dedication</label>
+                <span class="counter" id="ded-counter" aria-live="polite">0 / 110</span>
+              </div>
+              <textarea id="ded-text" name="text" rows="3" maxlength="110" required placeholder="To the night owls still on the road…" aria-describedby="ded-hint ded-error"></textarea>
+              <p class="field__hint" id="ded-hint">Keep it short and sweet. It goes straight onto the board.</p>
+              <p class="field__error" id="ded-error" role="alert" hidden>Write a short dedication first.</p>
+            </div>
+
+            <button class="btn btn--ink btn--wide" type="submit">
+              Pin it to the studio board
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg>
+            </button>
+          </form>
+
+          <div class="notes-wrap">
+            <div class="notes-board__head">
+              <span class="notes-board__pin" aria-hidden="true"></span>
+              <p>From the studio corkboard</p>
+              <span class="notes-board__count" id="notes-count">4 notes</span>
+            </div>
+            <div class="notes-board" id="notes-board" aria-label="Dedications pinned to the studio board">
+              <article class="note note--cream">
+                <p class="note__text">“To everyone working the night shift at St. Mary’s - this one’s for you.”</p>
+                <footer class="note__meta"><span class="note__mood">Can’t sleep</span><span class="note__from">- Sam, Ward 4</span></footer>
+              </article>
+              <article class="note note--mustard">
+                <p class="note__text">“For Lena, who took the last bus home. I’ll keep the porch light on.”</p>
+                <footer class="note__meta"><span class="note__mood">Missing someone</span><span class="note__from">- Theo</span></footer>
+              </article>
+              <article class="note note--pink">
+                <p class="note__text">“To my 2 a.m. cab riders: you tip in stories, and that’s plenty.”</p>
+                <footer class="note__meta"><span class="note__mood">Long drive</span><span class="note__from">- Rosie</span></footer>
+              </article>
+              <article class="note note--teal">
+                <p class="note__text">“No dedication. Just wanted to say the show feels like a warm blanket.”</p>
+                <footer class="note__meta"><span class="note__mood">Just because</span><span class="note__from">- A night owl</span></footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" aria-labelledby="footer-title">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__signoff">
+          <p class="kicker kicker--mustard">Until tomorrow night</p>
+          <h2 id="footer-title">Sleep tight, <em>night owls.</em></h2>
+        </div>
+        <a class="to-top" href="#top">
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+          Back to the top
+        </a>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Night Shift 94.7 FM - back to top">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M40 11a22 22 0 1 0 15 36A18 18 0 1 1 40 11Z" fill="#f5ead2"/><path d="M45 17l2.4 6.6 6.6 2.4-6.6 2.4L45 35l-2.4-6.6L36 26l6.6-2.4z" fill="#f1b63f"/></svg>
+            </span>
+            <span class="brand__text">
+              <strong>Night Shift</strong>
+              <small>94.7 FM · Meridian</small>
+            </span>
+          </a>
+          <p>Good company for the wide awake. Broadcasting from the top of the Meridian Building since 1976 - in our imaginations, anyway.</p>
+        </div>
+        <div>
+          <h3>Find us on the dial</h3>
+          <p>94.7 FM<br>Every night, 10 p.m. - 6 a.m.<br>Top of the Meridian Building</p>
+        </div>
+        <div>
+          <h3>Call the studio</h3>
+          <p>555-0194<br>After midnight, ask for Dex.<br>Requests, dedications, hellos.</p>
+        </div>
+        <div>
+          <h3>Send a letter</h3>
+          <p>Night Shift Radio<br>Top of the Meridian Building<br>Anywhere, U.S.A.</p>
+        </div>
+      </div>
+
+      <div class="footer__giant" aria-hidden="true">94.7</div>
+
+      <div class="footer__legal">
+        <span>© <span id="year">2026</span> Night Shift 94.7 FM. A fictional station made for the small hours.</span>
+        <span>Instrumental samples by Maarten Schellekens · CC0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PERSISTENT PLAYER DOCK -->
+  <aside class="player" id="player" aria-label="Night Shift radio player">
+    <div class="wrap player__inner">
+      <div class="player__now">
+        <div class="player__art" id="player-art" data-theme="velvet" aria-hidden="true"></div>
+        <div class="player__meta">
+          <span class="player__state"><span class="player__lamp" aria-hidden="true"></span><span id="player-status">STANDBY</span></span>
+          <p class="player__title" id="player-title">Sax and Piano</p>
+          <p class="player__sub" id="player-sub">The Velvet Hour · with Mara Voss</p>
+        </div>
+      </div>
+
+      <div class="player__center">
+        <div class="player__buttons">
+          <button class="ctrl" id="prev-btn" type="button" aria-label="Previous show" title="Previous show">
+            <svg class="icon" aria-hidden="true"><use href="#icon-prev"/></svg>
+          </button>
+          <button class="ctrl ctrl--play" id="play-btn" type="button" aria-label="Play The Velvet Hour sample" title="Play">
+            <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+          </button>
+          <button class="ctrl" id="next-btn" type="button" aria-label="Next show" title="Next show">
+            <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+          </button>
+        </div>
+        <div class="player__timeline">
+          <span class="time" id="cur-time">0:00</span>
+          <input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek within this sample track">
+          <span class="time" id="dur-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="player__extra">
+        <button class="ctrl ctrl--small" id="mute-btn" type="button" aria-label="Mute volume" aria-pressed="false" title="Mute">
+          <svg class="icon" aria-hidden="true"><use href="#icon-volume"/></svg>
+        </button>
+        <input class="volume" id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+        <div class="player__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="app.js" defer></script>
+<script src="../../assets/back-banner.js"></script>
+</body>
+</html>
