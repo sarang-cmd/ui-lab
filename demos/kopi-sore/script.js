@@ -115,7 +115,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Menu highlights — category filters
+     Menu highlights - category filters
      ------------------------------------------------------------------ */
 
   const filterButtons = $$('.filter');

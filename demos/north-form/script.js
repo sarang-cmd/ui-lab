@@ -1,4 +1,4 @@
-/* North Form — homepage interactions (vanilla JS, no dependencies) */
+/* North Form - homepage interactions (vanilla JS, no dependencies) */
 (() => {
   'use strict';
 
@@ -267,13 +267,13 @@
 
     const paintTime = () => {
       if (!formatter) {
-        timeLabel.textContent = '—';
+        timeLabel.textContent = '-';
         return;
       }
       try {
         timeLabel.textContent = formatter.format(new Date());
       } catch (error) {
-        timeLabel.textContent = '—';
+        timeLabel.textContent = '-';
       }
     };
 

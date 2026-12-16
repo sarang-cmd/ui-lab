@@ -1,5 +1,6 @@
 {
   "slug": "halo-speaker",
+  "rank": 1,
   "title": "Halo - 3D product page",
   "blurb": "A 3D product page for the Halo wireless speaker with three finishes and drag-to-rotate interaction.",
   "category": "3D",
@@ -11,7 +12,11 @@
     "Generated the fabric weave, glow, and contact shadow as canvas textures, so the page needs no image or model files.",
     "Set a warm editorial layout with serif italic headlines, DM Sans body copy, highlights, and a specs grid."
   ],
-  "tags": ["three.js", "product page", "WebGL"],
+  "tags": [
+    "three.js",
+    "product page",
+    "WebGL"
+  ],
   "builtWith": "three.js from jsDelivr, plain HTML/CSS/JS",
   "sourceUrl": ""
 }

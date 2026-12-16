@@ -34,6 +34,7 @@ Each slug needs `demos/<slug>/index.html` and `demos/<slug>/meta.json`:
 ```json
 {
   "slug": "halo-speaker",
+  "rank": 1,
   "title": "Halo - 3D product page",
   "blurb": "One sentence about the page, 18 words at most.",
   "category": "3D",
@@ -46,6 +47,10 @@ Each slug needs `demos/<slug>/index.html` and `demos/<slug>/meta.json`:
 ```
 
 Categories used by the filters: `Landing page`, `3D`, `Motion`, `App screen`, `Dashboard`. Any other value still works; it just becomes its own filter chip.
+
+`rank` is a number that sets the order on the dashboard. A lower number comes first. The list is sorted by rank, and each card and detail view shows the rank badge. Ranks are a judgement call, so change them freely.
+
+Categories used by the filters are shown as chips above the grid. Every demo also gets a thin top banner with a "Go back to UI Lab" link when its page is opened on its own. The banner is added by `assets/back-banner.js`, which every demo page loads.
 
 The page fetches `meta.json` for every slug. A slug without a readable `meta.json` is skipped, and an empty list shows "Demos are coming soon."
 

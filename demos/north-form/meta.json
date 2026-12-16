@@ -1,5 +1,6 @@
 {
   "slug": "north-form",
+  "rank": 2,
   "title": "North Form - design studio homepage",
   "blurb": "Warm editorial homepage for North Form, a small branding and web studio for early-stage startups.",
   "category": "Landing page",
@@ -11,7 +12,11 @@
     "Built vanilla JS for the sticky header, scroll spy, mobile menu, scroll reveals, testimonial tabs with keyboard support, copy-email button, and live Lisbon time.",
     "Self-hosted the WOFF2 fonts, added reduced-motion support, and checked layouts from 320px to 1440px, including interactions and asset loading."
   ],
-  "tags": ["studio", "branding", "landing page"],
+  "tags": [
+    "studio",
+    "branding",
+    "landing page"
+  ],
   "builtWith": "plain HTML/CSS/JS",
   "sourceUrl": ""
 }

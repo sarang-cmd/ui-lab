@@ -1,5 +1,6 @@
 {
   "slug": "tally-invoicing",
+  "rank": 5,
   "title": "Tally - invoicing app landing page",
   "blurb": "Landing page for Tally, an invoicing app that helps freelancers send invoices and get paid on time.",
   "category": "Landing page",
@@ -12,7 +13,11 @@
     "Checked layouts from 360px to 1440px, fixed overlapping cards, and added reduced-motion support.",
     "Compiled Tailwind to local CSS and self-hosted the WOFF2 fonts so the page runs from any static folder."
   ],
-  "tags": ["invoicing", "saas", "landing page"],
+  "tags": [
+    "invoicing",
+    "saas",
+    "landing page"
+  ],
   "builtWith": "plain HTML/CSS/JS",
   "sourceUrl": ""
 }

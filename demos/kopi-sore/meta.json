@@ -1,5 +1,6 @@
 {
   "slug": "kopi-sore",
+  "rank": 4,
   "title": "Kopi Sore - coffee shop site",
   "blurb": "A warm single-page site for a Jakarta specialty coffee shop and small-batch roastery.",
   "category": "Landing page",
@@ -11,7 +12,11 @@
     "Drew an illustrated SVG map and added a sticky header with scrollspy, a mobile menu, and scroll-reveal animations.",
     "Checked layouts from 320px to 1920px, fixed a mobile overflow issue, and added reduced-motion support."
   ],
-  "tags": ["coffee", "landing page", "jakarta"],
+  "tags": [
+    "coffee",
+    "landing page",
+    "jakarta"
+  ],
   "builtWith": "plain HTML/CSS/JS",
   "sourceUrl": ""
 }

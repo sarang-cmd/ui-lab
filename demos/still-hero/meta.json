@@ -1,5 +1,6 @@
 {
   "slug": "still-hero",
+  "rank": 7,
   "title": "Still - animated hero",
   "blurb": "An animated hero for Still, a meditation app, with a breathing orb and gentle motion.",
   "category": "Motion",
@@ -11,7 +12,11 @@
     "Made the download button show a short coming-soon note on click because there is no store link yet.",
     "Added reduced-motion support that stops the motion and shows a static orb labeled be still."
   ],
-  "tags": ["hero", "animation", "meditation"],
+  "tags": [
+    "hero",
+    "animation",
+    "meditation"
+  ],
   "builtWith": "plain HTML/CSS/JS, Google Fonts",
   "sourceUrl": ""
 }

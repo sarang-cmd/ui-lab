@@ -1,4 +1,4 @@
-/* UI Lab — loads demos/index.json, then each demo's meta.json, and renders the dashboard. */
+/* UI Lab - loads demos/index.json, then each demo's meta.json, and renders the dashboard. */
 (function () {
   "use strict";
 
@@ -16,6 +16,8 @@
     dTitle: document.getElementById("d-title"),
     dBlurb: document.getElementById("d-blurb"),
     dCat: document.getElementById("d-cat"),
+    dRank: document.getElementById("d-rank"),
+    topBack: document.getElementById("top-back"),
     dFrame: document.getElementById("d-frame"),
     dPrompt: document.getElementById("d-prompt"),
     dProcess: document.getElementById("d-process"),
@@ -35,7 +37,7 @@
       var owner = document.getElementById("owner");
       if (owner) owner.textContent = CONFIG.owner;
     }
-    if (CONFIG.siteTitle) document.title = CONFIG.siteTitle + " — small UI experiments";
+    if (CONFIG.siteTitle) document.title = CONFIG.siteTitle + " - small UI experiments";
   }
 
   /* ---- helpers ---- */
@@ -74,12 +76,18 @@
                 meta.category = meta.category || "Demo";
                 meta.tags = Array.isArray(meta.tags) ? meta.tags : [];
                 meta.process = Array.isArray(meta.process) ? meta.process : [];
+                meta.rank = typeof meta.rank === "number" && isFinite(meta.rank) ? meta.rank : 999;
                 return meta;
               })
               .catch(function () { return null; });
           })
         ).then(function (all) {
-          return all.filter(Boolean);
+          return all.filter(Boolean).map(function (demo, index) {
+            demo._order = index;
+            return demo;
+          }).sort(function (a, b) {
+            return (a.rank - b.rank) || (a._order - b._order);
+          });
         });
       });
   }
@@ -122,6 +130,7 @@
 
     var thumb = el("div", "thumb");
     thumb.appendChild(el("span", "thumb-fallback", demo.title));
+    if (demo.rank && demo.rank !== 999) thumb.appendChild(el("span", "rank-badge", "No. " + demo.rank));
     var frame = document.createElement("iframe");
     frame.src = "demos/" + demo.slug + "/index.html";
     frame.loading = "lazy";
@@ -171,6 +180,8 @@
     els.dTitle.textContent = demo.title;
     els.dBlurb.textContent = demo.blurb || "";
     els.dCat.textContent = demo.category;
+    if (demo.rank && demo.rank !== 999) { els.dRank.hidden = false; els.dRank.textContent = "Rank " + demo.rank; }
+    else { els.dRank.hidden = true; }
     els.dFrame.src = demo.slug ? "demos/" + demo.slug + "/index.html" : "about:blank";
     els.dPrompt.textContent = demo.prompt || "This demo has no saved prompt yet.";
     els.dProcess.innerHTML = "";
@@ -233,6 +244,15 @@
       fallback();
     }
   });
+
+  if (els.topBack) {
+    els.topBack.addEventListener("click", function (e) {
+      if (window.history.length > 1 && document.referrer) {
+        e.preventDefault();
+        window.history.back();
+      }
+    });
+  }
 
   window.addEventListener("hashchange", route);
   document.addEventListener("keydown", function (e) {

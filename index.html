@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UI Lab — small UI experiments</title>
+<title>UI Lab - small UI experiments</title>
 <meta name="description" content="A dashboard of my Freebuff UI demos, with the exact prompt and the process behind each one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+
+<a class="top-banner" id="top-back" href="#/" aria-label="Return to the previous page"><span aria-hidden="true">&larr;</span> Go back</a>
 
 <header class="site-head">
   <div class="wrap head-inner">
@@ -22,7 +24,7 @@
 
 <main id="main">
   <section class="intro wrap">
-    <p class="eyebrow"><span id="count">0</span> demos · built with Freebuff</p>
+    <p class="eyebrow"><span id="count">0</span> demos · ranked and built with Freebuff</p>
     <h1>Small UI experiments<br>built with Freebuff.</h1>
     <p class="lede">Landing pages, 3D scenes, motion tests and app screens. Each one keeps the exact prompt that started it and the steps it took to get there.</p>
     <a class="btn btn-solid" data-referral href="https://freebuff.com" target="_blank" rel="noopener">Make your own with Freebuff</a>
@@ -54,7 +56,7 @@
   <div class="wrap detail-inner">
     <div class="detail-top">
       <a class="back" href="#/">← All demos</a>
-      <span class="pill" id="d-cat"></span>
+      <span class="detail-pills"><span class="pill pill-rank" id="d-rank"></span><span class="pill" id="d-cat"></span></span>
     </div>
     <h2 id="d-title"></h2>
     <p class="lede" id="d-blurb"></p>
