@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Inkwell — landing page interactions
+   Inkwell - landing page interactions
    ========================================================================== */
 (function () {
   'use strict';
@@ -182,7 +182,7 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  /* Reads the shape of a page — hedges, turns, feelings, repeats, loose ends.
+  /* Reads the shape of a page - hedges, turns, feelings, repeats, loose ends.
      Rule-based and local: nothing leaves the browser. */
   function readPage(raw) {
     var text = raw.replace(/\s+/g, ' ').trim();
@@ -237,7 +237,7 @@
     if (topCount >= 2) {
       found.thread = { kind: 'Thread', body: 'You come back to “' + topWord + '” ' + (topCount === 2 ? 'twice' : topCount + ' times') + '. That may be the real subject of this page.' };
     } else if (back) {
-      found.thread = { kind: 'Thread', body: '“' + back[0].toLowerCase() + '” — there’s a loop here. Find an earlier page on this and see what you already knew.' };
+      found.thread = { kind: 'Thread', body: '“' + back[0].toLowerCase() + '”: there’s a loop here. Find an earlier page on this and see what you already knew.' };
     }
 
     // Next step: a time already on the page, or a question left open
@@ -245,7 +245,7 @@
     if (when) {
       found.next = { kind: 'Next step', body: '“' + cap(when[0]) + '” is already on the page. Give it an hour and a place, and it becomes a decision.' };
     } else if (/\bI (don['’]?t|do not) know\b/i.test(text)) {
-      found.next = { kind: 'Next step', body: '“I don’t know” is a good place to write from. List three possible answers — even bad ones.' };
+      found.next = { kind: 'Next step', body: '“I don’t know” is a good place to write from. List three possible answers, even bad ones.' };
     }
 
     var order = ['question', 'pattern', 'next', 'thread'];
