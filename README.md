@@ -4,6 +4,11 @@ A dashboard of my Freebuff UI demos. Each demo shows the live page, the exact pr
 
 Static site: no build step. Open `index.html`, or serve the repo root with any static server.
 
+## Live
+
+- GitHub Pages: https://sarang-cmd.github.io/ui-lab/
+- Cloudflare Pages: https://ui-lab-0pv.pages.dev
+
 ## Structure
 
 ```
@@ -62,3 +67,5 @@ The page fetches `meta.json` for every slug. A slug without a readable `meta.jso
 ## Deploy
 
 Any static host works. The site expects to be served from a folder root, with `demos/` next to `index.html`.
+
+It is hosted on GitHub Pages and on Cloudflare Pages at https://ui-lab-0pv.pages.dev. The Cloudflare Pages project (`ui-lab`) uses Direct Upload, so it does not redeploy on push. After changes reach `main`, deploy the repo root again with `wrangler pages deploy . --project-name=ui-lab --branch=main`.
