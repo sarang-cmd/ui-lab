@@ -1,0 +1,22 @@
+{
+  "slug": "bill-to-law",
+  "rank": 24,
+  "title": "How a bill becomes law",
+  "blurb": "A scroll-driven illustrated guide to how a bill becomes law in five animated, accessible steps.",
+  "category": "Motion",
+  "prompt": "Build an animated infographic of how a bill becomes law in five steps. Each step draws in on scroll with a progress line, and every animated element has accessible text.",
+  "process": [
+    "Built an illustrated React guide that explains how a bill becomes law in five steps, from introduction to presidential action.",
+    "Added scroll-triggered line drawing, a five-step progress line, a good-to-know note and a small diagram for each stage.",
+    "Included factual copy for each stage, a closing summary and reduced-motion handling.",
+    "Imported the built Vite files into demos/bill-to-law with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all local fonts and assets."
+  ],
+  "tags": [
+    "infographic",
+    "scroll animation",
+    "civics"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": ""
+}

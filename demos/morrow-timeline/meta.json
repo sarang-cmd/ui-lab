@@ -1,0 +1,22 @@
+{
+  "slug": "morrow-timeline",
+  "rank": 25,
+  "title": "Gantt timeline view",
+  "blurb": "A draggable Gantt timeline with dependency lines, a today marker, week and month zoom and task controls.",
+  "category": "Dashboard",
+  "prompt": "Design a project-management timeline view in Gantt style with draggable bars, dependency lines, a today marker and zoom between week and month.",
+  "process": [
+    "Built a React project timeline for an eight-week website relaunch with 12 tasks across four phases.",
+    "Added draggable and resizable task bars on a day grid, dependency lines, a today marker, progress percentages and undo support.",
+    "Added week and month zoom, a Today jump, share and new-task controls, and owner initials for each task.",
+    "Imported the built Vite files into demos/morrow-timeline with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all local fonts and assets."
+  ],
+  "tags": [
+    "gantt",
+    "project management",
+    "timeline"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": ""
+}

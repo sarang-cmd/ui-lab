@@ -1,0 +1,22 @@
+{
+  "slug": "ledger-accounts",
+  "rank": 30,
+  "title": "Data table component",
+  "blurb": "A 500-row customer accounts table with sorting, selection, resizing, pagination and loading and empty states.",
+  "category": "Design system",
+  "prompt": "Build a data table component with sortable columns, sticky header, row selection, column resize, pagination, and empty and loading states. Use 500 rows of sample data and keep it fast.",
+  "process": [
+    "Built a customer accounts data table with 500 sample accounts, summary stats and status filters.",
+    "Added sortable columns, row selection, column resizing, pagination, search and refresh, with loading and empty states.",
+    "Served the app CSS and JavaScript as gzip-compressed base64 chunk files fetched by a small loader, with Google Fonts for type.",
+    "Imported the built files into demos/ledger-accounts, pointed the chunk loader at relative asset paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and fetched all 20 chunk files successfully."
+  ],
+  "tags": [
+    "data table",
+    "components",
+    "pagination"
+  ],
+  "builtWith": "Vite build, chunked JavaScript and CSS, Google Fonts",
+  "sourceUrl": ""
+}

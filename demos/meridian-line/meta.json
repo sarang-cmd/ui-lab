@@ -1,0 +1,22 @@
+{
+  "slug": "meridian-line",
+  "rank": 28,
+  "title": "Shipping routes globe",
+  "blurb": "An interactive three.js globe with 12 fictional shipping lanes, port dossiers and a flat fallback.",
+  "category": "3D",
+  "prompt": "Build a three.js globe showing 12 made-up shipping routes as animated arcs. Hover a port for details. Keep it smooth on a phone and show a flat fallback if WebGL fails.",
+  "process": [
+    "Built an interactive three.js globe for the fictional Meridian Line liner network with 12 animated shipping routes and 12 ports.",
+    "Added a port dossier panel, hover and keyboard labels, a lane index, drag rotation and a flat chart fallback if WebGL fails.",
+    "Used a separate lazily loaded three.js chunk and self-hosted display and monospace fonts.",
+    "Imported the built Vite files into demos/meridian-line with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded the globe chunk, fonts and stylesheet."
+  ],
+  "tags": [
+    "three.js",
+    "globe",
+    "shipping"
+  ],
+  "builtWith": "three.js, Vite, plain HTML/CSS/JS, self-hosted fonts",
+  "sourceUrl": ""
+}

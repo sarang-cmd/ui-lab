@@ -1,0 +1,22 @@
+{
+  "slug": "alder-card",
+  "rank": 23,
+  "title": "Banking card screen",
+  "blurb": "A mobile banking card screen with freeze toggle, spending ring, grouped transactions and a card limits sheet.",
+  "category": "App screen",
+  "prompt": "Design a banking app card screen at 390×844: card visual, freeze toggle, spending ring, recent transactions grouped by day and a bottom sheet for card limits.",
+  "process": [
+    "Built a React mobile banking screen for the Alder debit card with a card visual, freeze toggle, card limits button and spending ring.",
+    "Added weekly spending totals with a category breakdown and recent transactions grouped under Today and Yesterday.",
+    "Included a bottom sheet for card limits and a compact phone layout with self-hosted fonts.",
+    "Imported the built Vite files into demos/alder-card with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all local fonts and assets."
+  ],
+  "tags": [
+    "banking",
+    "mobile",
+    "cards"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": ""
+}
