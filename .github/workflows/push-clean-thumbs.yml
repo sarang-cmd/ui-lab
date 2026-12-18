@@ -1,0 +1,32 @@
+name: Push clean thumbnails to main
+on:
+  push:
+    branches:
+      - temp/clean-thumbs
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the temp branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Clean thumbnails and update the dashboard
+        run: python3 .github/scripts/clean_thumbs.py
+      - name: Commit as Sarang Batra and push to main
+        run: |
+          set -euo pipefail
+          git config user.name "Sarang Batra"
+          git config user.email "sar.brawlstars@gmail.com"
+          rm -rf .github
+          git add -A
+          git commit -m "Crop the back bar out of 30 thumbnails and hide the card title over loaded thumbnails"
+          git push origin HEAD:main
