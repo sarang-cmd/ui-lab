@@ -1,0 +1,45 @@
+name: Add screenshot thumbnails for ranks 41 to 50
+on:
+  push:
+    branches:
+      - import-41-50
+    paths:
+      - .github/workflows/add-thumbs-41-50.yml
+permissions:
+  contents: write
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: import-41-50
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y >/dev/null 2>&1
+          npm i playwright@1.49.1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Take screenshots
+        run: NODE_PATH=/tmp/pw/node_modules REPO_ROOT=$GITHUB_WORKSPACE node .github/scripts/thumbs.js
+      - name: Add thumb field to meta files
+        run: python3 .github/scripts/add_thumb.py
+      - name: Commit and push
+        run: |
+          git config user.name "Sarang Batra"
+          git config user.email "sar.brawlstars@gmail.com"
+          rm -rf .github
+          git add -A
+          git commit -F - <<'EOF'
+          Add screenshot thumbnails for demos 41 to 50
+
+          Add 1280x800 WebP thumbnails taken after each demo page fully loads, and add the thumb field to each meta.json file.
+
+          🤖 Generated with Codebuff
+          Co-Authored-By: Codebuff <noreply@codebuff.com>
+          EOF
+          git push origin HEAD:import-41-50
