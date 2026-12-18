@@ -1,6 +1,6 @@
 {
   "slug": "aster-support-inbox",
-  "rank": 45,
+  "rank": 15,
   "title": "Support inbox",
   "blurb": "A customer support inbox with ticket queue, SLA countdowns, agent workload bars and a ticket detail drawer.",
   "category": "Dashboard",

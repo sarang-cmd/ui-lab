@@ -1,6 +1,6 @@
 {
   "slug": "ledger-accounts",
-  "rank": 38,
+  "rank": 5,
   "title": "Data table component",
   "blurb": "A 500-row customer accounts table with sorting, selection, resizing, pagination and loading and empty states.",
   "category": "Design system",

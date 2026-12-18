@@ -1,6 +1,6 @@
 {
   "slug": "budgeting-onboarding",
-  "rank": 13,
+  "rank": 25,
   "title": "Budgeting app onboarding",
   "blurb": "A five-step onboarding flow for a budgeting app called Fern, with validation, skip and a summary screen.",
   "category": "App screen",

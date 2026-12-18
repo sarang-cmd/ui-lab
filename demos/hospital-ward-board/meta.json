@@ -1,6 +1,6 @@
 {
   "slug": "hospital-ward-board",
-  "rank": 12,
+  "rank": 32,
   "title": "Hospital ward board",
   "blurb": "A wall-display dashboard for a hospital ward manager with bed occupancy, staffing gaps and incoming admissions.",
   "category": "Dashboard",
