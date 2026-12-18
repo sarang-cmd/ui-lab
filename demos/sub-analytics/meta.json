@@ -1,6 +1,6 @@
 {
   "slug": "sub-analytics",
-  "rank": 9,
+  "rank": 6,
   "title": "Subscription analytics dashboard",
   "blurb": "A subscription analytics dashboard showing MRR, churn, active customers, revenue growth, and recent billing events.",
   "category": "Dashboard",
@@ -18,5 +18,6 @@
     "saas"
   ],
   "builtWith": "plain HTML/CSS/JS, Tailwind from the CDN",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

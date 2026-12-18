@@ -1,0 +1,22 @@
+{
+  "slug": "sleep-tracker-screens",
+  "rank": 9,
+  "title": "Sleep tracker, three screens",
+  "blurb": "Three connected iPhone screens for a sleep tracker called Lull, drawn with SVG and CSS.",
+  "category": "App screen",
+  "prompt": "Design three connected iPhone screens (390×844) for a sleep tracker: tonight's wind-down, sleep score, weekly trend. Include a bottom tab bar, one chart and an empty state. Use only SVG and CSS, no emoji icons. Make all three screens tappable in one HTML file.",
+  "process": [
+    "Built three linked iPhone screens for a sleep tracker called Lull: tonight's wind-down, sleep score and weekly trend.",
+    "Drew the moon, dial, sleep stage and weekly trend visuals with inline SVG and CSS, with no emoji icons.",
+    "Added a bottom tab bar, a tappable night note editor with an empty state, and tab links that jump between the screens.",
+    "Checked the page locally: all three screens render, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "sleep tracker",
+    "mobile",
+    "svg"
+  ],
+  "builtWith": "plain HTML/CSS/JS, SVG, Google Fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

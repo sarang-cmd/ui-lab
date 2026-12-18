@@ -1,0 +1,23 @@
+{
+  "slug": "cafe-booking-site",
+  "rank": 27,
+  "title": "Café booking widget site",
+  "blurb": "A landing page for Nook, a café booking widget, with a working date and time booking demo.",
+  "category": "Landing page",
+  "prompt": "Design a landing page for a restaurant booking widget aimed at small independent cafés. Put an interactive booking demo in the hero that really picks a date and time.",
+  "process": [
+    "Fetched the built React landing page, bundle, CSS and self-hosted fonts from the live site and copied them into the demo folder.",
+    "Rewrote the absolute asset paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The Nook page keeps its hero booking demo with real date and time selection, plus the rest of the landing page.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "landing page",
+    "booking",
+    "cafe"
+  ],
+  "builtWith": "React, Vite bundle, plain CSS, self-hosted WOFF2 fonts",
+  "thumb": "thumb.webp",
+  "sourceUrl": ""
+}

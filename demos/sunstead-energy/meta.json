@@ -1,0 +1,23 @@
+{
+  "slug": "sunstead-energy",
+  "rank": 38,
+  "title": "Solar household energy",
+  "blurb": "A calm solar household energy dashboard with live generation, battery level, grid flow and monthly savings.",
+  "category": "Dashboard",
+  "prompt": "Design an energy dashboard for a household with solar panels: live generation, battery level, grid import and export, and savings this month. Give it a calm look that reads at a glance on a tablet.",
+  "process": [
+    "Built a calm household solar dashboard for Willow Lane with live solar generation, battery charge, grid export and a Today's rhythm chart with solar, home use and forecast lines.",
+    "Added peak and sunset times, exported and imported totals, and a monthly savings breakdown for solar used at home, battery storage and export credit.",
+    "Simulated live telemetry that refreshes every 2.5 seconds, with a clock, live badge and self-hosted Manrope and Newsreader fonts.",
+    "Imported the built Vite files from the live site into demos/sunstead-energy, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, loaded all local fonts and refreshed its telemetry while open."
+  ],
+  "tags": [
+    "energy",
+    "dashboard",
+    "solar"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

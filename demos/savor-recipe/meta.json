@@ -1,0 +1,23 @@
+{
+  "slug": "savor-recipe",
+  "rank": 36,
+  "title": "Recipe detail screen",
+  "blurb": "A recipe detail screen with SVG hero, serving scaler, step-by-step cook mode and a built-in timer.",
+  "category": "App screen",
+  "prompt": "Design a recipe app detail screen at 390×844: a hero image drawn in SVG, an ingredient list with serving scaler, a step-by-step mode with large text and a cooking timer.",
+  "process": [
+    "Built a React recipe detail screen for Charred Lemon and Herb Rigatoni with an SVG hero, ingredient list and method tabs.",
+    "Added a serving scaler, cook mode with large text and step controls, and a built-in cooking timer.",
+    "Included a save button, a chef's note and a compact phone layout with self-hosted fonts.",
+    "Imported the built Vite files into demos/savor-recipe with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all local fonts and stylesheets."
+  ],
+  "tags": [
+    "recipe",
+    "mobile",
+    "cooking"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

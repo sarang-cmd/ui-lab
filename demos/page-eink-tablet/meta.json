@@ -1,0 +1,23 @@
+{
+  "slug": "page-eink-tablet",
+  "rank": 45,
+  "title": "E-ink tablet scrollytelling",
+  "blurb": "A scrollytelling launch page for the Page e-ink tablet, with pinned sections that swap content as you scroll.",
+  "category": "Motion",
+  "prompt": "Build a scrollytelling launch page for a made-up e-ink tablet called Page. Each section pins and swaps its content as you scroll.",
+  "process": [
+    "Built a launch page for Page, a made-up 10.3-inch e-ink tablet, with a hero, pre-order buttons, display, writing, focus and hardware sections and a closing pre-order panel.",
+    "Gave each feature section a tall scroll track with highlight buttons that switch the active detail and specimen, with scroll-based reveal and step controls.",
+    "Included an SVG e-ink tablet hero with a live clock, a spec strip, handwriting and pen accents, three colour options named Moss, Bone and Ink, and self-hosted fonts.",
+    "Imported the built Vite files into demos/page-eink-tablet, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, loaded all local fonts, scrolled through the pinned sections and switched a highlight with its step button."
+  ],
+  "tags": [
+    "scrollytelling",
+    "e-ink",
+    "product page"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

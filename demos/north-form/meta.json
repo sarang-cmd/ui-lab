@@ -1,6 +1,6 @@
 {
   "slug": "north-form",
-  "rank": 3,
+  "rank": 2,
   "title": "North Form - design studio homepage",
   "blurb": "Warm editorial homepage for North Form, a small branding and web studio for early-stage startups.",
   "category": "Landing page",
@@ -18,5 +18,6 @@
     "landing page"
   ],
   "builtWith": "plain HTML/CSS/JS",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

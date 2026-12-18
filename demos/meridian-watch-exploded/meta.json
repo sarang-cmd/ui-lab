@@ -1,0 +1,23 @@
+{
+  "slug": "meridian-watch-exploded",
+  "rank": 11,
+  "title": "Meridian watch, exploded",
+  "blurb": "A scroll-driven three.js page where the Meridian watch comes apart into labelled layers and rebuilds.",
+  "category": "3D",
+  "prompt": "Build a three.js page for a mechanical watch called Meridian. The watch comes apart into labelled layers as you scroll and rebuilds at the end. Make the model in code, offer three strap colours, work on phones, and show a fallback if the CDN fails.",
+  "process": [
+    "Built the Meridian watch in code with three.js: crystal, bezel, dial, hands, movement, case, strap and caseback layers.",
+    "Tied the layers to scroll progress so the watch comes apart with labels and rebuilds at the end.",
+    "Added Saddle, Ink and Moss strap colours and a responsive layout for phones.",
+    "Loaded three.js from jsDelivr with unpkg and esm.sh fallbacks, plus an illustrated fallback if the CDN or WebGL fails.",
+    "Checked the page locally: the back bar shows when opened on its own, the console is clean, and local assets resolve."
+  ],
+  "tags": [
+    "three.js",
+    "watch",
+    "scroll animation"
+  ],
+  "builtWith": "three.js from jsDelivr with CDN fallbacks, plain HTML/CSS/JS, self-hosted WOFF2 fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

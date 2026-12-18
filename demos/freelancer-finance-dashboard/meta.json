@@ -1,0 +1,22 @@
+{
+  "slug": "freelancer-finance-dashboard",
+  "rank": 17,
+  "title": "Freelancer finance dashboard",
+  "blurb": "A freelance finance dashboard for Marlow with client income, invoice ageing, tax set-aside and a cash flow forecast.",
+  "category": "Dashboard",
+  "prompt": "Design a financial dashboard for a freelancer: income by client, ageing of unpaid invoices, tax set-aside and a 12-month cash flow forecast. Add working date range and client filters and a CSV export button.",
+  "process": [
+    "Built a React finance dashboard for freelancers called Marlow with income by client, invoice ageing, tax set-aside and a 12-month cash flow forecast.",
+    "Added working date range and client filters that update the summary cards, charts and tables.",
+    "Added a CSV export button that builds a file from the current filtered data.",
+    "Checked the page locally: the dashboard renders, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "dashboard",
+    "finance",
+    "freelancer"
+  ],
+  "builtWith": "React, Vite, self-hosted WOFF2 fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

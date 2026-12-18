@@ -1,0 +1,23 @@
+{
+  "slug": "morrow-careers",
+  "rank": 34,
+  "title": "Job application form",
+  "blurb": "A four-step job application form with PDF upload preview, local autosave, validation and review before submit.",
+  "category": "Form flow",
+  "prompt": "Build a multi-step job application form with file upload preview, autosave to local storage, step validation and a review page before submit. It must work with keyboard only.",
+  "process": [
+    "Built a React job application form for the Senior Product Designer role at Morrow with four steps: profile, experience, documents and review.",
+    "Added field validation, local storage autosave, drag-and-drop PDF preview with PDF.js, and a review screen before submission.",
+    "Included step navigation, a saved-time indicator, inline error summaries and a file replacement and removal flow.",
+    "Imported the built Vite files into demos/morrow-careers, rewrote the PDF worker path to a relative path and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all assets, including the PDF chunk and worker during a test PDF upload."
+  ],
+  "tags": [
+    "job application",
+    "form",
+    "pdf"
+  ],
+  "builtWith": "React, Vite, PDF.js, self-hosted fonts, localStorage",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

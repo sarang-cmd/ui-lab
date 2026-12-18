@@ -1,0 +1,23 @@
+{
+  "slug": "hush-mail",
+  "rank": 29,
+  "title": "Email client dark kit",
+  "blurb": "A dark-mode email client kit with inbox, thread, compose and label components shown in Comfortable and Compact densities.",
+  "category": "Design system",
+  "prompt": "Create a dark-mode redesign kit for an email client: inbox row, thread view, compose box, label chips and a density toggle (comfortable, compact). Show both modes side by side.",
+  "process": [
+    "Built a static dark-mode email kit with design tokens, a typography specimen, inbox rows, a thread view, a compose box, label chips and density controls.",
+    "Showed Comfortable and Compact versions side by side with live density switches, label filtering, synced row selection, star toggles and message collapse.",
+    "Added vanilla JavaScript for the interactive controls and keyboard support on the density switches, with Google Fonts for Instrument Sans, Instrument Serif and DM Mono.",
+    "Imported the built files into demos/hush-mail with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all local stylesheets and Google Fonts."
+  ],
+  "tags": [
+    "email",
+    "dark mode",
+    "ui kit"
+  ],
+  "builtWith": "plain HTML/CSS/JS, Google Fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

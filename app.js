@@ -129,17 +129,28 @@
     link.setAttribute("aria-label", demo.title);
 
     var thumb = el("div", "thumb");
+    var hasThumb = typeof demo.thumb === "string" && demo.thumb !== "";
+    if (hasThumb) {
+      var img = document.createElement("img");
+      img.src = "demos/" + demo.slug + "/" + demo.thumb;
+      img.loading = "lazy";
+      img.alt = "";
+      img.addEventListener("load", function () { thumb.classList.add("is-loaded"); });
+      thumb.appendChild(img);
+    }
     thumb.appendChild(el("span", "thumb-fallback", demo.title));
     if (demo.rank && demo.rank !== 999) thumb.appendChild(el("span", "rank-badge", "No. " + demo.rank));
-    var frame = document.createElement("iframe");
-    frame.src = "demos/" + demo.slug + "/index.html";
-    frame.loading = "lazy";
-    frame.setAttribute("scrolling", "no");
-    frame.setAttribute("tabindex", "-1");
-    frame.setAttribute("aria-hidden", "true");
-    frame.setAttribute("title", "");
-    frame.addEventListener("load", function () { thumb.classList.add("is-loaded"); });
-    thumb.appendChild(frame);
+    if (!hasThumb) {
+      var frame = document.createElement("iframe");
+      frame.src = "demos/" + demo.slug + "/index.html";
+      frame.loading = "lazy";
+      frame.setAttribute("scrolling", "no");
+      frame.setAttribute("tabindex", "-1");
+      frame.setAttribute("aria-hidden", "true");
+      frame.setAttribute("title", "");
+      frame.addEventListener("load", function () { thumb.classList.add("is-loaded"); });
+      thumb.appendChild(frame);
+    }
 
     var body = el("div", "card-body");
     body.appendChild(el("h2", null, demo.title));

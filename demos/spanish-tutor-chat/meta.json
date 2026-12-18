@@ -1,0 +1,23 @@
+{
+  "slug": "spanish-tutor-chat",
+  "rank": 20,
+  "title": "Language-learning chat",
+  "blurb": "A Spanish tutor chat screen with message bubbles, voice note, correction card and typing indicator.",
+  "category": "App screen",
+  "prompt": "Design a chat screen for a language-learning app at 390×844: message bubbles, voice message player, an inline correction card, typing indicator and a keyboard-safe input bar.",
+  "process": [
+    "Fetched the static page, script, stylesheet and self-hosted fonts from the live site.",
+    "Kept the Spanish tutor chat layout: message bubbles, voice note player, inline correction card, typing indicator and input bar.",
+    "Turned off the server proxy status and chat paths so the static copy makes no failed API request; the page shows the built-in add your Groq key banner.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "chat",
+    "language learning",
+    "mobile"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted WOFF2 fonts, optional Groq and Puter APIs",
+  "thumb": "thumb.webp",
+  "sourceUrl": ""
+}

@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varden Glacier Station - At the Edge of the Ice</title>
+  <meta name="description" content="A scroll story from Varden Glacier Station, a fictional Arctic research station: six people, one orange outpost, and forty years of ice records.">
+  <meta name="theme-color" content="#07151d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307151d'/%3E%3Cpath d='M4 25 13 10l5 8 4-6 7 13Z' fill='%23f3f7f3'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23ff5a2b'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="./assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/img/hero-1568.webp" as="image" type="image/webp" media="(min-width: 721px)">
+  <link rel="preload" href="./assets/img/hero-mobile.webp" as="image" type="image/webp" media="(max-width: 720px)">
+  <script type="module" crossorigin src="./assets/index-B2laoR8q.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CDNorg9j.css">
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to the story</a>
+
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="Varden Glacier Station - back to the top">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4 21 11 10l4 6 3-4 6 9Z" fill="currentColor"/>
+          <circle cx="20.5" cy="7.5" r="2.4" fill="#ff5a2b"/>
+        </svg>
+        <span class="brand__name">Varden</span>
+        <span class="brand__sub">Glacier Research<br>Station</span>
+      </a>
+
+      <nav class="topnav" aria-label="Chapters">
+        <a class="topnav__link" href="#station" data-nav="station"><span>01</span>Station</a>
+        <a class="topnav__link" href="#record" data-nav="record"><span>02</span>Record</a>
+        <a class="topnav__link" href="#fieldwork" data-nav="fieldwork"><span>03</span>Fieldwork</a>
+        <a class="topnav__link" href="#core" data-nav="core"><span>04</span>Core</a>
+        <a class="topnav__link" href="#forecast" data-nav="forecast"><span>05</span>Forecast</a>
+      </nav>
+
+      <div class="topbar__meta">
+        <span class="topbar__status"><i class="status-dot" aria-hidden="true"></i><span class="status-temp">Air −18.4°C</span></span>
+        <span class="topbar__count" aria-hidden="true"><span id="chapterNow">00</span><i>/</i>06</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="story">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" data-chapter="00" data-section="intro" aria-labelledby="hero-title">
+      <div class="hero__media" data-parallax="0.18" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px)" srcset="./assets/img/hero-mobile.webp" type="image/webp">
+          <source srcset="./assets/img/hero-1568.webp" type="image/webp">
+          <img src="./assets/img/hero-1568.jpg" alt="" width="1568" height="672" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <canvas class="hero__snow" id="snowCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero__inner wrap">
+        <div class="hero__topline">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Varden Glacier Station<span class="eyebrow__sep">/</span>Est. 1987</p>
+          <p class="eyebrow eyebrow--dim">78°14′N · 15°36′E</p>
+        </div>
+
+        <div class="hero__main">
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line"><span class="hero__line-inner">At the edge</span></span>
+            <span class="hero__line hero__line--indent"><span class="hero__line-inner"><em>of the</em> ice</span></span>
+          </h1>
+          <div class="hero__lede">
+            <p class="hero__lede-kicker">A field story in six parts</p>
+            <p>Six people. One orange outpost. Forty years of measurements from a glacier that is quietly rewriting the map.</p>
+          </div>
+        </div>
+
+        <div class="hero__foot">
+          <a class="scroll-cue" href="#station">
+            <span class="scroll-cue__rail" aria-hidden="true"><i></i></span>
+            <span>Scroll to read the ice</span>
+          </a>
+          <dl class="hero__stats" aria-label="Varden station at a glance">
+            <div class="hstat">
+              <dt>Wintering crew</dt>
+              <dd><span data-count="6" data-mode="intro">6</span></dd>
+            </div>
+            <div class="hstat">
+              <dt>Metres above the fjord</dt>
+              <dd><span data-count="1240" data-mode="intro">1,240</span><span class="hstat__unit">m</span></dd>
+            </div>
+            <div class="hstat">
+              <dt>Days of polar night</dt>
+              <dd><span data-count="124" data-mode="intro">124</span></dd>
+            </div>
+            <div class="hstat">
+              <dt>Average February air</dt>
+              <dd><span class="hstat__pre">−</span><span data-count="18.4" data-decimals="1" data-mode="intro">18.4</span><span class="hstat__unit">°C</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 01 STATION ============================== -->
+    <section class="chapter chapter--station chapter--scrolly" id="station" data-chapter="01" data-nav-id="station" data-progress="sticky" aria-labelledby="station-title">
+      <span class="ghost-num" aria-hidden="true" data-parallax="0.1">01</span>
+      <div class="wrap chapter__grid">
+        <div class="chapter__copy">
+          <p class="kicker" data-reveal>
+            <span class="kicker__num">01</span><span class="kicker__name">The Station</span><span class="kicker__rule" aria-hidden="true"></span><span class="kicker__meta">Est. 1987</span>
+          </p>
+          <h2 class="chapter__title" id="station-title" data-reveal data-reveal-delay="1">A small <em>light</em> in a white room.</h2>
+          <p class="lead" data-reveal data-reveal-delay="2">Five hundred kilometres from the nearest town, four orange cabins stand on steel legs above the snow.</p>
+          <p class="body" data-reveal data-reveal-delay="3">Varden is a place for patient people. Six winterers keep the station alive through 124 days without sun: cooking, mending instruments, and logging the weather every three hours. In summer the icefield fills with scientists. In winter the station becomes a small, bright point in a very large dark.</p>
+          <dl class="stats" data-reveal data-reveal-delay="4">
+            <div class="stat">
+              <dt class="stat__label">Years on the ice</dt>
+              <dd class="stat__value"><span data-count="39">39</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Modules and a mast</dt>
+              <dd class="stat__value"><span data-count="4" data-pad="2">04</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Km to the nearest town</dt>
+              <dd class="stat__value"><span data-count="500">500</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter__visual" data-visual data-reveal="fade">
+          <figure class="panel panel--station" data-draw-group>
+            <div class="panel__head"><span>Fig. 01 - South elevation</span><span>Varden station · 1:200</span></div>
+            <div class="panel__stage">
+              <svg class="art art--station" viewBox="0 0 720 540" role="img" aria-labelledby="stationArtTitle">
+                <title id="stationArtTitle">Line drawing of Varden station: orange cabins on steel stilts beneath snowy peaks, a radio mast, and a low sun.</title>
+                <defs>
+                  <pattern id="stGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                    <path d="M36 0H0V36" fill="none" stroke="#0a1a22" stroke-opacity=".065" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="720" height="540" fill="url(#stGrid)"/>
+
+                <!-- low sun -->
+                <circle cx="500" cy="188" r="112" fill="#ffd5bf" fill-opacity=".58"/>
+                <circle class="draw" pathLength="1" cx="500" cy="188" r="112" fill="none" stroke="#ff5a2b" stroke-opacity=".55" stroke-width="1.3"/>
+
+                <!-- wind lines -->
+                <g fill="none" stroke="#0a1a22" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round">
+                  <path class="draw" pathLength="1" d="M292 108c26-12 50-12 74 0 22 11 46 11 70-2"/>
+                  <path class="draw" pathLength="1" d="M560 92c20-9 40-9 58 1"/>
+                  <path class="draw" pathLength="1" d="M330 146c16-7 32-7 48 0"/>
+                </g>
+
+                <!-- mountains -->
+                <g fill="none" stroke="#0a1a22" stroke-linejoin="round" stroke-linecap="round">
+                  <path class="draw" pathLength="1" d="M0 338 58 280 104 310 168 200 220 268 262 232 330 138 388 242 432 210 490 278 548 246 598 290 654 262 724 314" stroke-opacity=".3" stroke-width="1.4"/>
+                  <path class="draw" pathLength="1" d="M306 170 330 138 352 168M319 164 330 150 341 163" stroke-opacity=".5" stroke-width="1.3"/>
+                  <path class="draw" pathLength="1" d="M0 388 70 310 128 352 192 290 244 336 300 300 372 372 424 330 480 372 540 334 620 388 724 352" stroke-opacity=".55" stroke-width="1.6"/>
+                  <path class="draw" pathLength="1" d="M176 314 192 300 206 318M64 326 82 310 98 330" stroke-opacity=".4" stroke-width="1.2"/>
+                </g>
+
+                <!-- snow field -->
+                <path d="M0 438C110 414 220 428 330 436 456 446 566 422 720 442V540H0Z" fill="#e1ebe6" fill-opacity=".74"/>
+                <path class="draw" pathLength="1" d="M0 438C110 414 220 428 330 436 456 446 566 422 720 442" fill="none" stroke="#0a1a22" stroke-width="1.6"/>
+
+                <!-- weather mast -->
+                <g fill="none" stroke="#0a1a22" stroke-linecap="round">
+                  <path class="draw" pathLength="1" d="M58 442V266M40 282H76M46 282V294M70 282V294" stroke-width="1.5"/>
+                  <path class="draw" pathLength="1" d="M58 306 92 418" stroke-opacity=".4" stroke-width="1"/>
+                  <rect x="51" y="314" width="14" height="18" fill="#ff5a2b" stroke-width="1.4"/>
+                  <path class="draw" pathLength="1" d="M58 344H82" stroke-width="1.3"/>
+                  <path d="M82 337 98 332 93 350Z" fill="#ff5a2b" stroke="none"/>
+                </g>
+
+                <!-- radio mast -->
+                <g fill="none" stroke="#0a1a22" stroke-linecap="round">
+                  <path class="draw" pathLength="1" d="M668 438 662 98M672 438 665 98M663 98V56" stroke-width="1.7"/>
+                  <path class="draw" pathLength="1" d="M648 128H682M652 170H678M648 212H682M653 254H677" stroke-width="1.3"/>
+                  <path class="draw" pathLength="1" d="M650 108 680 148M680 108 650 148M650 190 680 232M680 190 650 232" stroke-width="1.1"/>
+                  <path class="draw" pathLength="1" d="M656 190 612 428M672 190 700 420" stroke-opacity=".32" stroke-width="1"/>
+                </g>
+                <circle class="beacon" cx="663.5" cy="52" r="4.5" fill="#ff5a2b"/>
+                <circle cx="663.5" cy="52" r="9.5" fill="none" stroke="#ff5a2b" stroke-opacity=".35" stroke-width="1"/>
+
+                <!-- walkway between A and B -->
+                <g fill="none" stroke="#0a1a22" stroke-linecap="round" stroke-width="1.3">
+                  <path class="draw" pathLength="1" d="M238 388H280M238 370H280M246 370V388M262 370V388M274 370V388"/>
+                </g>
+
+                <!-- MODULE A -->
+                <g>
+                  <g fill="none" stroke="#0a1a22" stroke-width="1.6" stroke-linecap="round">
+                    <path class="draw" pathLength="1" d="M128 392V450M232 392V450"/>
+                    <path class="draw" pathLength="1" d="M128 392 232 450M232 392 128 450" stroke-width="1.1"/>
+                    <path class="draw" pathLength="1" d="M114 450H144M216 450H246"/>
+                  </g>
+                  <rect x="206" y="258" width="11" height="30" fill="#0a1a22"/>
+                  <path d="M204 262H219" stroke="#f8f9f4" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="110" y="320" width="128" height="72" fill="#ff5a2b" stroke="#0a1a22" stroke-width="1.8"/>
+                  <path d="M100 320 174 278 248 320Z" fill="#0a1a22" stroke="#0a1a22" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M109 318 174 284 239 318" fill="none" stroke="#f8f9f4" stroke-opacity=".55" stroke-width="1.2"/>
+                  <rect x="127" y="338" width="23" height="24" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M138.5 338V362M127 350H150" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="198" y="338" width="23" height="24" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M209.5 338V362M198 350H221" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="170" y="352" width="18" height="40" fill="#0a1a22"/>
+                  <circle cx="184" cy="373" r="1.4" fill="#ffe1a6"/>
+                </g>
+
+                <!-- MODULE B / MAIN LODGE -->
+                <g>
+                  <g fill="none" stroke="#0a1a22" stroke-width="1.7" stroke-linecap="round">
+                    <path class="draw" pathLength="1" d="M294 396V464M366 396V466M438 396V464"/>
+                    <path class="draw" pathLength="1" d="M294 396 366 466M366 396 294 466M366 396 438 464M438 396 366 464" stroke-width="1.1"/>
+                    <path class="draw" pathLength="1" d="M278 466H312M352 468H380M422 464H456"/>
+                  </g>
+                  <rect x="404" y="234" width="13" height="34" fill="#0a1a22"/>
+                  <path d="M402 238H419" stroke="#f8f9f4" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="280" y="300" width="176" height="96" fill="#ff5a2b" stroke="#0a1a22" stroke-width="1.9"/>
+                  <path d="M266 300 368 240 470 300Z" fill="#0a1a22" stroke="#0a1a22" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M277 298 368 247 459 298" fill="none" stroke="#f8f9f4" stroke-opacity=".55" stroke-width="1.2"/>
+                  <rect x="298" y="326" width="25" height="26" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M310.5 326V352M298 339H323" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="334" y="326" width="25" height="26" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M346.5 326V352M334 339H359" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="417" y="326" width="25" height="26" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M429.5 326V352M417 339H442" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="374" y="340" width="27" height="56" fill="#0a1a22"/>
+                  <path d="M387.5 340V396" stroke="#ff5a2b" stroke-opacity=".55" stroke-width="1"/>
+                  <circle cx="396" cy="370" r="1.5" fill="#ffe1a6"/>
+                  <text x="298" y="382" class="art__tag" fill="#2b1006">Lab · V-07</text>
+                  <!-- stairs -->
+                  <g fill="none" stroke="#0a1a22" stroke-linecap="round">
+                    <path class="draw" pathLength="1" d="M456 398 506 460" stroke-width="1.4"/>
+                    <path class="draw" pathLength="1" d="M459 402H476M469 414H486M479 426H496M488 438H505M498 450H515M508 462H523" stroke-width="1.5"/>
+                    <path class="draw" pathLength="1" d="M456 384 504 444M456 384V398M472 406V414M491 428V438M504 444V460" stroke-width="1.2"/>
+                  </g>
+                </g>
+
+                <!-- MODULE C -->
+                <g>
+                  <g fill="none" stroke="#0a1a22" stroke-width="1.6" stroke-linecap="round">
+                    <path class="draw" pathLength="1" d="M534 398V452M628 398V452"/>
+                    <path class="draw" pathLength="1" d="M534 398 628 452M628 398 534 452" stroke-width="1.1"/>
+                    <path class="draw" pathLength="1" d="M520 452H548M614 452H642"/>
+                  </g>
+                  <rect x="520" y="322" width="122" height="76" fill="#f25424" stroke="#0a1a22" stroke-width="1.8"/>
+                  <path d="M508 322 581 280 654 322Z" fill="#0a1a22" stroke="#0a1a22" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M518 320 581 286 644 320" fill="none" stroke="#f8f9f4" stroke-opacity=".55" stroke-width="1.2"/>
+                  <rect x="536" y="340" width="23" height="24" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M547.5 340V364M536 352H559" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="600" y="340" width="23" height="24" fill="#ffe1a6" stroke="#0a1a22" stroke-width="1.5"/>
+                  <path d="M611.5 340V364M600 352H623" stroke="#0a1a22" stroke-width="1"/>
+                  <rect x="574" y="354" width="18" height="44" fill="#0a1a22"/>
+                  <circle cx="588" cy="377" r="1.4" fill="#ffe1a6"/>
+                </g>
+
+                <!-- foreground drift -->
+                <path class="draw" pathLength="1" d="M0 506C140 486 250 512 400 504 520 498 620 508 720 494" fill="none" stroke="#0a1a22" stroke-opacity=".32" stroke-width="1.3"/>
+
+                <!-- labels -->
+                <g class="art__labels" fill="#0a1a22">
+                  <path d="M174 272V262M368 238V224M581 278V266M644 84 659 78" fill="none" stroke="#0a1a22" stroke-opacity=".45" stroke-width="1"/>
+                  <text x="174" y="254" text-anchor="middle" class="art__label">Module A</text>
+                  <text x="368" y="216" text-anchor="middle" class="art__label">Main lodge · Lab 07</text>
+                  <text x="581" y="258" text-anchor="middle" class="art__label">Module C</text>
+                  <text x="640" y="88" text-anchor="end" class="art__label">Radio mast · 18 m</text>
+                </g>
+
+                <!-- small ground details -->
+                <g fill="none" stroke="#0a1a22" stroke-linecap="round" stroke-opacity=".38" stroke-width="1.1">
+                  <path d="M262 488 280 484M300 492 314 489M562 486 586 482M598 492 610 490"/>
+                  <path d="M652 478l4-8 4 8ZM660 478l3-6 3 6Z" fill="#0a1a22" stroke="none"/>
+                </g>
+                <g fill="#0a1a22" fill-opacity=".3">
+                  <circle cx="88" cy="72" r="1.4"/><circle cx="144" cy="96" r="1.1"/><circle cx="92" cy="150" r="1.2"/><circle cx="614" cy="46" r="1.3"/><circle cx="692" cy="112" r="1.1"/>
+                </g>
+                <g fill="none" stroke="#0a1a22" stroke-opacity=".35" stroke-width="1">
+                  <path d="M24 18V30M18 24H30M690 18V30M684 24H696M24 510V522M18 516H30M690 510V522M684 516H696"/>
+                </g>
+              </svg>
+              <span class="float-tag float-tag--a" data-parallax="0.035" aria-hidden="true">78°14′N · 1,240 m</span>
+              <span class="float-tag float-tag--b" data-parallax="-0.045" aria-hidden="true">Crew 06 / winter 2026</span>
+            </div>
+            <figcaption>Drawn from the south ridge. The modules sit 1.8 m above the snow on adjustable steel legs.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 02 RECORD ============================== -->
+    <section class="chapter chapter--record chapter--dark chapter--scrolly" id="record" data-chapter="02" data-nav-id="record" data-progress="sticky" aria-labelledby="record-title">
+      <span class="ghost-num" aria-hidden="true" data-parallax="0.1">02</span>
+      <svg class="bg-rings" viewBox="0 0 800 800" aria-hidden="true" data-parallax="0.08">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="400" cy="400" r="120"/><circle cx="400" cy="400" r="205"/><circle cx="400" cy="400" r="295"/><circle cx="400" cy="400" r="388"/>
+          <path d="M400 12V788M12 400H788M126 126 674 674M674 126 126 674"/>
+        </g>
+      </svg>
+      <div class="wrap chapter__grid">
+        <div class="chapter__copy">
+          <p class="kicker" data-reveal>
+            <span class="kicker__num">02</span><span class="kicker__name">The Record</span><span class="kicker__rule" aria-hidden="true"></span><span class="kicker__meta">1987-2026</span>
+          </p>
+          <h2 class="chapter__title" id="record-title" data-reveal data-reveal-delay="1">Four hundred metres of <em>memory.</em></h2>
+          <p class="lead" data-reveal data-reveal-delay="2">Every winter, snow falls on the Varden dome and never entirely leaves. Year after year, it presses down into ice.</p>
+          <p class="body" data-reveal data-reveal-delay="3">The archive is 412 metres deep. Its oldest layers fell as snow 18,400 years ago, before farming, before writing, before most of what we call history. At the top of the column, something new is happening: the surface is sinking. Since 1987, the dome has lost 24.6 metres of height.</p>
+          <dl class="stats" data-reveal data-reveal-delay="4">
+            <div class="stat">
+              <dt class="stat__label">Ice thickness at the dome</dt>
+              <dd class="stat__value"><span data-count="412">412</span><span class="stat__unit">m</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Years in the oldest ice</dt>
+              <dd class="stat__value"><span data-count="18400">18,400</span><span class="stat__unit">yr</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Surface change since 1987</dt>
+              <dd class="stat__value"><span class="stat__pre">−</span><span data-count="24.6" data-decimals="1">24.6</span><span class="stat__unit">m</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter__visual" data-visual data-reveal="fade">
+          <figure class="panel panel--chart" data-draw-group>
+            <div class="panel__head"><span>Fig. 02 - Varden dome</span><span>Surface elevation · 1987-2026</span></div>
+            <div class="chart-readout" aria-hidden="true">
+              <div><small>Year</small><strong id="chartYear">2026</strong></div>
+              <div><small>Surface</small><strong><span id="chartValue">1,235.4</span><em>m</em></strong></div>
+              <div class="chart-readout__delta"><small>Change</small><strong id="chartDelta">−24.6 m</strong></div>
+            </div>
+            <svg class="art art--chart" viewBox="0 0 720 460" role="img" aria-labelledby="chartArtTitle">
+              <title id="chartArtTitle">Line chart: the Varden dome surface falls from 1,260 metres in 1987 to 1,235.4 metres in 2026, a drop of 24.6 metres.</title>
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8dece3" stop-opacity=".3"/>
+                  <stop offset="1" stop-color="#8dece3" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- grid -->
+              <g stroke="#dff3f1" stroke-opacity=".11" stroke-width="1" fill="none">
+                <path d="M68 92V390M193.5 92V390M319.1 92V390M444.6 92V390M570.2 92V390M680 92V390"/>
+                <path d="M68 109.5H680M68 197H680M68 284.5H680M68 372H680"/>
+              </g>
+              <path d="M68 109.5H680" fill="none" stroke="#dff3f1" stroke-opacity=".34" stroke-width="1" stroke-dasharray="3 6"/>
+              <g fill="none" stroke="#dff3f1" stroke-opacity=".45" stroke-width="1">
+                <path d="M68 390v6M193.5 390v6M319.1 390v6M444.6 390v6M570.2 390v6M680 390v6"/>
+              </g>
+
+              <!-- axis labels -->
+              <g class="art__axis">
+                <text x="60" y="113.5" text-anchor="end">1,260</text>
+                <text x="60" y="201" text-anchor="end">1,250</text>
+                <text x="60" y="288.5" text-anchor="end">1,240</text>
+                <text x="60" y="376" text-anchor="end">1,230</text>
+              </g>
+              <g class="art__axis">
+                <text x="68" y="414">1987</text>
+                <text x="193.5" y="414" text-anchor="middle">1995</text>
+                <text x="319.1" y="414" text-anchor="middle">2003</text>
+                <text x="444.6" y="414" text-anchor="middle">2011</text>
+                <text x="570.2" y="414" text-anchor="middle">2019</text>
+                <text x="680" y="414" text-anchor="end">2026</text>
+              </g>
+              <text x="68" y="440" class="art__axis-head">Surface elevation · m a.s.l.</text>
+
+              <!-- reference label -->
+              <g class="reveal-fade" data-start=".08" data-end=".28">
+                <rect x="423" y="86" width="16" height="1" fill="#dff3f1" fill-opacity="0"/>
+                <text x="584" y="92" text-anchor="middle" class="art__mini">1987 baseline · 1,260.0 m</text>
+              </g>
+
+              <!-- area + curve -->
+              <path class="reveal-fill" data-start=".08" data-end=".6" d="M68 109.5C75.8 110.2 96.8 112.1 115.1 113.9 133.4 115.6 156.9 117.7 177.8 120 198.8 122.3 222.3 125 240.6 127.9 258.9 130.8 272 134.1 287.7 137.5 303.4 140.9 319.1 143.8 334.8 148 350.5 152.2 366.2 157.9 381.8 162.9 397.5 167.8 413.2 172.5 428.9 177.7 444.6 183 460.3 187.2 476 194.4 491.7 201.5 510 213.2 523.1 220.6 536.2 228.1 544 233.2 554.5 239 564.9 244.8 575.4 250.4 585.8 255.6 596.3 260.9 606.8 264.2 617.2 270.5 627.7 276.8 638.2 284.2 648.6 293.2 659.1 302.3 674.8 319.5 680 324.7V372H68Z" fill="url(#chartFill)"/>
+              <path class="chart-line draw" pathLength="1" data-start="0" data-end="1" d="M68 109.5C75.8 110.2 96.8 112.1 115.1 113.9 133.4 115.6 156.9 117.7 177.8 120 198.8 122.3 222.3 125 240.6 127.9 258.9 130.8 272 134.1 287.7 137.5 303.4 140.9 319.1 143.8 334.8 148 350.5 152.2 366.2 157.9 381.8 162.9 397.5 167.8 413.2 172.5 428.9 177.7 444.6 183 460.3 187.2 476 194.4 491.7 201.5 510 213.2 523.1 220.6 536.2 228.1 544 233.2 554.5 239 564.9 244.8 575.4 250.4 585.8 255.6 596.3 260.9 606.8 264.2 617.2 270.5 627.7 276.8 638.2 284.2 648.6 293.2 659.1 302.3 674.8 319.5 680 324.7" fill="none" stroke="#8dece3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- start point + end annotation -->
+              <circle cx="68" cy="109.5" r="4.5" fill="#07151d" stroke="#8dece3" stroke-width="2.2"/>
+              <g fill="none">
+                <path class="draw" pathLength="1" data-start=".91" data-end="1" d="M680 324.7 606 306" stroke="#ff8b63" stroke-width="1.2" stroke-opacity=".8"/>
+                <circle class="reveal-fade" data-start=".9" data-end="1" cx="680" cy="324.7" r="3.4" fill="#ff5a2b" stroke="none"/>
+              </g>
+              <g class="reveal-fade" data-start=".88" data-end="1">
+                <text x="486" y="300" class="art__callout">−24.6 m</text>
+                <text x="487" y="316" class="art__mini">Since 1987</text>
+              </g>
+
+              <!-- moving cursor (driven by scroll) -->
+              <g id="chartDot" transform="translate(68 109.5)">
+                <line x1="0" y1="-46" x2="0" y2="24" stroke="#ff8b63" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 4"/>
+                <circle r="11" fill="#ff5a2b" fill-opacity=".2"/>
+                <circle r="5" fill="#ff5a2b" stroke="#07151d" stroke-width="2"/>
+              </g>
+            </svg>
+            <figcaption>
+              <span class="legend-item"><i class="legend-dot" aria-hidden="true"></i>Glacier surface elevation</span>
+              <span>Varden mass-balance record · 39 seasons</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 03 FIELDWORK ============================== -->
+    <section class="chapter chapter--fieldwork chapter--scrolly" id="fieldwork" data-chapter="03" data-nav-id="fieldwork" data-progress="sticky" aria-labelledby="fieldwork-title">
+      <span class="ghost-num" aria-hidden="true" data-parallax="0.1">03</span>
+      <div class="wrap chapter__grid">
+        <div class="chapter__copy">
+          <p class="kicker" data-reveal>
+            <span class="kicker__num">03</span><span class="kicker__name">Fieldwork</span><span class="kicker__rule" aria-hidden="true"></span><span class="kicker__meta">06:00 · −21°C</span>
+          </p>
+          <h2 class="chapter__title" id="fieldwork-title" data-reveal data-reveal-delay="1">We read the ice <em>before breakfast.</em></h2>
+          <p class="lead" data-reveal data-reveal-delay="2">At 06:00, two researchers clip into skis and follow the same 3.2-kilometre loop they have skied every morning since 1987.</p>
+          <p class="body" data-reveal data-reveal-delay="3">A radar sled pings the ice below. Forty-eight sensors send back temperature, strain and snow depth. By noon, the day’s numbers are on a plane to Tromsø - and one more line is added to the longest continuous record in the basin.</p>
+          <dl class="stats" data-reveal data-reveal-delay="4">
+            <div class="stat">
+              <dt class="stat__label">Daily radar transect</dt>
+              <dd class="stat__value"><span data-count="3.2" data-decimals="1">3.2</span><span class="stat__unit">km</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Sensors on the ice</dt>
+              <dd class="stat__value"><span data-count="48">48</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Days of records</dt>
+              <dd class="stat__value"><span data-count="14235">14,235</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter__visual" data-visual data-reveal="fade">
+          <figure class="panel panel--map" data-draw-group>
+            <div class="panel__head"><span>Fig. 03 - Daily transect</span><span>06:00 sweep · Loop A</span></div>
+            <div class="map-hud" aria-hidden="true">
+              <div><span>Distance covered</span><strong><span id="mapKm">3.2</span><small> / 3.2 km</small></strong></div>
+              <div><span>Radar depth</span><strong>412<small> m</small></strong></div>
+              <div class="signal"><span>Uplink</span><span class="signal__bars"><i></i><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="panel__stage">
+              <svg class="art art--map" viewBox="0 0 720 500" role="img" aria-labelledby="mapArtTitle">
+                <title id="mapArtTitle">Stylised field map of the daily 3.2 kilometre radar loop from Varden station across the glacier, past twelve sensor nodes.</title>
+                <defs>
+                  <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none" stroke="#e6f4f1" stroke-opacity=".055" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="mapGlow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#8dece3" stop-opacity=".14"/>
+                    <stop offset="1" stop-color="#8dece3" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="720" height="500" fill="url(#mapGrid)"/>
+                <circle cx="330" cy="270" r="300" fill="url(#mapGlow)"/>
+
+                <!-- contours with gentle parallax -->
+                <g class="parallax-svg" data-parallax="0.03" data-parallax-axis="x" fill="none" stroke="#dff1ee" stroke-opacity=".16" stroke-width="1.1">
+                  <path d="M448 40C520 22 626 40 664 102 700 162 678 246 620 284 564 320 474 302 434 250 394 198 388 104 448 40Z"/>
+                  <path d="M480 80C534 64 604 80 628 122 652 164 634 222 594 250 552 278 488 264 460 226 432 190 430 116 480 80Z"/>
+                  <path d="M510 118C546 104 588 116 602 146 616 176 600 210 574 228 546 246 508 234 490 208 472 182 474 134 510 118Z"/>
+                  <path d="M196 420C240 384 330 372 398 394 456 412 500 446 492 478 484 508 400 522 330 510 260 498 170 466 196 420Z"/>
+                  <path d="M44 96C100 60 182 66 228 108 270 146 260 208 214 240 164 274 82 264 44 222 10 182 4 126 44 96Z"/>
+                  <path d="M74 126C112 102 170 108 200 136 228 162 222 202 190 224 156 246 100 240 74 212 50 186 48 142 74 126Z"/>
+                  <path d="M628 336C660 318 700 330 726 356M590 412C640 388 690 398 732 420" stroke-opacity=".12"/>
+                </g>
+
+                <!-- radar rings -->
+                <g fill="none" stroke="#8dece3" stroke-opacity=".22" stroke-width="1.1" stroke-dasharray="2 7" stroke-linecap="round">
+                  <circle cx="164" cy="336" r="68"/>
+                  <circle cx="164" cy="336" r="140"/>
+                  <circle cx="164" cy="336" r="214"/>
+                  <circle cx="164" cy="336" r="290"/>
+                </g>
+
+                <!-- annotations -->
+                <text x="30" y="34" class="art__mini">78°14′N / 15°36′E · Loop A</text>
+                <g fill="none" stroke="#b6cdd2" stroke-opacity=".42" stroke-width="1">
+                  <path d="M518 130 508 108"/>
+                  <path d="M34 462H190M34 457V467M112 457V467M190 457V467"/>
+                </g>
+                <text x="34" y="450" class="art__mini">0</text>
+                <text x="112" y="450" text-anchor="middle" class="art__mini">250</text>
+                <text x="190" y="450" text-anchor="end" class="art__mini">500 m</text>
+                <text x="508" y="96" text-anchor="middle" class="map-label">Turnaround · 1.6 km</text>
+
+                <!-- compass -->
+                <g transform="translate(652 80)">
+                  <circle r="28" fill="none" stroke="#dff1ee" stroke-opacity=".22" stroke-width="1"/>
+                  <path d="M0 -21 6 2 0 -2 -6 2Z" fill="#ff5a2b"/>
+                  <path d="M0 22 5 5 0 8 -5 5Z" fill="#dff1ee" fill-opacity=".35"/>
+                  <text x="0" y="-36" text-anchor="middle" class="art__mini">N</text>
+                  <path d="M-36 0H-31M31 0H36M0 36V31" fill="none" stroke="#dff1ee" stroke-opacity=".4" stroke-width="1"/>
+                </g>
+
+                <!-- the daily route
+                     M 164 336 ... closed loop (3.2 km) -->
+                <path class="route-glow draw" pathLength="1" data-start="0" data-end="1" d="M164 336C166.7 327.7 188 307.7 200 300 212 292.3 223.3 296.3 236 290 248.7 283.7 264 270.3 276 262 288 253.7 299 240 308 240 317 240 322 261.3 330 262 338 262.7 346.7 250.7 356 244 365.3 237.3 378.3 230.3 386 222 393.7 213.7 393.7 196 402 194 410.3 192 425.7 205.3 436 210 446.3 214.7 458 226 464 222 470 218 465.3 196.7 472 186 478.7 175.3 494 166.7 504 158 514 149.3 523.3 133.7 532 134 540.7 134.3 551.7 149.3 556 160 560.3 170.7 557.3 185 558 198 558.7 211 555.7 227.3 560 238 564.3 248.7 583 252.7 584 262 585 271.3 571.7 284 566 294 560.3 304 557.7 317.3 550 322 542.3 326.7 528.3 317.3 520 322 511.7 326.7 507.3 339.7 500 350 492.7 360.3 477 374.3 476 384 475 393.7 497 401 494 408 491 415 469.3 420.3 458 426 446.7 431.7 435.3 444 426 442 416.7 440 411 418.7 402 414 393 409.3 382.7 414 372 414 361.3 414 345.3 409.3 338 414 330.7 418.7 336 439.3 328 442 320 444.7 302.3 434 290 430 277.7 426 260.7 426 254 418 247.3 410 256 388.7 250 382 244 375.3 227.3 379.3 218 378 208.7 376.7 199.7 378.7 194 374 188.3 369.3 189 356.3 184 350 179 343.7 161.3 344.3 164 336Z" fill="none" stroke="#ff5a2b" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path id="routeLine" class="route-line draw" pathLength="1" data-start="0" data-end="1" d="M164 336C166.7 327.7 188 307.7 200 300 212 292.3 223.3 296.3 236 290 248.7 283.7 264 270.3 276 262 288 253.7 299 240 308 240 317 240 322 261.3 330 262 338 262.7 346.7 250.7 356 244 365.3 237.3 378.3 230.3 386 222 393.7 213.7 393.7 196 402 194 410.3 192 425.7 205.3 436 210 446.3 214.7 458 226 464 222 470 218 465.3 196.7 472 186 478.7 175.3 494 166.7 504 158 514 149.3 523.3 133.7 532 134 540.7 134.3 551.7 149.3 556 160 560.3 170.7 557.3 185 558 198 558.7 211 555.7 227.3 560 238 564.3 248.7 583 252.7 584 262 585 271.3 571.7 284 566 294 560.3 304 557.7 317.3 550 322 542.3 326.7 528.3 317.3 520 322 511.7 326.7 507.3 339.7 500 350 492.7 360.3 477 374.3 476 384 475 393.7 497 401 494 408 491 415 469.3 420.3 458 426 446.7 431.7 435.3 444 426 442 416.7 440 411 418.7 402 414 393 409.3 382.7 414 372 414 361.3 414 345.3 409.3 338 414 330.7 418.7 336 439.3 328 442 320 444.7 302.3 434 290 430 277.7 426 260.7 426 254 418 247.3 410 256 388.7 250 382 244 375.3 227.3 379.3 218 378 208.7 376.7 199.7 378.7 194 374 188.3 369.3 189 356.3 184 350 179 343.7 161.3 344.3 164 336Z" fill="none" stroke="#f2f6ef" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- sensor nodes are added by JS along the route -->
+                <g id="mapSensors"></g>
+
+                <!-- station -->
+                <g transform="translate(164 336)">
+                  <circle class="station-ring" r="19" fill="none" stroke="#ff5a2b" stroke-width="1.4"/>
+                  <rect x="-10" y="-10" width="20" height="20" fill="#ff5a2b" stroke="#07151d" stroke-width="1.6"/>
+                  <path d="M-6 5 0 -7 6 5Z" fill="#07151d"/>
+                  <text x="-22" y="-2" text-anchor="end" class="map-label map-label--strong">Varden</text>
+                  <text x="-22" y="12" text-anchor="end" class="map-label">1,240 m</text>
+                </g>
+
+                <!-- radar probe (driven by scroll) -->
+                <g id="mapProbe" transform="translate(164 336)">
+                  <circle class="map-probe__ring" r="12" fill="none" stroke="#ff5a2b" stroke-width="1.6"/>
+                  <circle r="5.5" fill="#ff5a2b" stroke="#07151d" stroke-width="1.6"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption>The same loop every morning since 1987. Rings mark fixed sensor stations; the orange pulse is the radar sled.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 04 CORE ============================== -->
+    <section class="chapter chapter--core chapter--dark chapter--scrolly" id="core" data-chapter="04" data-nav-id="core" data-progress="sticky" aria-labelledby="core-title">
+      <span class="ghost-num" aria-hidden="true" data-parallax="0.1">04</span>
+      <svg class="bg-rings bg-rings--left" viewBox="0 0 800 800" aria-hidden="true" data-parallax="-0.08">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="400" cy="400" r="140"/><circle cx="400" cy="400" r="235"/><circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="390"/>
+          <path d="M400 10V790M10 400H790"/>
+        </g>
+      </svg>
+      <div class="wrap chapter__grid">
+        <div class="chapter__copy">
+          <p class="kicker" data-reveal>
+            <span class="kicker__num">04</span><span class="kicker__name">The Core</span><span class="kicker__rule" aria-hidden="true"></span><span class="kicker__meta">Core V-07 / 2026</span>
+          </p>
+          <h2 class="chapter__title" id="core-title" data-reveal data-reveal-delay="1">An archive, <em>frozen in layers.</em></h2>
+          <p class="lead" data-reveal data-reveal-delay="2">Each summer, a drill bites 412 metres into the dome. What comes up is a column of ancient weather - snow that fell before the first cities.</p>
+          <p class="body" data-reveal data-reveal-delay="3">Pale bands are winters; dark bands are dust and ash. Tiny bubbles hold air from a world without us. Back in the cold lab, we slice the core into centimetres and read it like a page, one layer at a time.</p>
+          <dl class="stats" data-reveal data-reveal-delay="4">
+            <div class="stat">
+              <dt class="stat__label">Core in the archive</dt>
+              <dd class="stat__value"><span data-count="683">683</span><span class="stat__unit">m</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Sealed air samples</dt>
+              <dd class="stat__value"><span data-count="1214">1,214</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Core diameter</dt>
+              <dd class="stat__value"><span data-count="9.7" data-decimals="1">9.7</span><span class="stat__unit">cm</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter__visual" data-visual data-reveal="fade">
+          <figure class="panel panel--core" data-draw-group>
+            <div class="panel__head"><span>Fig. 04 - Core V-07</span><span>Depth profile · 412 m</span></div>
+            <div class="core-readout" aria-hidden="true">
+              <div><small>Depth of reading</small><strong><span id="coreDepth">412</span><em>m</em></strong></div>
+              <div><small>Age at depth</small><strong><span id="coreAge">18,400</span><em>yr BP</em></strong></div>
+            </div>
+            <svg class="art art--core" viewBox="0 0 720 500" role="img" aria-labelledby="coreArtTitle">
+              <title id="coreArtTitle">Illustrated ice core, 412 metres deep, with layers from 114 to 18,400 years old marked along its length.</title>
+              <defs>
+                <clipPath id="coreClip"><rect x="190" y="46" width="132" height="406" rx="22"/></clipPath>
+                <linearGradient id="coreSheen" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+                  <stop offset=".28" stop-color="#ffffff" stop-opacity=".05"/>
+                  <stop offset=".78" stop-color="#00101c" stop-opacity=".05"/>
+                  <stop offset="1" stop-color="#00101c" stop-opacity=".32"/>
+                </linearGradient>
+              </defs>
+
+              <!-- faint backdrop grid -->
+              <path d="M30 46V452M378 46V452" stroke="#dff1ee" stroke-opacity=".08" fill="none"/>
+
+              <!-- axis headers -->
+              <text x="118" y="30" text-anchor="end" class="art__axis-head">Depth · m</text>
+              <text x="378" y="30" class="art__axis-head">Age at depth · yr BP</text>
+
+              <!-- depth axis -->
+              <g fill="none" stroke="#eef6f2" stroke-opacity=".28" stroke-width="1">
+                <path d="M132 46V452"/>
+                <path d="M121 46H132M121 144.6H132M121 243.2H132M121 341.8H132M121 452H132"/>
+                <path d="M126 70.8H132M126 95.3H132M126 119.7H132M126 169.5H132M126 194H132M126 218.4H132M126 267.9H132M126 292.3H132M126 316.8H132M126 366.3H132M126 390.7H132M126 415.2H132M126 439.6H132" stroke-opacity=".16"/>
+              </g>
+              <g class="art__axis">
+                <text x="114" y="50" text-anchor="end">0</text>
+                <text x="114" y="148.6" text-anchor="end">100</text>
+                <text x="114" y="247.2" text-anchor="end">200</text>
+                <text x="114" y="345.8" text-anchor="end">300</text>
+                <text x="114" y="456" text-anchor="end">412</text>
+              </g>
+
+              <!-- the core -->
+              <g clip-path="url(#coreClip)">
+                <rect x="164" y="46" width="184" height="406" fill="#0a2639"/>
+                <g>
+                  <rect class="parallax-svg" data-parallax="0.012" data-parallax-axis="x" x="164" y="46" width="184" height="24" fill="#edf8f5"/>
+                  <rect class="parallax-svg" data-parallax="-0.018" data-parallax-axis="x" x="164" y="70" width="184" height="26" fill="#c9e8ea"/>
+                  <rect class="parallax-svg" data-parallax="0.026" data-parallax-axis="x" x="164" y="96" width="184" height="22" fill="#a6d9e1"/>
+                  <rect class="parallax-svg" data-parallax="-0.014" data-parallax-axis="x" x="164" y="118" width="184" height="34" fill="#82cad8"/>
+                  <rect class="parallax-svg" data-parallax="0.03" data-parallax-axis="x" x="164" y="152" width="184" height="18" fill="#4f9fb8"/>
+                  <rect class="parallax-svg" data-parallax="-0.022" data-parallax-axis="x" x="164" y="170" width="184" height="38" fill="#58a8c0"/>
+                  <rect class="parallax-svg" data-parallax="0.018" data-parallax-axis="x" x="164" y="208" width="184" height="42" fill="#4999b5"/>
+                  <rect class="parallax-svg" data-parallax="-0.028" data-parallax-axis="x" x="164" y="250" width="184" height="36" fill="#3c8aaa"/>
+                  <rect class="parallax-svg" data-parallax="0.02" data-parallax-axis="x" x="164" y="286" width="184" height="44" fill="#2f7b9e"/>
+                  <rect class="parallax-svg" data-parallax="-0.016" data-parallax-axis="x" x="164" y="330" width="184" height="42" fill="#256a90"/>
+                  <rect class="parallax-svg" data-parallax="0.028" data-parallax-axis="x" x="164" y="372" width="184" height="38" fill="#1d5880"/>
+                  <rect class="parallax-svg" data-parallax="-0.024" data-parallax-axis="x" x="164" y="410" width="184" height="42" fill="#15456b"/>
+                </g>
+                <!-- layer seams -->
+                <g fill="none" stroke="#f3faf8" stroke-opacity=".2" stroke-width="1">
+                  <path d="M190 70H322M190 96H322M190 118H322M190 152H322M190 170H322M190 208H322M190 250H322M190 286H322M190 330H322M190 372H322M190 410H322"/>
+                </g>
+                <!-- ice cracks + bubbles -->
+                <g class="parallax-svg" data-parallax="-0.012" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round">
+                  <path d="M232 118l16 14-8 12M286 208l-14 18 10 10M236 330l18 12-6 16M274 384l-12 14M214 260l12 10"/>
+                </g>
+                <g class="parallax-svg" data-parallax="0.018" fill="#ffffff" fill-opacity=".3">
+                  <circle cx="215" cy="72" r="2"/><circle cx="246" cy="94" r="1.4"/><circle cx="278" cy="80" r="2.6"/><circle cx="208" cy="130" r="1.6"/><circle cx="260" cy="124" r="1.1"/><circle cx="292" cy="146" r="2"/><circle cx="232" cy="170" r="1.3"/><circle cx="268" cy="196" r="2.4"/><circle cx="214" cy="236" r="1.2"/><circle cx="294" cy="244" r="1.7"/><circle cx="250" cy="270" r="2.2"/><circle cx="276" cy="300" r="1.3"/><circle cx="220" cy="326" r="2.5"/><circle cx="300" cy="352" r="1.4"/><circle cx="256" cy="372" r="1.8"/><circle cx="284" cy="404" r="2.1"/><circle cx="234" cy="424" r="1.4"/><circle cx="268" cy="442" r="2.3"/>
+                </g>
+                <rect x="164" y="46" width="184" height="406" fill="url(#coreSheen)"/>
+              </g>
+              <rect x="190" y="46" width="132" height="406" rx="22" fill="none" stroke="#e3f4f2" stroke-opacity=".55" stroke-width="1.3"/>
+
+              <!-- depth markers on the right -->
+              <g class="art--core__markers">
+                <g>
+                  <path class="draw" pathLength="1" data-start=".05" data-end=".13" d="M328 62H364" fill="none" stroke="#ff8b63" stroke-opacity=".8" stroke-width="1.2"/>
+                  <g class="reveal-fade" data-start=".04" data-end=".12">
+                    <circle cx="328" cy="62" r="2.8" fill="#ff5a2b"/>
+                    <text x="378" y="66" class="core-year">Today</text>
+                    <text x="379" y="82" class="core-sub">Surface · 0 yr BP</text>
+                  </g>
+                </g>
+                <g>
+                  <path class="draw" pathLength="1" data-start=".21" data-end=".29" d="M328 142H364" fill="none" stroke="#ff8b63" stroke-opacity=".8" stroke-width="1.2"/>
+                  <g class="reveal-fade" data-start=".2" data-end=".28">
+                    <circle cx="328" cy="142" r="2.8" fill="#ff5a2b"/>
+                    <text x="378" y="146" class="core-year">114</text>
+                    <text x="379" y="162" class="core-sub">1912 ash band</text>
+                  </g>
+                </g>
+                <g>
+                  <path class="draw" pathLength="1" data-start=".39" data-end=".47" d="M328 226H364" fill="none" stroke="#ff8b63" stroke-opacity=".8" stroke-width="1.2"/>
+                  <g class="reveal-fade" data-start=".38" data-end=".46">
+                    <circle cx="328" cy="226" r="2.8" fill="#ff5a2b"/>
+                    <text x="378" y="230" class="core-year">1,490</text>
+                    <text x="379" y="246" class="core-sub">Dust veil · 536 CE</text>
+                  </g>
+                </g>
+                <g>
+                  <path class="draw" pathLength="1" data-start=".61" data-end=".69" d="M328 322H364" fill="none" stroke="#ff8b63" stroke-opacity=".8" stroke-width="1.2"/>
+                  <g class="reveal-fade" data-start=".6" data-end=".68">
+                    <circle cx="328" cy="322" r="2.8" fill="#ff5a2b"/>
+                    <text x="378" y="326" class="core-year">8,200</text>
+                    <text x="379" y="342" class="core-sub">Cold snap</text>
+                  </g>
+                </g>
+                <g>
+                  <path class="draw" pathLength="1" data-start=".87" data-end=".96" d="M328 440H364" fill="none" stroke="#ff8b63" stroke-opacity=".8" stroke-width="1.2"/>
+                  <g class="reveal-fade" data-start=".86" data-end=".95">
+                    <circle cx="328" cy="440" r="2.8" fill="#ff5a2b"/>
+                    <text x="378" y="444" class="core-year">18,400</text>
+                    <text x="379" y="460" class="core-sub">Oldest ice · bottom of core</text>
+                  </g>
+                </g>
+              </g>
+
+              <!-- reading head (driven by scroll) -->
+              <g id="coreIndicator" transform="translate(0 46)">
+                <line x1="148" y1="0" x2="362" y2="0" stroke="#ff5a2b" stroke-opacity=".2" stroke-width="7"/>
+                <line x1="148" y1="0" x2="362" y2="0" stroke="#ff5a2b" stroke-width="1.5"/>
+                <path d="M140 -5 148 0 140 5Z" fill="#ff5a2b"/>
+                <circle cx="190" cy="0" r="4.2" fill="#ff5a2b" stroke="#07151d" stroke-width="1.5"/>
+                <circle cx="322" cy="0" r="4.2" fill="#ff5a2b" stroke="#07151d" stroke-width="1.5"/>
+              </g>
+
+              <text x="190" y="486" text-anchor="middle" class="art__mini">Visual profile · not to scale</text>
+            </svg>
+            <figcaption>Bands of pale winter snow and dark summer dust. Scroll to lower the reading head through the core.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 05 FORECAST ============================== -->
+    <section class="chapter chapter--forecast" id="forecast" data-chapter="05" data-nav-id="forecast" data-progress="visual" aria-labelledby="forecast-title">
+      <span class="ghost-num" aria-hidden="true" data-parallax="0.09">05</span>
+      <span class="sun-disc" aria-hidden="true" data-parallax="0.14"></span>
+      <div class="wrap">
+        <div class="forecast__head">
+          <div>
+            <p class="kicker" data-reveal>
+              <span class="kicker__num">05</span><span class="kicker__name">The Forecast</span><span class="kicker__rule" aria-hidden="true"></span><span class="kicker__meta">2026-2100</span>
+            </p>
+            <h2 class="chapter__title" id="forecast-title" data-reveal data-reveal-delay="1">The front is <em>moving back.</em></h2>
+          </div>
+          <div class="forecast__prose" data-reveal data-reveal-delay="2">
+            <p class="lead">In 1987, the Varden glacier tongue reached the valley mouth. When the survey team returned this spring, the front stood 1,380 metres further up-valley.</p>
+            <p class="body">A glacier does not shout. It thins by centimetres, retreats by metres, and leaves behind polished rock and new rivers. The forecast is not a single number; it is a direction - and the direction is clear.</p>
+          </div>
+        </div>
+
+        <div class="retreat">
+          <div class="retreat__summary" data-reveal="fade" data-count-group>
+            <p class="retreat__overline">Glacier front retreat · 1987-2026</p>
+            <p class="retreat__big" aria-label="1,380 metres"><span data-count="1380">1,380</span><small>m</small></p>
+            <p class="retreat__caption">of glacier front lost in one working lifetime - a third of the valley, gone.</p>
+            <dl class="retreat__mini">
+              <div>
+                <dt>Average retreat each year</dt>
+                <dd><span data-count="35">35</span><small>m</small></dd>
+              </div>
+              <div>
+                <dt>Ice lost each year</dt>
+                <dd><span class="minus">−</span><span data-count="3.4" data-decimals="1">3.4</span><small>m w.e.</small></dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="panel panel--retreat" data-visual data-reveal="fade" data-draw-group>
+            <div class="panel__head"><span>Fig. 05 - Varden glacier tongue</span><span>Plan view · 1987-2026</span></div>
+            <div class="panel__stage">
+              <svg class="art art--retreat" viewBox="0 0 760 400" role="img" aria-labelledby="retreatArtTitle">
+                <title id="retreatArtTitle">Plan-view map of the Varden glacier tongue. The 1987 front reached the valley mouth. The 2026 front sits 1,380 metres up-valley, and the hatched ice between the two lines is gone.</title>
+                <defs>
+                  <pattern id="lostHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="9" height="9" fill="#ffe2d4"/>
+                    <line x1="0" y1="0" x2="0" y2="9" stroke="#ff5a2b" stroke-opacity=".45" stroke-width="2"/>
+                  </pattern>
+                  <linearGradient id="iceNow" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#c3e3e8"/>
+                    <stop offset=".75" stop-color="#9fd2dc"/>
+                    <stop offset="1" stop-color="#84c3d1"/>
+                  </linearGradient>
+                </defs>
+                <rect width="760" height="400" fill="#fbf8f2"/>
+
+                <!-- terrain contours -->
+                <g fill="none" stroke="#0a1a22" stroke-opacity=".14" stroke-width="1.1">
+                  <path d="M0 76C140 38 280 40 420 60 540 76 640 98 760 110"/>
+                  <path d="M0 46C160 6 300 10 440 30 560 46 660 66 760 82"/>
+                  <path d="M0 356C150 382 300 376 450 350 580 328 680 306 760 300"/>
+                  <path d="M0 386C160 406 320 398 470 372 590 350 690 330 760 330"/>
+                  <path d="M610 0C580 22 560 40 548 60M676 14C650 32 630 48 616 66M700 88C690 98 684 108 680 118" stroke-opacity=".1"/>
+                </g>
+                <g fill="none" stroke="#0a1a22" stroke-opacity=".28" stroke-width="1.4">
+                  <path d="M628 24l8-14 8 14ZM650 24l6-10 6 10ZM590 40l7-12 7 12Z" fill="#0a1a22" fill-opacity=".18"/>
+                  <path d="M92 366l8-13 8 13ZM116 366l6-10 6 10ZM668 344l7-11 7 11Z" fill="#0a1a22" fill-opacity=".18"/>
+                </g>
+
+                <!-- valley walls / lateral moraine -->
+                <g fill="none" stroke="#0a1a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="draw" pathLength="1" data-start=".02" data-end=".34" d="M0 120C120 84 250 76 390 92 500 104 590 124 690 142 722 148 744 152 760 158"/>
+                  <path class="draw" pathLength="1" data-start=".04" data-end=".38" d="M0 306C130 334 270 330 400 308 520 288 600 278 680 262 712 256 740 252 760 250"/>
+                </g>
+
+                <!-- 1987 full ice extent: hatched = lost -->
+                <path class="reveal-fill" data-start=".04" data-end=".24" d="M0 120C120 84 250 76 390 92 500 104 590 124 640 134 678 144 720 168 732 196 738 224 708 250 644 264 576 278 490 296 400 308 270 330 130 334 0 306Z" fill="url(#lostHatch)" stroke="#0a1a22" stroke-opacity=".22" stroke-width="1.2"/>
+
+                <!-- 2026 remaining ice -->
+                <path class="reveal-fill" data-start=".26" data-end=".5" d="M0 120C120 84 250 76 326 88 366 118 396 158 384 194 374 226 346 280 304 320 302 328 290 322 280 322 188 332 96 328 0 306Z" fill="url(#iceNow)" stroke="#0a1a22" stroke-opacity=".28" stroke-width="1.2"/>
+
+                <!-- crevasse marks on remaining ice -->
+                <g fill="none" stroke="#1b6f88" stroke-opacity=".35" stroke-width="1.3" stroke-linecap="round">
+                  <path class="draw" pathLength="1" d="M96 166c14 8 28 8 40 2M130 248c16-6 30-4 42 4M214 168c14 10 28 8 40 2M236 268c14 6 26 0 36-8M58 216c12 4 22 2 32-4"/>
+                </g>
+
+                <!-- year watermarks -->
+                <g class="reveal-fade" data-start=".2" data-end=".4">
+                  <text x="566" y="220" text-anchor="middle" class="retreat-year">1987</text>
+                </g>
+                <g class="reveal-fade" data-start=".44" data-end=".62">
+                  <text x="164" y="222" text-anchor="middle" class="retreat-year retreat-year--now">2026</text>
+                </g>
+
+                <!-- 1987 front -->
+                <path class="draw" pathLength="1" data-start=".06" data-end=".34" d="M636 132C676 142 720 166 732 196 738 224 706 250 644 264" fill="none" stroke="#1b6f88" stroke-width="2.4" stroke-linecap="round"/>
+                <g class="reveal-fade" data-start=".1" data-end=".3">
+                  <path d="M636 132 602 114" fill="none" stroke="#1b6f88" stroke-width="1"/>
+                  <text x="604" y="104" text-anchor="end" class="retreat-tag retreat-tag--old">1987 front</text>
+                </g>
+
+                <!-- 2026 front -->
+                <path class="draw" pathLength="1" data-start=".34" data-end=".74" d="M326 88C366 118 396 158 384 194 374 226 346 280 304 320" fill="none" stroke="#ff5a2b" stroke-width="4.6" stroke-linecap="round"/>
+                <g class="reveal-fade" data-start=".5" data-end=".68">
+                  <path d="M386 152 418 132" fill="none" stroke="#ff5a2b" stroke-width="1.2"/>
+                  <circle cx="386" cy="152" r="3" fill="#ff5a2b"/>
+                  <text x="424" y="136" class="retreat-tag retreat-tag--now">2026 front</text>
+                </g>
+
+                <!-- meltwater river -->
+                <path class="draw" pathLength="1" data-start=".68" data-end=".96" d="M372 228C430 246 486 278 560 300 630 320 690 336 760 346" fill="none" stroke="#2a88a2" stroke-width="1.9" stroke-linecap="round"/>
+                <g class="reveal-fade" data-start=".86" data-end="1">
+                  <text x="642" y="314" text-anchor="middle" class="retreat-tag retreat-tag--river">Meltwater</text>
+                </g>
+
+                <!-- station pin -->
+                <g class="reveal-fade" data-start=".06" data-end=".2">
+                  <path d="M88 90V104" stroke="#0a1a22" stroke-width="1.2"/>
+                  <rect x="82" y="84" width="12" height="12" fill="#ff5a2b" stroke="#0a1a22" stroke-width="1.4"/>
+                  <text x="100" y="86" class="retreat-tag">Varden · 1,240 m</text>
+                </g>
+
+                <!-- distance measure -->
+                <g fill="none" stroke="#0a1a22" stroke-width="1.3" stroke-linecap="round">
+                  <path class="draw" pathLength="1" data-start=".62" data-end=".92" d="M366 356H712"/>
+                  <path class="draw" pathLength="1" data-start=".62" data-end=".7" d="M366 348V364M358 356H370M712 348V364M704 356H720"/>
+                </g>
+                <g class="reveal-fade" data-start=".76" data-end=".94">
+                  <rect x="450" y="366" width="180" height="24" fill="#fbf8f2"/>
+                  <text x="540" y="382" text-anchor="middle" class="retreat-measure">Retreat · 1,380 m</text>
+                </g>
+
+                <!-- small compass -->
+                <g transform="translate(48 352)" fill="none" stroke="#0a1a22" stroke-opacity=".5" stroke-width="1">
+                  <circle r="16"/>
+                  <path d="M0 -16V16M-16 0H16" stroke-opacity=".3"/>
+                  <path d="M0 -16 4 0 0 -3 -4 0Z" fill="#0a1a22" stroke="none"/>
+                  <text x="0" y="-22" text-anchor="middle" class="art__mini" fill="#0a1a22" stroke="none">N</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="legend-row">
+              <span><i class="swatch swatch--ice" aria-hidden="true"></i>Remaining ice · 2026</span>
+              <span><i class="swatch swatch--lost" aria-hidden="true"></i>Lost since 1987</span>
+              <span><i class="swatch swatch--front" aria-hidden="true"></i>Front line</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 06 OUTRO ============================== -->
+    <section class="outro" id="outro" data-chapter="06" data-progress="visual" aria-labelledby="outro-title">
+      <div class="outro__media" data-parallax="0.16" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px)" srcset="./assets/img/hero-mobile.webp" type="image/webp">
+          <source srcset="./assets/img/hero-1568.webp" type="image/webp">
+          <img src="./assets/img/hero-1568.jpg" alt="" width="1568" height="672" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="outro__shade" aria-hidden="true"></div>
+
+      <div class="wrap outro__inner">
+        <p class="kicker kicker--light" data-reveal>
+          <span class="kicker__num">06</span><span class="kicker__name">Keep Watch</span><span class="kicker__rule" aria-hidden="true"></span><span class="kicker__meta">Never finished</span>
+        </p>
+        <h2 class="outro__title" id="outro-title" data-reveal data-reveal-delay="1">The ice keeps <em>the record.</em><br>We keep <em>watch.</em></h2>
+        <p class="outro__copy" data-reveal data-reveal-delay="2">Varden is a made-up station in a story that is not. Across the Arctic, glaciers are thinning, fronts are retreating, and the people who measure them keep showing up. This station exists only on this page. Its question does not go away.</p>
+
+        <div class="outro__data" data-visual data-reveal="fade" data-draw-group>
+          <svg class="outro__line" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+            <path class="draw" pathLength="1" data-start="0" data-end=".9" d="M0 12C150 2 280 22 430 12S720 2 870 12 1090 20 1200 10" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <dl class="outro__stats">
+            <div class="ostat">
+              <dt>Years of continuous record</dt>
+              <dd><span data-count="39">39</span></dd>
+            </div>
+            <div class="ostat">
+              <dt>Metres of ice front lost</dt>
+              <dd><span data-count="1380">1,380</span></dd>
+            </div>
+            <div class="ostat">
+              <dt>Years of ice, read layer by layer</dt>
+              <dd><span data-count="18400">18,400</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="outro__actions" data-reveal data-reveal-delay="2">
+          <a class="btn" href="#top"><span>Back to the top</span><span class="btn__arrow" aria-hidden="true">↑</span></a>
+          <a class="btn btn--ghost" href="#station">Read it again</a>
+        </div>
+
+        <footer class="footer">
+          <div class="footer__brand">
+            <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 21 11 10l4 6 3-4 6 9Z" fill="currentColor"/>
+              <circle cx="20.5" cy="7.5" r="2.4" fill="#ff5a2b"/>
+            </svg>
+            <span class="brand__name">Varden</span>
+          </div>
+          <p class="footer__note">Varden Glacier Station is a fictional place. Its figures are illustrative and follow real Arctic glacier trends. Set in Barlow Condensed, Instrument Serif, DM Sans and IBM Plex Mono. A scroll story · 2026.</p>
+          <p class="footer__coords">78°14′N · 15°36′E<br>1,240 m above the fjord</p>
+        </footer>
+
+        <p class="outro__word" aria-hidden="true" data-parallax="0.04">Varden</p>
+      </div>
+    </section>
+
+  </main>
+
+<script src="../../assets/back-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04131c" />
+    <meta
+      name="description"
+      content="Meridian Line is a fictional liner network: twelve invented shipping lanes drawn as animated arcs on an interactive globe. Hover or tap a port for its dossier."
+    />
+    <title>Meridian Line - The Twelve-Lane Atlas</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script type="module" crossorigin src="assets/index-D6OYPffV.js"></script>
+    <link rel="stylesheet" crossorigin href="assets/index-BKLvjQWn.css">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Meridian Line - reload the atlas">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="15.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <ellipse cx="22" cy="22" rx="7" ry="15.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55" />
+            <path d="M6.5 22h31" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55" />
+            <path d="M8.5 29.5c8.5-9.6 21-13.2 29-10.8" fill="none" stroke="#f4b860" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="37.5" cy="18.7" r="2.2" fill="#f4b860" />
+          </svg>
+          <span class="brand-text">
+            <strong>Meridian</strong>
+            <small>Ocean Line · Atlas 01</small>
+          </span>
+        </a>
+
+        <p class="header-note">The Twelve-Lane Atlas <span>·</span> Winter 2026</p>
+
+        <div class="header-status" aria-label="Fictional network status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>
+            <strong>Network live</strong>
+            <em><span id="status-lanes">12</span> lanes active</em>
+          </span>
+        </div>
+      </header>
+
+      <main class="stage-wrap" id="stage-wrap">
+        <section class="hero" aria-labelledby="hero-title">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Fictional liner network · Vol. 04</p>
+          <h1 id="hero-title">Twelve lanes.<br /><em>One ocean.</em></h1>
+          <p class="hero-copy">
+            An invented shipping atlas drawn on a real planet. Follow twelve container services across twelve ports, then open any port to read its dossier.
+          </p>
+
+          <dl class="hero-stats" aria-label="Network at a glance">
+            <div>
+              <dt>Lanes</dt>
+              <dd id="stat-lanes">12</dd>
+            </div>
+            <div>
+              <dt>Vessels</dt>
+              <dd id="stat-vessels">91</dd>
+            </div>
+            <div>
+              <dt>Weekly capacity</dt>
+              <dd><span id="stat-capacity">158.2k</span> <small>TEU</small></dd>
+            </div>
+          </dl>
+
+          <p class="hero-hint">
+            <span class="hint-desktop">Hover a port to inspect it · drag to spin</span>
+            <span class="hint-touch">Tap a port for details · drag to spin</span>
+          </p>
+        </section>
+
+        <div class="visual-layer" id="visual-layer">
+          <div class="globe-stage" id="globe-stage">
+            <canvas id="globe-canvas" aria-hidden="true"></canvas>
+            <div class="port-layer" id="port-layer"></div>
+            <div class="globe-loader" id="globe-loader" role="status">
+              <span class="loader-ring" aria-hidden="true"></span>
+              <span>Charting the globe</span>
+            </div>
+            <p class="hud-coords" id="hud-coords" aria-hidden="true">Center 56.0° E · 14.0° N</p>
+          </div>
+
+          <div class="flat-stage" id="flat-stage" hidden></div>
+        </div>
+
+        <aside class="detail-card" id="detail-card" aria-label="Port details" aria-live="polite"></aside>
+
+        <section class="lane-rail" aria-label="The twelve shipping lanes">
+          <div class="rail-label" aria-hidden="true">
+            <span>Lane index</span>
+            <strong>12 services</strong>
+          </div>
+          <ol class="rail-list" id="rail-list"></ol>
+        </section>
+      </main>
+    </div>
+
+    <script src="../../assets/back-banner.js"></script>
+</body>
+</html>

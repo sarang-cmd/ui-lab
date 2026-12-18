@@ -1,0 +1,23 @@
+{
+  "slug": "stratus-weather-icons",
+  "rank": 43,
+  "title": "Weather icon set",
+  "blurb": "24 weather line icons on a 24px grid, shown at 1x and 3x with a consistency audit.",
+  "category": "Design system",
+  "prompt": "Create 24 line icons for a weather app on a 24px grid with a consistent 1.5 stroke. Show them at 1x and 3x, then audit the three least consistent icons.",
+  "process": [
+    "Built a specimen page for Stratus, a set of 24 weather icons on a 24 x 24 grid with a 1.5px stroke and round caps and joins.",
+    "Showed all 24 icons in six groups, each with a 3x master at 72px on the grid and a 1x shipping size at 24px, using inline SVG.",
+    "Wrote a consistency audit of the three weakest icons: UV index for detail density, Overcast for its double contour and Hail for ring weight, each with scores and a next pass.",
+    "Imported the built files from the live site into demos/stratus-weather-icons, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors and loaded all local fonts and inline SVG icons."
+  ],
+  "tags": [
+    "icons",
+    "weather",
+    "svg"
+  ],
+  "builtWith": "plain HTML/CSS/JS, inline SVG, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

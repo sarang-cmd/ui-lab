@@ -1,0 +1,23 @@
+{
+  "slug": "orbital-atlas",
+  "rank": 28,
+  "title": "Solar system explainer",
+  "blurb": "Interactive three.js solar system with planet fly-to views, facts, pause and speed controls.",
+  "category": "3D",
+  "prompt": "Build a three.js solar system explainer with planets orbiting at readable scale. Click a planet to fly the camera to it and show three facts. Add pause and speed controls.",
+  "process": [
+    "Built a three.js solar system explorer with eight orbiting planets at a compressed, readable scale.",
+    "Added planet buttons that open a facts panel, plus pause and play, speed controls, a reset view button and keyboard shortcuts.",
+    "Included a side panel with stats and three facts for each planet, a live status pill and reduced-motion handling.",
+    "Imported the built Vite files into demos/orbital-atlas with relative paths and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and requested no missing relative assets."
+  ],
+  "tags": [
+    "three.js",
+    "solar system",
+    "webgl"
+  ],
+  "builtWith": "three.js, Vite, plain HTML/CSS/JS, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

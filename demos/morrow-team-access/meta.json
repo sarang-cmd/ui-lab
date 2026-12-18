@@ -1,0 +1,22 @@
+{
+  "slug": "morrow-team-access",
+  "rank": 55,
+  "title": "Team invites and roles",
+  "blurb": "Morrow team access screen with member roles, an invite dialog, pending invitations with resend and last-owner protection.",
+  "category": "App screen",
+  "prompt": "Design a team invite and permissions flow: invite by email, a role selector (owner, editor, viewer), a pending list with resend, and a warning when removing the last owner.",
+  "process": [
+    "Built as a React and Vite team access screen for Morrow: role summary tiles, a members table with role menus and remove actions, pending invitations with resend and an invite teammate dialog.",
+    "Added a warning that blocks removing or demoting the last owner, with self-hosted Instrument Serif and Instrument Sans fonts.",
+    "Imported the built files with relative asset paths, the shared UI Lab back banner and a small rule that keeps the fixed sidebar below the bar when the page is opened on its own.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, the invite dialog opens, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "team access",
+    "roles",
+    "invitations"
+  ],
+  "builtWith": "React, Vite, self-hosted Instrument Serif and Instrument Sans fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

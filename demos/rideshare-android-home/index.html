@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#006B55">
+  <title>Glide - Where to?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23006B55'/%3E%3Cpath d='M32 13c-9.4 0-17 7.4-17 16.6C15 41 32 52 32 52s17-11 17-22.4C49 20.4 41.4 13 32 13zm0 22a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z' fill='%23A9F2D5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/material-symbols-rounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" aria-label="Glide ride-sharing app home screen concept">
+    <div class="device" id="device">
+      <div class="screen" id="screen">
+
+        <!-- ───────────── MAP ───────────── -->
+        <div class="map-viewport" id="mapViewport" aria-label="Map of the Mission District with your pickup at 24th and Valencia">
+          <div class="map-canvas" id="mapCanvas">
+
+            <svg class="map-svg" viewBox="0 0 412 915" width="412" height="915" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#EEF2E7"/>
+                  <stop offset="1" stop-color="#E8EEE0"/>
+                </linearGradient>
+                <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#B3DAE7"/>
+                  <stop offset=".5" stop-color="#BEE4EF"/>
+                  <stop offset="1" stop-color="#B0D8E5"/>
+                </linearGradient>
+                <linearGradient id="parkGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#CDE6C1"/>
+                  <stop offset="1" stop-color="#C3DFB6"/>
+                </linearGradient>
+
+                <!-- Major streets -->
+                <path id="r-valencia" d="M 94 630 C 122 536 150 444 178 366 C 198 310 214 250 226 180 C 234 128 238 62 242 -10"/>
+                <path id="r-24th" d="M -20 394 C 72 372 130 361 178 366 C 232 371 284 384 432 375"/>
+                <path id="r-guerrero" d="M 324 630 C 312 532 296 444 291 378 C 287 322 298 266 293 208 C 289 162 278 114 272 -10"/>
+                <!-- Secondary streets -->
+                <path id="r-16th" d="M -20 111 C 70 101 150 107 232 99 C 300 92 360 86 432 78"/>
+                <path id="r-22nd" d="M -20 310 C 72 288 136 284 196 290 C 254 296 318 310 432 305"/>
+                <path id="r-23rd" d="M -20 352 C 76 332 132 326 186 330 C 244 336 304 350 432 344"/>
+                <path id="r-25th" d="M -20 436 C 70 414 148 408 214 413 C 282 418 342 436 432 430"/>
+                <path id="r-26th" d="M -20 494 C 90 470 168 466 240 472 C 306 478 364 492 432 486"/>
+                <path id="r-dolores" d="M 112 -10 C 118 58 124 118 124 172 C 124 212 128 250 132 302 C 136 346 144 384 154 438 C 164 498 174 560 184 630"/>
+                <path id="r-folsom" d="M 370 -10 C 378 62 376 124 366 186 C 356 248 346 316 352 382 C 358 446 374 534 394 630"/>
+                <path id="r-fairoaks" d="M 30 -10 C 40 56 46 120 46 190 C 46 272 54 346 72 430 C 82 484 92 556 100 630"/>
+              </defs>
+
+              <!-- Land -->
+              <rect width="412" height="915" fill="url(#landGrad)"/>
+              <path d="M 116 250 C 180 240 250 248 300 262 L 320 560 L 100 560 Z" fill="#E5EBDE" opacity=".55"/>
+
+              <!-- City blocks / building footprints -->
+              <g class="buildings">
+                <!-- West edge, beside Dolores Park -->
+                <rect x="2" y="120" width="10" height="22" rx="2.5"/>
+                <rect x="3" y="148" width="9" height="16" rx="2.5"/>
+                <!-- Between Dolores & Valencia, north of the river -->
+                <rect x="138" y="119" width="18" height="13" rx="2.5"/>
+                <rect x="159" y="118" width="18" height="15" rx="2.5"/>
+                <rect x="180" y="121" width="20" height="11" rx="2.5"/>
+                <rect x="137" y="138" width="19" height="11" rx="2.5"/>
+                <rect x="159" y="139" width="16" height="12" rx="2.5"/>
+                <rect x="179" y="139" width="21" height="11" rx="2.5"/>
+                <rect x="139" y="157" width="18" height="11" rx="2.5"/>
+                <rect x="161" y="158" width="18" height="10" rx="2.5"/>
+                <rect x="182" y="158" width="16" height="10" rx="2.5"/>
+                <!-- Between Valencia & Guerrero, north of the river -->
+                <rect x="247" y="118" width="14" height="14" rx="2.5"/>
+                <rect x="264" y="116" width="15" height="15" rx="2.5"/>
+                <rect x="248" y="140" width="15" height="12" rx="2.5"/>
+                <rect x="266" y="140" width="14" height="12" rx="2.5"/>
+                <rect x="248" y="159" width="17" height="10" rx="2.5"/>
+                <rect x="267" y="159" width="14" height="10" rx="2.5"/>
+                <!-- Far east sliver -->
+                <rect x="397" y="122" width="10" height="24" rx="2.5"/>
+
+                <!-- Block A: between the river and 22nd St -->
+                <rect x="60" y="262" width="18" height="12" rx="2.5"/>
+                <rect x="81" y="264" width="16" height="11" rx="2.5"/>
+                <rect x="100" y="265" width="13" height="12" rx="2.5"/>
+                <rect x="144" y="262" width="18" height="12" rx="2.5"/>
+                <rect x="165" y="264" width="12" height="11" rx="2.5"/>
+                <rect x="180" y="266" width="20" height="11" rx="2.5"/>
+                <rect x="240" y="262" width="15" height="13" rx="2.5"/>
+                <rect x="258" y="263" width="14" height="12" rx="2.5"/>
+                <rect x="275" y="265" width="13" height="11" rx="2.5"/>
+                <rect x="305" y="266" width="16" height="12" rx="2.5"/>
+                <rect x="324" y="268" width="14" height="11" rx="2.5"/>
+                <rect x="380" y="270" width="22" height="14" rx="2.5"/>
+
+                <!-- Block B: between 22nd St and 24th St -->
+                <rect x="66" y="316" width="18" height="12" rx="2.5"/>
+                <rect x="88" y="314" width="18" height="14" rx="2.5"/>
+                <rect x="109" y="318" width="15" height="11" rx="2.5"/>
+                <rect x="70" y="334" width="22" height="11" rx="2.5"/>
+                <rect x="95" y="335" width="16" height="11" rx="2.5"/>
+                <rect x="114" y="336" width="9" height="10" rx="2.2"/>
+
+                <rect x="149" y="318" width="16" height="14" rx="2.5"/>
+                <rect x="168" y="322" width="13" height="12" rx="2.5"/>
+                <rect x="150" y="337" width="18" height="10" rx="2.5"/>
+
+                <rect x="204" y="322" width="12" height="16" rx="2.5"/>
+                <rect x="219" y="327" width="10" height="13" rx="2.5"/>
+
+                <rect x="252" y="326" width="16" height="15" rx="2.5"/>
+                <rect x="271" y="323" width="17" height="17" rx="2.5"/>
+                <rect x="256" y="344" width="22" height="10" rx="2.5"/>
+
+                <rect x="306" y="322" width="15" height="15" rx="2.5"/>
+                <rect x="324" y="320" width="16" height="17" rx="2.5"/>
+                <rect x="308" y="342" width="12" height="11" rx="2.5"/>
+                <rect x="326" y="343" width="14" height="10" rx="2.5"/>
+
+                <rect x="364" y="326" width="18" height="14" rx="2.5"/>
+                <rect x="385" y="328" width="17" height="12" rx="2.5"/>
+                <rect x="368" y="344" width="16" height="11" rx="2.5"/>
+                <rect x="388" y="346" width="14" height="10" rx="2.5"/>
+
+                <!-- Block C: between 24th St and 25th St -->
+                <rect x="82" y="388" width="17" height="11" rx="2.5"/>
+                <rect x="102" y="389" width="20" height="11" rx="2.5"/>
+                <rect x="125" y="390" width="14" height="10" rx="2.5"/>
+                <rect x="186" y="389" width="18" height="12" rx="2.5"/>
+                <rect x="207" y="391" width="16" height="11" rx="2.5"/>
+                <rect x="225" y="393" width="12" height="10" rx="2.5"/>
+                <rect x="308" y="398" width="16" height="13" rx="2.5"/>
+                <rect x="327" y="400" width="15" height="11" rx="2.5"/>
+                <rect x="368" y="404" width="18" height="12" rx="2.5"/>
+                <rect x="389" y="405" width="14" height="11" rx="2.5"/>
+
+                <!-- Block D: just above the card, south of 25th St -->
+                <rect x="76" y="448" width="18" height="10" rx="2.5"/>
+                <rect x="100" y="447" width="16" height="11" rx="2.5"/>
+                <rect x="146" y="447" width="20" height="10" rx="2.5"/>
+                <rect x="190" y="448" width="18" height="10" rx="2.5"/>
+                <rect x="240" y="450" width="16" height="10" rx="2.5"/>
+                <rect x="308" y="452" width="16" height="10" rx="2.5"/>
+                <rect x="372" y="450" width="16" height="10" rx="2.5"/>
+              </g>
+
+              <!-- Parks -->
+              <g class="map-parks">
+                <!-- Dolores Park -->
+                <path d="M 22 114 C 44 103 86 105 108 119 C 120 134 116 160 98 172 C 72 181 38 174 24 160 C 14 146 14 124 22 114 Z" fill="url(#parkGrad)"/>
+                <path d="M 27 158 C 44 146 62 137 96 139" fill="none" stroke="#EEF4E7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/>
+                <path d="M 64 178 C 66 170 64 164 60 160" fill="none" stroke="#EEF4E7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/>
+                <g class="trees">
+                  <circle cx="34" cy="129" r="5.2"/><circle cx="45" cy="119" r="3.8"/>
+                  <circle cx="84" cy="119" r="4.4"/><circle cx="101" cy="127" r="3.4"/>
+                  <circle cx="99" cy="157" r="4.6"/><circle cx="79" cy="164" r="3.2"/>
+                  <circle cx="31" cy="152" r="3.4"/>
+                </g>
+                <g class="tree-hi">
+                  <circle cx="32.5" cy="127" r="1.7"/><circle cx="82.5" cy="117.5" r="1.5"/>
+                  <circle cx="97.5" cy="155.5" r="1.5"/>
+                </g>
+
+                <!-- Alder Square -->
+                <path d="M 300 116 C 322 104 364 104 390 118 C 400 133 392 154 372 164 C 348 173 314 164 302 150 C 296 137 296 124 300 116 Z" fill="url(#parkGrad)"/>
+                <path d="M 308 150 C 324 152 344 150 380 128" fill="none" stroke="#EEF4E7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/>
+                <g class="trees">
+                  <circle cx="314" cy="122" r="3.6"/><circle cx="380" cy="121" r="4.6"/>
+                  <circle cx="385" cy="139" r="3.2"/><circle cx="364" cy="158" r="3.8"/>
+                  <circle cx="319" cy="160" r="2.8"/><circle cx="375" cy="153" r="2.6"/>
+                </g>
+                <g class="tree-hi">
+                  <circle cx="378.5" cy="119.5" r="1.5"/><circle cx="362.5" cy="156.5" r="1.3"/>
+                </g>
+              </g>
+
+              <!-- River -->
+              <g class="river" fill="none" stroke-linecap="round">
+                <path d="M -30 226 C 24 202 68 214 112 224 C 160 235 196 222 232 204 C 266 188 296 196 326 212 C 356 228 390 238 440 222" stroke="#D3E3DB" stroke-width="58" opacity=".65"/>
+                <path class="river-water" d="M -30 226 C 24 202 68 214 112 224 C 160 235 196 222 232 204 C 266 188 296 196 326 212 C 356 228 390 238 440 222" stroke="url(#riverGrad)" stroke-width="48"/>
+                <path d="M -30 226 C 24 202 68 214 112 224 C 160 235 196 222 232 204 C 266 188 296 196 326 212 C 356 228 390 238 440 222" stroke="#DDF1F6" stroke-width="22" opacity=".5"/>
+                <path d="M -30 226 C 24 202 68 214 112 224 C 160 235 196 222 232 204 C 266 188 296 196 326 212 C 356 228 390 238 440 222" stroke="#EDF8FA" stroke-width="1.4" stroke-dasharray="16 26" opacity=".8"/>
+              </g>
+
+              <!-- Local streets -->
+              <g class="local-roads" fill="none" stroke-linecap="round">
+                <path d="M -20 76 C 80 64 168 74 246 62 C 310 52 370 46 432 38"/>
+                <path d="M 226 296 C 234 346 242 398 246 458 C 250 512 254 570 260 630"/>
+                <path d="M 78 302 C 86 346 96 390 108 440 C 118 492 128 558 134 630"/>
+                <path d="M 164 -10 C 166 30 168 66 172 101"/>
+                <path d="M 334 -10 C 338 28 342 56 346 84"/>
+              </g>
+
+              <!-- Road casings -->
+              <g class="road-casings" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#r-16th" class="sec"/>
+                <use href="#r-22nd" class="sec"/>
+                <use href="#r-23rd" class="sec"/>
+                <use href="#r-25th" class="sec"/>
+                <use href="#r-26th" class="sec"/>
+                <use href="#r-dolores" class="sec"/>
+                <use href="#r-folsom" class="sec"/>
+                <use href="#r-fairoaks" class="sec"/>
+                <use href="#r-valencia" class="major"/>
+                <use href="#r-24th" class="major"/>
+                <use href="#r-guerrero" class="major"/>
+              </g>
+
+              <!-- Road fills -->
+              <g class="road-fills" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#r-16th" class="sec"/>
+                <use href="#r-22nd" class="sec"/>
+                <use href="#r-23rd" class="sec"/>
+                <use href="#r-25th" class="sec"/>
+                <use href="#r-26th" class="sec"/>
+                <use href="#r-dolores" class="sec"/>
+                <use href="#r-folsom" class="sec"/>
+                <use href="#r-fairoaks" class="sec"/>
+                <use href="#r-valencia" class="major"/>
+                <use href="#r-24th" class="major"/>
+                <use href="#r-guerrero" class="major"/>
+              </g>
+
+              <!-- Bridge accents -->
+              <g class="bridge-details" fill="none" stroke="#C5D9D8" stroke-width="1.4" stroke-linecap="round" opacity=".85">
+                <path d="M 209 205 L 221 231"/><path d="M 284 184 L 298 210"/>
+                <path d="M 282 229 L 296 255"/><path d="M 355 214 L 367 240"/>
+                <path d="M 38 206 L 50 232"/>
+              </g>
+
+              <!-- Map labels -->
+              <g class="map-labels">
+                <g class="park-label">
+                  <text x="64" y="145" text-anchor="middle">DOLORES</text>
+                  <text x="64" y="156" text-anchor="middle">PARK</text>
+                </g>
+                <g class="park-label">
+                  <text x="346" y="140" text-anchor="middle">ALDER</text>
+                  <text x="346" y="151" text-anchor="middle">SQUARE</text>
+                </g>
+                <text class="river-label" transform="translate(47 211) rotate(-8)">ALDER RIVER</text>
+                <text class="street-label" transform="translate(310 385) rotate(2)" text-anchor="middle">24TH ST</text>
+                <text class="street-label" transform="translate(291 330) rotate(-88)" text-anchor="middle">GUERRERO ST</text>
+                <text class="street-label" transform="translate(197 330) rotate(-69)" text-anchor="middle">VALENCIA ST</text>
+                <text class="street-label" transform="translate(188 107) rotate(-3)" text-anchor="middle">16TH ST</text>
+              </g>
+            </svg>
+
+            <!-- Trip route (shown when a destination is chosen) -->
+            <svg class="route-svg" viewBox="0 0 412 915" width="412" height="915" aria-hidden="true" focusable="false">
+              <path class="route-case" id="routeCase" d=""/>
+              <path class="route-line" id="routeLine" d=""/>
+            </svg>
+
+            <!-- Map pins & cars -->
+            <div class="user-marker" id="userMarker" style="left:128px; top:392px" aria-hidden="true">
+              <span class="user-pulse"></span>
+              <span class="user-pulse user-pulse--late"></span>
+              <span class="user-dot"></span>
+            </div>
+
+            <svg class="walk-svg" viewBox="0 0 412 915" width="412" height="915" aria-hidden="true" focusable="false">
+              <path id="walkPath" d="" fill="none" stroke="#173C31" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.5 7.5" opacity=".8"/>
+            </svg>
+            <svg class="driver-svg" id="driverSvg" viewBox="0 0 412 915" width="412" height="915" aria-hidden="true" focusable="false">
+              <path id="driverPath" d="" fill="none" stroke="#006B55" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8" opacity=".9"/>
+            </svg>
+
+            <!-- Nearby cars (ambience) -->
+            <div class="car-badge car-badge--nearby" style="left:51px; top:269px" aria-hidden="true">
+              <span class="msr">directions_car</span>
+            </div>
+            <div class="car-badge car-badge--nearby" style="left:351px; top:267px" aria-hidden="true">
+              <span class="msr">directions_car</span>
+            </div>
+
+            <!-- Driver car -->
+            <div class="driver-car" id="driverCar" style="left:112px; top:296px" aria-hidden="true">
+              <div class="driver-eta" id="driverEta">2 min</div>
+              <div class="driver-car-dot"><span class="msr">directions_car</span></div>
+            </div>
+
+            <!-- Pickup pin -->
+            <div class="pickup-pin" id="pickupPin" style="left:178px; top:366px" aria-hidden="true">
+              <span class="pickup-ring"></span>
+              <div class="pickup-pin-head"><span class="msr">directions_walk</span></div>
+              <div class="pickup-pin-tip"></div>
+            </div>
+
+            <!-- Destination pin -->
+            <div class="dest-pin" id="destPin" style="left:296px; top:152px" aria-hidden="true">
+              <div class="dest-pin-body"><span class="msr" id="destPinIcon">home</span></div>
+              <div class="dest-pin-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dim layer between map and sheet -->
+        <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+        <!-- ───────────── STATUS BAR ───────────── -->
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8.2" width="2.5" height="3.8" rx="0.9"/><rect x="4.1" y="5.8" width="2.5" height="6.2" rx="0.9"/><rect x="8.2" y="3.1" width="2.5" height="8.9" rx="0.9"/><rect x="12.3" y="0" width="2.5" height="12" rx="0.9"/></svg>
+            <svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.7 4.4C5.5 1 11.5 1 15.3 4.4"/><path d="M4.3 7.1C6.7 4.9 10.3 4.9 12.7 7.1"/><circle cx="8.5" cy="10.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="25" height="13" viewBox="0 0 25 13" fill="none"><rect x="0.8" y="0.8" width="21" height="11.4" rx="3.6" stroke="currentColor" stroke-width="1.5" opacity=".55"/><rect x="2.9" y="2.9" width="15.4" height="7.2" rx="1.9" fill="currentColor"/><path d="M23.4 4.3v4.4c1-.3 1.5-1 1.5-2.2s-.5-1.9-1.5-2.2z" fill="currentColor" opacity=".6"/></svg>
+          </div>
+        </div>
+
+        <!-- ───────────── TOP BAR ───────────── -->
+        <header class="top-bar">
+          <button class="avatar-btn" id="profileBtn" type="button" aria-label="Open profile">
+            <img src="assets/avatar.png" alt="">
+            <span class="avatar-status" aria-hidden="true"></span>
+          </button>
+          <button class="round-btn bell-btn" id="bellBtn" type="button" aria-label="Notifications">
+            <span class="msr" aria-hidden="true">notifications</span>
+            <span class="bell-dot" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <!-- ───────────── MAP CONTROLS ───────────── -->
+        <div class="map-controls" id="mapControls" role="group" aria-label="Map controls">
+          <button class="map-ctrl" id="locateBtn" type="button" aria-label="Recenter on my location" title="My location">
+            <span class="msr" aria-hidden="true">my_location</span>
+          </button>
+          <span class="map-ctrl-divider" aria-hidden="true"></span>
+          <button class="map-ctrl" id="layersBtn" type="button" aria-label="Hide map labels" aria-pressed="false" title="Map labels">
+            <span class="msr" aria-hidden="true">layers</span>
+          </button>
+        </div>
+
+        <!-- ───────────── PICKUP CARD ───────────── -->
+        <article class="pickup-card" id="pickupCard" aria-label="Pickup point">
+          <div class="pickup-icon" aria-hidden="true"><span class="msr">directions_walk</span></div>
+          <div class="pickup-info">
+            <p class="pickup-eyebrow"><span class="pickup-live-dot" aria-hidden="true"></span><span id="pickupEyebrow">Pickup · 2 min walk</span></p>
+            <h2 class="pickup-title" id="pickupTitle">24th &amp; Valencia</h2>
+            <p class="pickup-sub" id="pickupSub">Outside Ritual Coffee</p>
+          </div>
+          <button class="pickup-edit" id="pickupEdit" type="button">Change</button>
+        </article>
+
+        <!-- ───────────── BOTTOM SHEET ───────────── -->
+        <section class="sheet" id="sheet" role="region" aria-label="Plan your ride">
+          <div class="sheet-grab" id="sheetGrab">
+            <button class="drag-handle" id="dragHandle" type="button" aria-label="Expand ride options" aria-expanded="false" aria-controls="sheetBody">
+              <span class="handle-bar" aria-hidden="true"></span>
+            </button>
+            <div class="sheet-header">
+              <div class="sheet-heading">
+                <p class="sheet-eyebrow">Good evening, Maya</p>
+                <h1 class="sheet-title">Where to?</h1>
+              </div>
+              <button class="collapse-btn" id="collapseBtn" type="button" aria-label="Collapse panel" tabindex="-1">
+                <span class="msr" aria-hidden="true">keyboard_arrow_down</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sheet-scroll" id="sheetBody">
+            <div class="search-field" id="searchField">
+              <span class="msr search-icon" aria-hidden="true">search</span>
+              <input id="destinationInput" type="text" placeholder="Where are you going?" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-label="Destination" aria-controls="placesGrid">
+              <button class="search-clear" id="clearInput" type="button" aria-label="Clear destination" hidden>
+                <span class="msr" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <section class="places-section" aria-labelledby="savedTitle">
+              <div class="section-head">
+                <h2 id="savedTitle">Saved places</h2>
+                <span class="section-note" id="savedHint">Tap to set destination</span>
+              </div>
+              <div class="places-grid" id="placesGrid">
+                <button class="place-card" type="button" data-place="home" aria-pressed="false" style="--bucket-bg:#D6F2E3; --bucket-fg:#0A5E4A;">
+                  <span class="place-icon" aria-hidden="true"><span class="msr">home</span></span>
+                  <span class="place-check" aria-hidden="true"><span class="msr">check</span></span>
+                  <span class="place-name">Home</span>
+                  <span class="place-meta">12 min · 3.2 mi</span>
+                </button>
+                <button class="place-card" type="button" data-place="work" aria-pressed="false" style="--bucket-bg:#FFE2D7; --bucket-fg:#A44126;">
+                  <span class="place-icon" aria-hidden="true"><span class="msr">work</span></span>
+                  <span class="place-check" aria-hidden="true"><span class="msr">check</span></span>
+                  <span class="place-name">Work</span>
+                  <span class="place-meta">18 min · 4.8 mi</span>
+                </button>
+                <button class="place-card" type="button" data-place="gym" aria-pressed="false" style="--bucket-bg:#E5E2F9; --bucket-fg:#4A4793;">
+                  <span class="place-icon" aria-hidden="true"><span class="msr">fitness_center</span></span>
+                  <span class="place-check" aria-hidden="true"><span class="msr">check</span></span>
+                  <span class="place-name">Gym</span>
+                  <span class="place-meta">6 min · 1.4 mi</span>
+                </button>
+                <p class="places-empty" id="placesEmpty" hidden></p>
+              </div>
+            </section>
+
+            <div class="sheet-extras" id="sheetExtras">
+              <section class="ride-section" aria-labelledby="rideTitle">
+                <div class="section-head">
+                  <h2 id="rideTitle">Ride options</h2>
+                  <span class="section-note">Prices include fees</span>
+                </div>
+                <div class="ride-list" id="rideList" role="radiogroup" aria-label="Ride options">
+                  <button class="ride-option is-selected" type="button" role="radio" aria-checked="true" data-ride="go" tabindex="0">
+                    <span class="ride-icon" aria-hidden="true"><span class="msr">local_taxi</span></span>
+                    <span class="ride-info">
+                      <span class="ride-name-row"><span class="ride-name">Glide Go</span><span class="ride-badge">Popular</span></span>
+                      <span class="ride-desc">Affordable, everyday rides</span>
+                    </span>
+                    <span class="ride-price-col"><span class="ride-price">$12.80</span><span class="ride-eta">4 min away</span></span>
+                    <span class="ride-check" aria-hidden="true"><span class="msr">check</span></span>
+                  </button>
+                  <button class="ride-option" type="button" role="radio" aria-checked="false" data-ride="comfort" tabindex="-1">
+                    <span class="ride-icon ride-icon--comfort" aria-hidden="true"><span class="msr">chair</span></span>
+                    <span class="ride-info">
+                      <span class="ride-name-row"><span class="ride-name">Glide Comfort</span></span>
+                      <span class="ride-desc">Newer cars with extra legroom</span>
+                    </span>
+                    <span class="ride-price-col"><span class="ride-price">$18.40</span><span class="ride-eta">3 min away</span></span>
+                    <span class="ride-check" aria-hidden="true"><span class="msr">check</span></span>
+                  </button>
+                  <button class="ride-option" type="button" role="radio" aria-checked="false" data-ride="green" tabindex="-1">
+                    <span class="ride-icon ride-icon--green" aria-hidden="true"><span class="msr">electric_car</span></span>
+                    <span class="ride-info">
+                      <span class="ride-name-row"><span class="ride-name">Glide Green</span><span class="ride-badge ride-badge--green">Zero emissions</span></span>
+                      <span class="ride-desc">Fully electric, quiet ride</span>
+                    </span>
+                    <span class="ride-price-col"><span class="ride-price">$15.60</span><span class="ride-eta">5 min away</span></span>
+                    <span class="ride-check" aria-hidden="true"><span class="msr">check</span></span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="payment-section" aria-labelledby="payTitle">
+                <div class="section-head">
+                  <h2 id="payTitle">Payment</h2>
+                  <span class="section-note">Charged after the ride</span>
+                </div>
+                <div class="payment-card">
+                  <span class="pay-icon" aria-hidden="true"><span class="msr">credit_card</span></span>
+                  <div class="pay-info">
+                    <span class="pay-name">Visa •••• 4242</span>
+                    <span class="pay-sub">Personal card</span>
+                  </div>
+                  <span class="pay-badge">Default</span>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="sheet-footer" id="sheetFooter">
+            <button class="cta-btn" id="ctaBtn" type="button" disabled>
+              <span class="cta-label" id="ctaLabel">Choose a destination</span>
+              <span class="cta-trailing" aria-hidden="true">
+                <span class="cta-price" id="ctaPrice">$12.80</span>
+                <span class="cta-arrow"><span class="msr">arrow_forward</span></span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ───────────── PICKUP DIALOG ───────────── -->
+        <div class="dialog-layer" id="pickupLayer" hidden>
+          <div class="dialog-scrim" id="pickupScrim"></div>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pickupDialogTitle" aria-describedby="pickupDialogDesc">
+            <span class="dialog-icon" aria-hidden="true"><span class="msr">edit_location_alt</span></span>
+            <h2 id="pickupDialogTitle">Pickup point</h2>
+            <p id="pickupDialogDesc">Where should your driver meet you?</p>
+            <div class="pickup-options" id="pickupOptions" role="radiogroup" aria-label="Pickup options"></div>
+            <div class="dialog-actions">
+              <button class="btn-text" id="pickupCancel" type="button">Cancel</button>
+              <button class="btn-filled" id="pickupSave" type="button">Save pickup</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ───────────── SNACKBAR & SYSTEM UI ───────────── -->
+        <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+        <div class="gesture-bar" aria-hidden="true"></div>
+        <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+<script src="../../assets/back-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "slug": "marginalia-reading-club",
+  "rank": 33,
+  "title": "Bookshop reading club",
+  "blurb": "A warm editorial reading club page with current pick, member quotes, events calendar and a validated signup form.",
+  "category": "Landing page",
+  "prompt": "Design a one-page site for an independent bookshop's reading club. Keep it warm and editorial. Include the current pick, member quotes, an events calendar and a signup form that validates.",
+  "process": [
+    "Built a warm editorial React site for Marginalia Books and its reading circle in Frome.",
+    "Included the current pick, member notes, a monthly events calendar, a signup form and local hero and cover images.",
+    "Added month navigation, a mobile menu, a footer and form validation in the React app.",
+    "Imported the built Vite files into demos/marginalia-reading-club with relative paths, fetched the hero image and added the shared UI Lab back banner.",
+    "Checked the page in a browser at the local preview: it loaded, showed the back bar, logged no console errors and loaded all local images, fonts and stylesheets."
+  ],
+  "tags": [
+    "bookshop",
+    "reading club",
+    "landing page"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts, local JPG images",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

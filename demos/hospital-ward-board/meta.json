@@ -1,0 +1,22 @@
+{
+  "slug": "hospital-ward-board",
+  "rank": 12,
+  "title": "Hospital ward board",
+  "blurb": "A wall-display dashboard for a hospital ward manager with bed occupancy, staffing gaps and incoming admissions.",
+  "category": "Dashboard",
+  "prompt": "Design a dashboard for a hospital ward manager: bed occupancy, staffing gaps by shift and incoming admissions. Use realistic sample data, working filters and one alert state. It must read at a glance on a wall display.",
+  "process": [
+    "Built a React dashboard for a hospital ward manager with sample data for beds, shifts and incoming admissions.",
+    "Added bed occupancy with a bed map, staffing gaps by shift and an incoming admissions panel.",
+    "Added ward and shift filters and a staffing escalation alert state, with a wide layout that scales for a wall display.",
+    "Checked the page locally: the dashboard renders, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "dashboard",
+    "hospital",
+    "healthcare"
+  ],
+  "builtWith": "React, Vite, self-hosted WOFF2 fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

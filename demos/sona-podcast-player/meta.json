@@ -1,0 +1,23 @@
+{
+  "slug": "sona-podcast-player",
+  "rank": 42,
+  "title": "Podcast player",
+  "blurb": "A mobile podcast player with chapter scrubber, speed control, sleep timer sheet and a collapsible mini player.",
+  "category": "App screen",
+  "prompt": "Design a podcast player screen at 390×844: artwork, scrubber with chapters, speed control, a sleep timer sheet and a mini player that collapses to the bottom.",
+  "process": [
+    "Built a 390 x 844 podcast player for Sona with show notes, episode artwork, a chapter list, playback controls and a now playing panel.",
+    "Added a chapter scrubber with five chapters, 15 and 30 second skips, play and pause, a speed control and a sleep timer sheet with 5, 10, 15 and 30 minute options.",
+    "Included a collapsible player that drops to a mini bar at the bottom, plus a local WebP artwork image and self-hosted DM Sans and Fraunces fonts.",
+    "Imported the built Vite files into demos/sona-podcast-player, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, loaded its local artwork and fonts, toggled playback and opened the sleep timer options."
+  ],
+  "tags": [
+    "podcast",
+    "audio player",
+    "mobile"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts, local WebP artwork",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

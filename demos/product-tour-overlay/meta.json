@@ -1,0 +1,22 @@
+{
+  "slug": "product-tour-overlay",
+  "rank": 53,
+  "title": "Product tour overlay",
+  "blurb": "Lumen Analytics dashboard with a six-step product tour: spotlight cutouts, step tooltips, arrow-key navigation and progress dots.",
+  "category": "Motion",
+  "prompt": "Build an interactive onboarding tour overlay for a dashboard with spotlight cutouts, step tooltips, arrow-key navigation and progress dots. It must still work when the layout changes size.",
+  "process": [
+    "Built as a React and Vite Lumen Analytics dashboard with a six-step product tour overlay: welcome card, spotlight cutouts, step tooltips, progress dots and arrow-key navigation.",
+    "Used self-hosted Manrope and JetBrains Mono fonts, with sample revenue, channel, transaction and payout data.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, the tour advances with the arrow keys, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "product tour",
+    "onboarding",
+    "overlay"
+  ],
+  "builtWith": "React, Vite, self-hosted Manrope and JetBrains Mono fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

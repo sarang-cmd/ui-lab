@@ -1,0 +1,23 @@
+{
+  "slug": "strider-sneaker-configurator",
+  "rank": 18,
+  "title": "Strider sneaker configurator",
+  "blurb": "A 3D Strider sneaker configurator with drag-to-rotate, sole, upper and lace colours, and a live price.",
+  "category": "3D",
+  "prompt": "Build a 3D configurator for a sneaker called Strider in three.js. Drag to rotate, pick colours for sole, upper and laces, and update the price live. Make the model in code.",
+  "process": [
+    "Fetched the built Vite page, its three.js bundle, CSS and self-hosted fonts from the live site and copied them into the demo folder.",
+    "Rewrote the absolute asset paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The configurator builds the Strider sneaker in code: drag to rotate, choose sole, upper and lace colours, and watch the price update live.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: the 3D model loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "three.js",
+    "3d",
+    "configurator"
+  ],
+  "builtWith": "three.js, Vite bundle, plain CSS, self-hosted WOFF2 fonts",
+  "thumb": "thumb.webp",
+  "sourceUrl": ""
+}

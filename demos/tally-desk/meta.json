@@ -1,6 +1,6 @@
 {
   "slug": "tally-desk",
-  "rank": 5,
+  "rank": 3,
   "title": "Tally Desk - SaaS landing page",
   "blurb": "A responsive landing page for Tally Desk, an AI invoice tool for small accounting firms.",
   "category": "Landing page",
@@ -18,5 +18,6 @@
     "landing page"
   ],
   "builtWith": "plain HTML/CSS/JS",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

@@ -1,0 +1,23 @@
+{
+  "slug": "atelier-vela-room",
+  "rank": 46,
+  "title": "Interior design room",
+  "blurb": "A code-drawn three.js living room for Atelier Vela with day-to-night lighting and drag-to-orbit.",
+  "category": "3D",
+  "prompt": "Build a three.js room scene for an interior design studio with a sofa, lamp and rug made in code. Add a day-to-night lighting slider and drag-to-orbit.",
+  "process": [
+    "Built a three.js room scene for Atelier Vela with a curved boucle sofa, sculptural floor lamp, hand-woven rug, travertine table, plant, window and wall art, all modelled in code.",
+    "Added a day-to-night lighting slider that moves the clock and light from 15:34 afternoon to night, drag-to-orbit camera control and a reset view button.",
+    "Framed the 3D room in an editorial page with project details, a material strip, reduced-motion support and self-hosted DM Sans and Fraunces fonts.",
+    "Imported the built Vite files into demos/atelier-vela-room, kept its relative asset paths, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, rendered the WebGL canvas, loaded local fonts and moved the lighting slider to night."
+  ],
+  "tags": [
+    "three.js",
+    "webgl",
+    "interior"
+  ],
+  "builtWith": "three.js, Vite, plain HTML/CSS/JS, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

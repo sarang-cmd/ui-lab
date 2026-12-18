@@ -1,0 +1,22 @@
+{
+  "slug": "budgeting-onboarding",
+  "rank": 13,
+  "title": "Budgeting app onboarding",
+  "blurb": "A five-step onboarding flow for a budgeting app called Fern, with validation, skip and a summary screen.",
+  "category": "App screen",
+  "prompt": "Design a 5-step onboarding flow for a budgeting app with a progress bar, validation, a skip option and a final summary screen. Include error states and keyboard support. One HTML file, no frameworks.",
+  "process": [
+    "Built a single-file onboarding flow for a budgeting app called Fern with five steps and a progress bar.",
+    "Added field validation with error states, a skip option for each step and a final summary screen with a plan recap.",
+    "Added keyboard support, focus handling and a celebration state on the summary.",
+    "Checked the page locally: the flow renders, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "onboarding",
+    "budgeting",
+    "form"
+  ],
+  "builtWith": "plain HTML/CSS/JS, Google Fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

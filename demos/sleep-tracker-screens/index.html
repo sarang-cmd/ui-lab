@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lull - Sleep Tracker Screens</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C1325'/%3E%3Cpath d='M43 37.5A17 17 0 0 1 26 21a17 17 0 1 0 17 16.5Z' fill='%23F4D6A4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --cream: #F8F3E9;
+    --moon: #F4D6A4;
+    --moon-deep: #E8AD67;
+    --mist: rgba(213, 224, 242, .65);
+    --mist-2: rgba(213, 224, 242, .44);
+    --line: rgba(255, 255, 255, .08);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #E9E2D6;
+    color: #1B2334;
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 520px at 50% -8%, #FAF6EF 0%, rgba(250, 246, 239, 0) 64%),
+      radial-gradient(720px 520px at 6% 100%, rgba(202, 186, 161, .4), transparent 72%),
+      radial-gradient(720px 520px at 96% 92%, rgba(174, 185, 208, .32), transparent 72%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .26;
+    mix-blend-mode: multiply;
+    background-image: var(--grain);
+    background-size: 180px 180px;
+  }
+  button, textarea { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 2px solid #E8B575; outline-offset: 2px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Showcase page ---------- */
+  .showcase { position: relative; z-index: 1; min-height: 100vh; padding-bottom: 12px; }
+  .showcase-head {
+    width: 100%;
+    max-width: 1270px;
+    margin: 0 auto;
+    padding: 18px 24px 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .kicker {
+    margin: 0 0 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #8E6C4B;
+  }
+  .kicker::before { content: ""; width: 18px; height: 1px; background: #B3875A; display: block; }
+  .showcase-head h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -.01em;
+    color: #1A2234;
+  }
+  .showcase-head h1 em { font-style: italic; color: #9A5F35; }
+  .howto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+    padding: 8px 13px 8px 11px;
+    border-radius: 999px;
+    background: rgba(255, 252, 246, .58);
+    border: 1px solid rgba(61, 50, 35, .1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .015em;
+    color: #5B544A;
+    white-space: nowrap;
+  }
+  .howto .live { width: 6px; height: 6px; border-radius: 50%; background: #5F9E82; box-shadow: 0 0 0 3px rgba(95, 158, 130, .16); flex: 0 0 6px; }
+  .howto svg { width: 14px; height: 14px; color: #8E6C4B; flex: 0 0 14px; }
+
+  .stage-fit { width: 100%; overflow: hidden; position: relative; }
+  .stage {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: top center;
+    width: 1222px;
+    margin: 0;
+    padding: 0 0 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+  }
+  .artboard { width: 390px; flex: 0 0 390px; margin: 0; }
+  .artboard figcaption {
+    height: 22px;
+    margin-bottom: 16px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .artboard .idx {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1;
+    color: #9C6B40;
+  }
+  .artboard .name {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #2B3140;
+    white-space: nowrap;
+  }
+  .artboard .rule { flex: 1; height: 1px; background: rgba(45, 42, 36, .16); }
+  .artboard .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #7D756A;
+    white-space: nowrap;
+  }
+  .device {
+    width: 390px;
+    height: 844px;
+    position: relative;
+    border-radius: 52px;
+  }
+
+  /* ---------- iPhone shell ---------- */
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 52px;
+    overflow: hidden;
+    position: relative;
+    background: #080D19;
+    isolation: isolate;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, .22),
+      0 0 0 6px #171B26,
+      0 0 0 7px rgba(255, 255, 255, .13),
+      0 34px 52px -24px rgba(24, 26, 42, .58),
+      0 14px 26px -16px rgba(24, 26, 42, .36);
+  }
+  .app {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.35;
+    background: #0A1020;
+  }
+  .app::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+    opacity: .055;
+    mix-blend-mode: soft-light;
+    background-image: var(--grain);
+    background-size: 150px 150px;
+  }
+  .app[data-view="tonight"] {
+    background:
+      radial-gradient(115% 58% at 92% -8%, rgba(246, 197, 131, .23) 0%, rgba(246, 197, 131, .06) 36%, rgba(246, 197, 131, 0) 62%),
+      radial-gradient(85% 46% at -12% 40%, rgba(113, 126, 214, .19) 0%, rgba(113, 126, 214, 0) 68%),
+      linear-gradient(180deg, #121A31 0%, #0C1325 54%, #080D1A 100%);
+  }
+  .app[data-view="score"] {
+    background:
+      radial-gradient(82% 46% at 50% 19%, rgba(112, 191, 166, .21) 0%, rgba(112, 191, 166, .04) 48%, rgba(112, 191, 166, 0) 68%),
+      radial-gradient(80% 48% at 106% 100%, rgba(246, 197, 131, .11) 0%, rgba(246, 197, 131, 0) 64%),
+      radial-gradient(70% 40% at -10% 12%, rgba(104, 123, 196, .16) 0%, rgba(104, 123, 196, 0) 66%),
+      linear-gradient(180deg, #0C1A23 0%, #0A1420 52%, #070E18 100%);
+  }
+  .app[data-view="trend"] {
+    background:
+      radial-gradient(82% 46% at 10% -4%, rgba(140, 131, 229, .23) 0%, rgba(140, 131, 229, .05) 42%, rgba(140, 131, 229, 0) 66%),
+      radial-gradient(78% 48% at 104% 18%, rgba(246, 191, 119, .16) 0%, rgba(246, 191, 119, 0) 62%),
+      linear-gradient(180deg, #121830 0%, #0C1326 54%, #080D1A 100%);
+  }
+
+  /* ---------- Status bar, island, indicator ---------- */
+  .status-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 54px;
+    z-index: 60;
+    padding: 17px 23px 0 31px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    color: #F4F7FB;
+    pointer-events: none;
+  }
+  .status-time { font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: .01em; margin-top: 1px; }
+  .status-icons { display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+  .status-icons svg { display: block; }
+  .island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 32px;
+    border-radius: 20px;
+    background: #04060C;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035);
+    z-index: 65;
+    pointer-events: none;
+  }
+  .island::after {
+    content: "";
+    position: absolute;
+    top: 10px; right: 13px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 34%, #25375C 0%, #0D1528 44%, #070B14 76%);
+    box-shadow: inset 0 0 0 1px rgba(120, 160, 220, .1);
+  }
+  .home-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(240, 244, 252, .55);
+    z-index: 80;
+    pointer-events: none;
+  }
+
+  /* ---------- Content + typography ---------- */
+  .view { position: absolute; inset: 0; z-index: 2; }
+  .content {
+    position: absolute;
+    inset: 0;
+    padding: 54px 24px 0;
+    overflow: hidden;
+    animation: viewIn .38s cubic-bezier(.2, .78, .25, 1) both;
+  }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .appbar {
+    height: 34px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brandmark { display: flex; align-items: center; gap: 5px; color: #F8F3E8; }
+  .brand-ic { width: 20px; height: 20px; color: #F2CF99; display: block; }
+  .brand-word {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: .005em;
+    margin-top: -3px;
+  }
+  .brand-word i { font-style: normal; color: #EAB16D; }
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 2px;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1;
+    color: #1B2334;
+    background: linear-gradient(140deg, #F8E2BE 0%, #E8B078 100%);
+    box-shadow: 0 0 0 3px rgba(246, 215, 168, .08), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .micro {
+    display: block;
+    margin: 0;
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .eyebrow {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #F0CA92;
+  }
+  .eyebrow .spark {
+    width: 5px; height: 5px;
+    flex: 0 0 5px;
+    border-radius: 50%;
+    background: #F4CF98;
+    box-shadow: 0 0 10px rgba(244, 207, 152, .85);
+  }
+  .hero h1 {
+    margin: 7px 0 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: .93;
+    letter-spacing: -.012em;
+    color: #F8F3E9;
+  }
+  .hero h1 em { font-style: italic; color: #F3CD95; }
+  .hero-sub {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 500;
+    letter-spacing: .005em;
+    color: rgba(209, 221, 240, .62);
+  }
+
+  /* ---------- Bottom tab bar ---------- */
+  .tabbar {
+    position: absolute;
+    left: 18px; right: 18px; bottom: 24px;
+    height: 64px;
+    z-index: 50;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border-radius: 26px;
+    background: rgba(8, 13, 25, .74);
+    border: 1px solid rgba(255, 255, 255, .09);
+    box-shadow: 0 18px 34px rgba(2, 5, 12, .42), inset 0 1px 0 rgba(255, 255, 255, .07);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    border-radius: 20px;
+    padding: 0;
+    color: rgba(204, 217, 238, .54);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .tab svg {
+    width: 22px; height: 22px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tab:hover { color: rgba(238, 244, 255, .86); background: rgba(255, 255, 255, .04); }
+  .tab:active { transform: scale(.96); }
+  .tab.active {
+    color: #F7D9A8;
+    background: linear-gradient(180deg, rgba(246, 215, 168, .15), rgba(246, 215, 168, .06));
+    box-shadow: inset 0 0 0 1px rgba(246, 215, 168, .13);
+  }
+  .tab.active svg { filter: drop-shadow(0 0 8px rgba(246, 201, 138, .35)); }
+
+  /* ---------- Tonight's wind-down ---------- */
+  .wind-card {
+    position: relative;
+    margin-top: 14px;
+    height: 150px;
+    padding: 16px 18px 14px 20px;
+    border-radius: 28px;
+    background:
+      linear-gradient(135deg, rgba(246, 207, 151, .18) 0%, rgba(246, 207, 151, .055) 36%, rgba(255, 255, 255, .035) 100%),
+      rgba(17, 26, 47, .72);
+    border: 1px solid rgba(246, 216, 168, .17);
+    box-shadow: 0 18px 34px -18px rgba(2, 6, 16, .7), inset 0 1px 0 rgba(255, 255, 255, .07);
+    overflow: hidden;
+  }
+  .wind-card::before {
+    content: "";
+    position: absolute;
+    width: 170px; height: 170px;
+    right: -44px; top: -54px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 208, 148, .22), rgba(246, 208, 148, 0) 68%);
+    pointer-events: none;
+  }
+  .wind-copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+  .wind-card .micro { color: #F1CC95; }
+  .countdown {
+    margin-top: 3px;
+    display: flex;
+    align-items: baseline;
+    width: max-content;
+    font-family: var(--serif);
+    font-size: 52px;
+    line-height: .95;
+    letter-spacing: .005em;
+    color: #FBF5EA;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .countdown .colon {
+    font-size: 41px;
+    color: rgba(246, 215, 168, .62);
+    margin: 0 3px 0 2px;
+    transform: translateY(-4px);
+  }
+  .wind-meta {
+    margin: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: .005em;
+    color: rgba(218, 228, 245, .72);
+  }
+  .wind-meta svg { width: 13px; height: 13px; flex: 0 0 13px; color: #F3CE98; display: block; }
+  .wind-progress {
+    margin-top: 10px;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+  }
+  .wind-progress i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #F0C07C, #F9E0B7);
+    transition: width .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .wind-progress i::after { content: ""; }
+  .moon-art {
+    position: absolute;
+    right: 3px; top: 6px;
+    width: 124px; height: 124px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .moon-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  .ritual-head {
+    margin-top: 16px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .ritual-head h2 { margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: .01em; color: #F5F0E6; }
+  .ritual-count { font-size: 10.5px; font-weight: 600; color: rgba(209, 221, 240, .55); }
+  .ritual-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .ritual {
+    width: 100%;
+    height: 45px;
+    padding: 0 8px 0 7px;
+    border: 1px solid rgba(255, 255, 255, .055);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .032);
+    display: grid;
+    grid-template-columns: 32px 1fr 22px;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .ritual:hover { background: rgba(255, 255, 255, .055); border-color: rgba(255, 255, 255, .09); }
+  .ritual:active { transform: scale(.988); }
+  .ritual-ic {
+    width: 32px; height: 32px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .05);
+    color: #B8C7E1;
+    transition: background .2s ease, color .2s ease;
+  }
+  .ritual-ic svg {
+    width: 17px; height: 17px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ritual-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ritual-text b { font-size: 12.5px; font-weight: 700; line-height: 1.25; letter-spacing: .005em; color: #EEF2FA; white-space: nowrap; transition: color .2s ease; }
+  .ritual-text small { font-size: 10px; font-weight: 600; line-height: 1.25; color: rgba(200, 214, 236, .48); white-space: nowrap; }
+  .ritual-check {
+    width: 21px; height: 21px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(219, 229, 246, .24);
+    display: flex; align-items: center; justify-content: center;
+    color: transparent;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .ritual-check svg { width: 11px; height: 11px; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ritual.done { background: rgba(246, 215, 168, .055); border-color: rgba(246, 215, 168, .12); }
+  .ritual.done .ritual-ic { background: rgba(246, 215, 168, .13); color: #F3D19C; box-shadow: inset 0 0 0 1px rgba(246, 215, 168, .1); }
+  .ritual.done .ritual-check { border-color: transparent; background: linear-gradient(140deg, #F8E0B5, #EAB16C); color: #1A2234; box-shadow: 0 3px 8px rgba(234, 177, 108, .25); }
+  .ritual.done .ritual-text b { color: rgba(244, 240, 232, .8); }
+
+  .note-empty {
+    margin-top: 12px;
+    height: 84px;
+    padding: 10px 10px 10px 11px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .052), rgba(255, 255, 255, .02));
+    border: 1px dashed rgba(246, 216, 168, .27);
+    overflow: hidden;
+  }
+  .note-art {
+    width: 48px; height: 48px;
+    flex: 0 0 48px;
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(183, 176, 237, .11);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
+  }
+  .note-art svg { width: 42px; height: 42px; display: block; }
+  .note-copy { flex: 1; min-width: 0; }
+  .note-copy .micro { font-size: 8.5px; letter-spacing: .15em; color: rgba(246, 215, 168, .74); }
+  .note-copy b { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 700; line-height: 1.2; color: #F1F4FA; }
+  .note-copy p { margin: 3px 0 0; font-size: 10px; font-weight: 500; line-height: 1.35; color: rgba(204, 217, 238, .56); white-space: nowrap; }
+  .note-add {
+    flex: 0 0 auto;
+    height: 32px;
+    padding: 0 10px 0 8px;
+    border: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; gap: 3px;
+    background: linear-gradient(140deg, #F8DFB3, #E9AE69);
+    color: #1A2234;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -8px rgba(233, 174, 105, .6);
+    transition: transform .15s ease, filter .2s ease;
+  }
+  .note-add:hover { filter: brightness(1.05); }
+  .note-add:active { transform: scale(.96); }
+  .note-add svg { width: 11px; height: 11px; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+  .note-filled {
+    margin-top: 12px;
+    height: 84px;
+    padding: 11px 14px 11px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    background: linear-gradient(135deg, rgba(246, 215, 168, .1), rgba(255, 255, 255, .028));
+    border: 1px solid rgba(246, 216, 168, .17);
+    overflow: hidden;
+  }
+  .note-filled-top { display: flex; align-items: center; justify-content: space-between; }
+  .note-filled-top .micro { font-size: 8.5px; letter-spacing: .15em; color: rgba(246, 215, 168, .8); }
+  .note-edit {
+    border: 0; padding: 0;
+    background: transparent;
+    display: flex; align-items: center; gap: 3px;
+    color: #F2CF98;
+    font-size: 10px; font-weight: 700;
+    cursor: pointer;
+  }
+  .note-edit:hover { color: #FFE6C0; }
+  .note-body {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.22;
+    color: #F8F2E8;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-line;
+  }
+
+  /* ---------- Sleep score ---------- */
+  .view-score .eyebrow { justify-content: center; }
+  .score-dial {
+    position: relative;
+    width: 286px;
+    height: 210px;
+    margin: 0 auto;
+  }
+  .score-dial svg { position: relative; z-index: 1; width: 100%; height: 100%; display: block; overflow: visible; }
+  .arc-progress { filter: drop-shadow(0 0 6px rgba(244, 210, 154, .26)); }
+  .dial-center {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+  .dial-num {
+    font-family: var(--serif);
+    font-size: 92px;
+    line-height: .84;
+    letter-spacing: -.02em;
+    color: #FBF6ED;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+  }
+  .score-badge {
+    margin-top: 8px;
+    height: 23px;
+    padding: 0 9px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(143, 209, 179, .11);
+    border: 1px solid rgba(143, 209, 179, .24);
+    color: #B9E7CE;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .score-badge i { width: 4px; height: 4px; border-radius: 50%; background: #9DD9BC; box-shadow: 0 0 7px rgba(157, 217, 188, .8); }
+  .score-title {
+    margin: 2px 0 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.02;
+    letter-spacing: -.008em;
+    color: #F8F3E9;
+    text-align: center;
+  }
+  .score-sub {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: rgba(208, 221, 240, .64);
+    text-align: center;
+  }
+  .stat-strip {
+    margin-top: 17px;
+    height: 66px;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    background: rgba(255, 255, 255, .042);
+    border: 1px solid rgba(255, 255, 255, .07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .stat { position: relative; padding: 0 4px; text-align: center; }
+  .stat + .stat::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 1px; height: 28px;
+    background: rgba(255, 255, 255, .09);
+  }
+  .stat .micro { font-size: 8.5px; letter-spacing: .15em; color: rgba(203, 217, 239, .48); }
+  .stat b {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .005em;
+    color: #F6F1E7;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .stage-card {
+    margin-top: 14px;
+    padding: 15px 16px 13px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .042);
+    border: 1px solid rgba(255, 255, 255, .07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .stage-card-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .stage-card-head h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .01em; color: #F5F0E6; }
+  .stage-card-head span { font-size: 10px; font-weight: 600; color: rgba(203, 217, 239, .55); }
+  .stage-bar { display: flex; gap: 3px; height: 12px; margin: 12px 0 13px; }
+  .stage-bar i { display: block; height: 100%; min-width: 5px; border-radius: 99px; }
+  .seg-deep { width: 21%; background: linear-gradient(90deg, #78C7A7, #9ADBBE); }
+  .seg-light { width: 51%; background: linear-gradient(90deg, #7DA6E4, #A5C2F1); }
+  .seg-rem { width: 23%; background: linear-gradient(90deg, #A59DE8, #C9C4F7); }
+  .seg-awake { width: 5%; background: linear-gradient(90deg, #EBB877, #F6D6A5); }
+  .stage-legend { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 9px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .legend-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; }
+  .dot-deep { background: #8FD6B8; }
+  .dot-light { background: #96B8EC; }
+  .dot-rem { background: #BDB6F3; }
+  .dot-awake { background: #F1CB96; }
+  .legend-item span { font-size: 11px; font-weight: 600; line-height: 1.4; color: rgba(209, 222, 242, .66); white-space: nowrap; }
+  .legend-item b { margin-left: auto; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: #F3F0E8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage-insight {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: rgba(207, 221, 241, .62);
+  }
+  .stage-insight svg { width: 13px; height: 13px; flex: 0 0 13px; color: #F2CD96; display: block; }
+  .stage-insight b { color: #F3D4A1; font-weight: 700; }
+
+  /* ---------- Weekly trend ---------- */
+  .trend-head h1 {
+    margin: 6px 0 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 41px;
+    line-height: .98;
+    letter-spacing: -.01em;
+    color: #F8F3E9;
+  }
+  .trend-summary {
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .trend-summary .micro { font-size: 9.5px; color: rgba(204, 217, 238, .52); }
+  .avg {
+    display: flex;
+    align-items: baseline;
+    margin-top: 3px;
+    font-family: var(--serif);
+    font-size: 45px;
+    line-height: .92;
+    color: #FBF6EC;
+    letter-spacing: -.005em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .avg .unit { margin-left: 2px; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: .01em; color: rgba(243, 208, 155, .8); }
+  .avg .gap { display: inline-block; width: 6px; }
+  .delta-pill {
+    margin-bottom: 2px;
+    padding: 6px 10px 6px 7px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(143, 209, 179, .09);
+    border: 1px solid rgba(143, 209, 179, .2);
+  }
+  .delta-ic {
+    width: 24px; height: 24px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(143, 209, 179, .14);
+    color: #B4E5CD;
+  }
+  .delta-ic svg { width: 13px; height: 13px; display: block; }
+  .delta-copy { display: flex; flex-direction: column; line-height: 1.1; }
+  .delta-copy b { font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: #BFEAD5; }
+  .delta-copy small { margin-top: 3px; font-size: 8.5px; font-weight: 600; color: rgba(191, 234, 213, .66); white-space: nowrap; }
+
+  .chart-card {
+    margin-top: 12px;
+    padding: 15px 14px 13px;
+    border-radius: 26px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .028));
+    border: 1px solid rgba(255, 255, 255, .075);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 22px 40px -26px rgba(0, 0, 0, .6);
+  }
+  .chart-head { padding: 0 2px; display: flex; align-items: center; justify-content: space-between; }
+  .chart-head h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .01em; color: #F5F0E6; }
+  .chart-legend { display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: .03em; color: rgba(241, 207, 157, .76); }
+  .chart-legend i { width: 14px; height: 0; border-top: 1.5px dashed rgba(241, 207, 157, .82); display: block; }
+  .chart-svg { display: block; width: 100%; height: auto; margin-top: 2px; overflow: visible; }
+  .bar-col { cursor: pointer; outline: none; }
+  .bar-col .track { fill: rgba(255, 255, 255, .035); stroke: transparent; stroke-width: 1.3; transition: fill .2s ease, stroke .2s ease; }
+  .bar-col:hover .track { fill: rgba(255, 255, 255, .06); }
+  .bar-col:focus-visible .track { stroke: #F4D6A4; stroke-width: 1.6; }
+  .bar-col .bar-cool { transition: opacity .25s ease; }
+  .bar-col .bar-warm { opacity: 0; pointer-events: none; transition: opacity .25s ease; filter: drop-shadow(0 0 8px rgba(244, 197, 128, .28)); }
+  .bar-col.active .bar-cool { opacity: 0; }
+  .bar-col.active .bar-warm { opacity: 1; }
+  .bar-col .tip { opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  .bar-col.active .tip { opacity: 1; transform: translateY(0); }
+  .bar-col .day-label { transition: fill .2s ease; }
+  .bar-col.active .day-label { fill: #F5D6A2; font-weight: 800; }
+  .chart-detail {
+    margin-top: 8px;
+    height: 42px;
+    padding: 0 11px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .05);
+  }
+  .detail-day {
+    flex: 0 0 auto;
+    padding: 5px 7px;
+    border-radius: 8px;
+    background: rgba(246, 216, 165, .14);
+    color: #F5D7A5;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .detail-time { flex: 1; min-width: 0; font-size: 10px; font-weight: 600; line-height: 1.2; color: rgba(208, 221, 241, .6); white-space: nowrap; }
+  .detail-val { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; line-height: 1.2; color: #F6F1E8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .mini-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-card {
+    height: 76px;
+    padding: 12px 12px 11px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .mini-warm { background: linear-gradient(145deg, rgba(246, 214, 164, .105), rgba(255, 255, 255, .025)); }
+  .mini-sage { background: linear-gradient(145deg, rgba(143, 209, 179, .095), rgba(255, 255, 255, .025)); }
+  .mini-top { display: flex; align-items: center; gap: 7px; }
+  .mini-ic { width: 23px; height: 23px; flex: 0 0 23px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .mini-warm .mini-ic { background: rgba(246, 214, 164, .14); color: #F3D19B; }
+  .mini-sage .mini-ic { background: rgba(143, 209, 179, .14); color: #ABE1C7; }
+  .mini-ic svg { width: 13px; height: 13px; display: block; }
+  .mini-top .micro { font-size: 8.5px; letter-spacing: .15em; color: rgba(206, 219, 240, .58); }
+  .mini-card b { padding-left: 1px; font-size: 12.5px; font-weight: 700; line-height: 1.2; letter-spacing: .005em; color: #F5F1E8; white-space: nowrap; }
+
+  /* ---------- Cross-screen action card ---------- */
+  .next-card {
+    width: 100%;
+    margin-top: 12px;
+    height: 58px;
+    padding: 8px 10px 8px 11px;
+    border-radius: 22px;
+    border: 1px solid rgba(246, 216, 168, .16);
+    background: linear-gradient(135deg, rgba(246, 215, 168, .1), rgba(255, 255, 255, .028) 68%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    transition: transform .16s ease, background .2s ease, border-color .2s ease;
+  }
+  .next-card:hover { border-color: rgba(246, 216, 168, .28); background: linear-gradient(135deg, rgba(246, 215, 168, .15), rgba(255, 255, 255, .035) 68%); }
+  .next-card:active { transform: scale(.988); }
+  .next-ic {
+    width: 34px; height: 34px;
+    flex: 0 0 34px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(246, 215, 168, .14);
+    color: #F3D19C;
+    box-shadow: inset 0 0 0 1px rgba(246, 216, 168, .1);
+  }
+  .next-ic svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .next-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .next-copy .micro { font-size: 8.5px; letter-spacing: .15em; color: rgba(246, 215, 168, .74); }
+  .next-copy b { font-size: 12px; font-weight: 700; line-height: 1.25; letter-spacing: .005em; color: #F4F1E8; white-space: nowrap; }
+  .next-arrow {
+    width: 28px; height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .055);
+    color: rgba(240, 244, 252, .75);
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .next-card:hover .next-arrow { background: rgba(246, 215, 168, .17); color: #F7D9A8; transform: translateX(2px); }
+  .next-arrow svg { width: 13px; height: 13px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .next-card.next-sage { border-color: rgba(143, 209, 179, .16); background: linear-gradient(135deg, rgba(143, 209, 179, .1), rgba(255, 255, 255, .028) 68%); }
+  .next-card.next-sage:hover { border-color: rgba(143, 209, 179, .28); background: linear-gradient(135deg, rgba(143, 209, 179, .15), rgba(255, 255, 255, .035) 68%); }
+  .next-card.next-sage .next-ic { background: rgba(143, 209, 179, .14); color: #ABE1C7; box-shadow: inset 0 0 0 1px rgba(143, 209, 179, .1); }
+  .next-card.next-sage .micro { color: rgba(171, 225, 199, .76); }
+  .next-card.next-sage:hover .next-arrow { background: rgba(143, 209, 179, .17); color: #BFEAD5; }
+
+  /* ---------- Note composer sheet ---------- */
+  .sheet-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .sheet-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    padding: 0; border: 0;
+    background: rgba(4, 7, 14, .64);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    cursor: pointer;
+    animation: scrimIn .25s ease both;
+  }
+  @keyframes scrimIn { from { opacity: 0; } to { opacity: 1; } }
+  .note-sheet {
+    position: relative;
+    margin: 0 10px 21px;
+    padding: 9px 18px 18px;
+    border-radius: 30px;
+    background: linear-gradient(160deg, #1D2942 0%, #121A2D 100%);
+    border: 1px solid rgba(255, 255, 255, .11);
+    box-shadow: 0 -22px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .07);
+    animation: sheetUp .36s cubic-bezier(.2, .85, .25, 1) both;
+  }
+  @keyframes sheetUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sheet-grip { display: block; width: 36px; height: 4px; margin: 0 auto 11px; border-radius: 99px; background: rgba(239, 244, 252, .22); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; }
+  .sheet-close {
+    width: 28px; height: 28px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .05);
+    color: rgba(230, 238, 250, .7);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .sheet-close:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+  .sheet-close svg { width: 12px; height: 12px; display: block; }
+  .note-sheet h3 {
+    margin: 7px 0 10px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 27px;
+    line-height: 1.05;
+    color: #F8F3E9;
+  }
+  .note-input {
+    display: block;
+    width: 100%;
+    height: 96px;
+    padding: 12px 13px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 17px;
+    background: rgba(6, 10, 20, .55);
+    color: #F7F2E8;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .note-input::placeholder { color: rgba(204, 217, 238, .38); }
+  .note-input:focus-visible { outline: none; }
+  .note-input:focus { border-color: rgba(246, 216, 165, .55); box-shadow: 0 0 0 3px rgba(246, 216, 165, .1); }
+  .sheet-foot { margin-top: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sheet-count { font-size: 10px; font-weight: 600; letter-spacing: .02em; color: rgba(204, 217, 238, .48); }
+  .save-note {
+    height: 40px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #F8DFB2, #EAB06D);
+    color: #1A2234;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    cursor: pointer;
+    box-shadow: 0 10px 22px -10px rgba(234, 176, 109, .65);
+    transition: transform .15s ease, filter .2s ease, opacity .2s ease;
+  }
+  .save-note:hover:not(:disabled) { filter: brightness(1.05); }
+  .save-note:active:not(:disabled) { transform: scale(.97); }
+  .save-note:disabled { opacity: .35; cursor: default; box-shadow: none; }
+
+  /* ---------- Responsive showcase ---------- */
+  @media (max-width: 900px) {
+    .showcase-head { flex-direction: column; align-items: flex-start; gap: 11px; padding: 18px 18px 14px; }
+    .showcase-head h1 { font-size: 28px; }
+    .stage-fit { overflow: visible; height: auto !important; }
+    .stage {
+      position: static;
+      left: auto;
+      transform: none !important;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 36px;
+      padding: 0 12px 30px;
+    }
+    .artboard { flex: 0 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .artboard figcaption { width: 100%; padding: 0 4px; }
+    .device { margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="showcase">
+  <header class="showcase-head">
+    <div>
+      <p class="kicker">Lull · Sleep companion</p>
+      <h1>A softer way into <em>sleep.</em></h1>
+    </div>
+    <div class="howto" aria-label="Prototype hint">
+      <span class="live" aria-hidden="true"></span>
+      <span>Tap the tabs and controls on each screen</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.5v9.2l-1.6-1.4a1.7 1.7 0 0 0-2.4 2.4l4.3 4.4c.7.7 1.6 1.1 2.5 1.1h3.1a4.4 4.4 0 0 0 4.4-4.4v-3.6a1.5 1.5 0 0 0-2.3-1.3l-1.6 1V6.3a1.5 1.5 0 0 0-3 0v3.3"/></svg>
+    </div>
+  </header>
+
+  <div class="stage-fit" id="stageFit">
+    <div class="stage" id="stage">
+      <figure class="artboard">
+        <figcaption>
+          <span class="idx">01</span>
+          <span class="name">Tonight's wind-down</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="tag">Ritual + note</span>
+        </figcaption>
+        <div class="device"><div class="phone" id="phone-1" data-initial="tonight" role="group" aria-label="Lull app prototype"></div></div>
+      </figure>
+      <figure class="artboard">
+        <figcaption>
+          <span class="idx">02</span>
+          <span class="name">Sleep score</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="tag">Last night</span>
+        </figcaption>
+        <div class="device"><div class="phone" id="phone-2" data-initial="score" role="group" aria-label="Lull app prototype"></div></div>
+      </figure>
+      <figure class="artboard">
+        <figcaption>
+          <span class="idx">03</span>
+          <span class="name">Weekly trend</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="tag">7 nights</span>
+        </figcaption>
+        <div class="device"><div class="phone" id="phone-3" data-initial="trend" role="group" aria-label="Lull app prototype"></div></div>
+      </figure>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const VIEWS = ['tonight', 'score', 'trend'];
+  let uidCounter = 0;
+
+  const RITUALS = [
+    { title: 'Dim the lights', hint: 'Lamps low, blinds closed', icon: 'lamp' },
+    { title: 'Phone away', hint: 'Charge it across the room', icon: 'phone' },
+    { title: 'Slow breathing', hint: '3 min · 4-7-8 breaths', icon: 'breath' },
+    { title: 'Read a few pages', hint: '10 min · paper, not screens', icon: 'book' }
+  ];
+
+  const DAYS = [
+    { letter: 'M', day: 'Mon', full: 'Monday', date: '7 Dec', hours: 7.2, duration: '7h 12m', spoken: '7 hours 12 minutes', bed: '11:09 PM', wake: '6:21 AM' },
+    { letter: 'T', day: 'Tue', full: 'Tuesday', date: '8 Dec', hours: 6.8, duration: '6h 48m', spoken: '6 hours 48 minutes', bed: '11:42 PM', wake: '6:30 AM' },
+    { letter: 'W', day: 'Wed', full: 'Wednesday', date: '9 Dec', hours: 8.1, duration: '8h 06m', spoken: '8 hours 6 minutes', bed: '10:58 PM', wake: '7:04 AM' },
+    { letter: 'T', day: 'Thu', full: 'Thursday', date: '10 Dec', hours: 7.5, duration: '7h 30m', spoken: '7 hours 30 minutes', bed: '11:16 PM', wake: '6:46 AM' },
+    { letter: 'F', day: 'Fri', full: 'Friday', date: '11 Dec', hours: 6.2, duration: '6h 12m', spoken: '6 hours 12 minutes', bed: '12:04 AM', wake: '6:16 AM' },
+    { letter: 'S', day: 'Sat', full: 'Saturday', date: '12 Dec', hours: 8.6, duration: '8h 36m', spoken: '8 hours 36 minutes', bed: '11:18 PM', wake: '7:54 AM' },
+    { letter: 'S', day: 'Sun', full: 'Sunday', date: '13 Dec', hours: 7.4, duration: '7h 24m', spoken: '7 hours 24 minutes', bed: '11:02 PM', wake: '6:26 AM' }
+  ];
+
+  const ICONS = {
+    lamp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 18.2h5.6M10.2 21h3.6"/><path d="M12 3.2a6.2 6.2 0 0 0-4 11c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1a6.2 6.2 0 0 0-4-11Z"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3.2" width="9.5" height="17.6" rx="2.4"/><path d="M10.8 17.5h2.9"/><path d="M4.5 4.5l15 15"/></svg>',
+    breath: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h10.2a2.8 2.8 0 1 0-2.8-2.8"/><path d="M3 12.5h15a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 16.5h7.2a2.4 2.4 0 1 1-2.4 2.4"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.6 4.8 4.5 5v12.6c3.1-.2 5.7.3 7.5 1.6 1.8-1.3 4.4-1.8 7.5-1.6V5c-3.1-.2-5.7.3-7.5 1.6Z"/><path d="M12 6.6v12.6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 3.8 9-9.2"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v4.6l3 1.7"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l4.2-1L19 8.2l-3.2-3.2L5.5 15.3l-1 4.2Z"/><path d="M14 6.8l3.2 3.2"/></svg>',
+    arrowUp: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.1 6.3 6.3 2.1-6.3 2.1L12 20.4l-2.1-6.3L3.6 12l6.3-2.1z"/></svg>',
+    goal: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 14.9A8.3 8.3 0 0 1 9.1 4.2a8.3 8.3 0 1 0 10.7 10.7Z"/></svg>',
+    arrowRight: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>'
+  };
+
+  const TAB_ICONS = {
+    tonight: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 14.9A8.3 8.3 0 0 1 9.1 4.2a8.3 8.3 0 1 0 10.7 10.7Z"/></svg>',
+    score: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 16.6a8 8 0 1 1 14.8 0"/><path d="M12 13.2l3.4-3.2"/><circle cx="12" cy="13.2" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    trend: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="12.5" width="3.4" height="7" rx="1.7"/><rect x="10.3" y="8.6" width="3.4" height="10.9" rx="1.7"/><rect x="16.4" y="5" width="3.4" height="14.5" rx="1.7"/></svg>'
+  };
+
+  const TAB_LABELS = { tonight: 'Tonight', score: 'Score', trend: 'Trends' };
+
+  function escapeHTML(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function statusBarHTML() {
+    return `
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="5.8" width="3" height="6.2" rx="1"/><rect x="9.2" y="3.3" width="3" height="8.7" rx="1"/><rect x="13.8" y=".6" width="3" height="11.4" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.7 4.3a9 9 0 0 1 12.6 0"/><path d="M4.2 6.8a5.5 5.5 0 0 1 7.6 0"/><path d="M6.5 9.1a2.3 2.3 0 0 1 3 0"/><circle cx="8" cy="10.6" r=".9" fill="currentColor" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".8" y=".8" width="20.4" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/><rect x="2.6" y="2.6" width="15" height="6.8" rx="1.8" fill="currentColor"/><path d="M23 4.2v3.6c.9-.3 1.5-1 1.5-1.8s-.6-1.5-1.5-1.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+        </div>
+      </div>
+      <div class="island" aria-hidden="true"></div>`;
+  }
+
+  function appbarHTML() {
+    return `
+      <header class="appbar">
+        <div class="brandmark" aria-label="Lull">
+          <svg class="brand-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 14.9A8 8 0 0 1 9.1 4.6a8 8 0 1 0 10.3 10.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.6 5.4l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="currentColor"/></svg>
+          <span class="brand-word">lull<i>.</i></span>
+        </div>
+        <div class="avatar" aria-hidden="true">M</div>
+        <span class="sr-only">Profile for Maya</span>
+      </header>`;
+  }
+
+  function tabbarHTML(active) {
+    return `
+      <nav class="tabbar" aria-label="Sleep tracker">
+        ${VIEWS.map(function (key) {
+          const on = key === active;
+          return `<button type="button" class="tab${on ? ' active' : ''}" data-tab="${key}" ${on ? 'aria-current="page"' : ''}>${TAB_ICONS[key]}<span>${TAB_LABELS[key]}</span></button>`;
+        }).join('')}
+      </nav>
+      <div class="home-indicator" aria-hidden="true"></div>`;
+  }
+
+  function moonArtSVG(uid) {
+    return `
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonGlow-${uid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#F5D29B" stop-opacity=".38"/>
+            <stop offset=".62" stop-color="#F5D29B" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#F5D29B" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="moonFill-${uid}" x1="30" y1="34" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFF8E9"/>
+            <stop offset=".52" stop-color="#F9E2B9"/>
+            <stop offset="1" stop-color="#EAB36F"/>
+          </linearGradient>
+          <mask id="moonMask-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+            <rect width="128" height="128" fill="#fff"/>
+            <circle cx="82" cy="46" r="27" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="62" cy="66" r="58" fill="url(#moonGlow-${uid})"/>
+        <ellipse cx="64" cy="66" rx="55" ry="29" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-dasharray="2 6" transform="rotate(-24 64 66)"/>
+        <circle cx="54" cy="56" r="1.5" fill="#FFE9C4" opacity=".9"/>
+        <circle cx="104" cy="86" r="1.8" fill="#FFE9C4" opacity=".8"/>
+        <circle cx="111" cy="46" r="1.1" fill="#FFE9C4" opacity=".55"/>
+        <path d="M99 58l1.5 4.1 4.1 1.5-4.1 1.5-1.5 4.1-1.5-4.1-4.1-1.5 4.1-1.5z" fill="#FFEAC6" opacity=".92"/>
+        <circle cx="62" cy="64" r="30" fill="url(#moonFill-${uid})" mask="url(#moonMask-${uid})"/>
+      </svg>`;
+  }
+
+  function noteArtSVG() {
+    return `
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="9" y="7" width="27" height="33" rx="8" transform="rotate(-4 22.5 23.5)" fill="#F8F1E4" opacity=".94"/>
+        <rect x="14.5" y="10" width="27" height="34" rx="8" fill="#1D2A48" stroke="rgba(246,215,168,.36)" stroke-width="1"/>
+        <path d="M21 21h14M21 26.5h10.5M21 32h7.5" stroke="#F1CD96" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M39 4.5l1.5 3.6 3.6 1.5-3.6 1.5-1.5 3.6-1.5-3.6-3.6-1.5 3.6-1.5z" fill="#BDB7F2"/>
+      </svg>`;
+  }
+
+  function tonightHTML(app) {
+    const rituals = app.state.rituals;
+    const doneCount = rituals.filter(Boolean).length;
+    const pct = (doneCount / RITUALS.length) * 100;
+
+    const ritualRows = RITUALS.map(function (item, i) {
+      const done = rituals[i];
+      return `
+        <button type="button" class="ritual${done ? ' done' : ''}" data-ritual="${i}" aria-pressed="${done}">
+          <span class="ritual-ic" aria-hidden="true">${ICONS[item.icon]}</span>
+          <span class="ritual-text">
+            <b>${item.title}</b>
+            <small data-ritual-sub="${i}">${done ? 'Done for tonight' : item.hint}</small>
+          </span>
+          <span class="ritual-check" aria-hidden="true">${ICONS.check}</span>
+        </button>`;
+    }).join('');
+
+    const noteBlock = app.state.note
+      ? `
+        <section class="note-filled" aria-label="Tonight's note">
+          <div class="note-filled-top">
+            <span class="micro">Tonight's note</span>
+            <button type="button" class="note-edit" data-action="open-note">Edit ${ICONS.edit}</button>
+          </div>
+          <p class="note-body">${escapeHTML(app.state.note)}</p>
+        </section>`
+      : `
+        <section class="note-empty" aria-label="Tonight's note, empty">
+          <div class="note-art" aria-hidden="true">${noteArtSVG()}</div>
+          <div class="note-copy">
+            <span class="micro">Tonight's note</span>
+            <b>Nothing here yet</b>
+            <p>Set today down in one line.</p>
+          </div>
+          <button type="button" class="note-add" data-action="open-note" aria-label="Add a note for tonight">${ICONS.plus}<span>Add</span></button>
+        </section>`;
+
+    return `
+      <div class="view view-tonight">
+        <div class="content">
+          ${appbarHTML()}
+
+          <section class="hero">
+            <p class="eyebrow"><span class="spark"></span>Tonight's wind-down</p>
+            <h1>Let the day<br><em>soften.</em></h1>
+            <p class="hero-sub">A slow landing before lights out.</p>
+          </section>
+
+          <section class="wind-card" aria-label="Bedtime countdown">
+            <div class="wind-copy">
+              <span class="micro">Bedtime in</span>
+              <div class="countdown" aria-label="1 hour and 18 minutes until bedtime"><span>01</span><span class="colon">:</span><span>18</span></div>
+              <p class="wind-meta">${ICONS.clock}<span>Lights out at 11:00 PM</span></p>
+              <div class="wind-progress" aria-hidden="true"><i data-ritual-bar style="width:${pct}%"></i></div>
+            </div>
+            <div class="moon-art" aria-hidden="true">${moonArtSVG(app.uid)}</div>
+          </section>
+
+          <div class="ritual-head">
+            <h2>Tonight's ritual</h2>
+            <span class="ritual-count" data-ritual-count aria-live="polite">${doneCount} of ${RITUALS.length} done</span>
+          </div>
+          <div class="ritual-list">${ritualRows}</div>
+
+          ${noteBlock}
+        </div>
+      </div>`;
+  }
+
+  function scoreDialSVG(uid) {
+    return `
+      <svg viewBox="0 0 280 210" role="img" aria-label="Sleep score: 87 out of 100. Good.">
+        <defs>
+          <linearGradient id="arc-${uid}" x1="66" y1="192" x2="214" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#8FD2B8"/>
+            <stop offset=".48" stop-color="#CCE0A9"/>
+            <stop offset="1" stop-color="#F4D29A"/>
+          </linearGradient>
+          <radialGradient id="dialHalo-${uid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#9AD9BE" stop-opacity=".17"/>
+            <stop offset=".68" stop-color="#9AD9BE" stop-opacity=".04"/>
+            <stop offset="1" stop-color="#9AD9BE" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="140" cy="128" r="106" fill="url(#dialHalo-${uid})"/>
+        <path d="M79.48 180.78 A79 79 0 1 1 200.52 180.78" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <path d="M65.69 192.35 A97 97 0 1 1 214.31 192.35" fill="none" stroke="rgba(255,255,255,.075)" stroke-width="12" stroke-linecap="round"/>
+        <path class="arc-progress" d="M65.69 192.35 A97 97 0 1 1 214.31 192.35" fill="none" stroke="url(#arc-${uid})" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="87 100"/>
+        <circle cx="236.4" cy="140.5" r="6.5" fill="#F6D8A5" opacity=".2"/>
+        <circle cx="236.4" cy="140.5" r="2.6" fill="#FFF2DD"/>
+      </svg>`;
+  }
+
+  function scoreHTML(app) {
+    const remaining = RITUALS.length - app.state.rituals.filter(Boolean).length;
+    const remainingText = remaining === 0
+      ? 'All rituals complete for tonight'
+      : remaining + (remaining === 1 ? ' ritual' : ' rituals') + ' before 11:00 PM';
+
+    return `
+      <div class="view view-score">
+        <div class="content">
+          ${appbarHTML()}
+
+          <section class="score-hero">
+            <p class="eyebrow"><span class="spark"></span>Last night's sleep</p>
+            <div class="score-dial">
+              ${scoreDialSVG(app.uid)}
+              <div class="dial-center" aria-hidden="true">
+                <div class="dial-num">87</div>
+                <div class="score-badge"><i></i>Good</div>
+              </div>
+            </div>
+            <h1 class="score-title">A good night.</h1>
+            <p class="score-sub">7h 42m asleep, 18 minutes above your average.</p>
+          </section>
+
+          <div class="stat-strip" aria-label="Last night's sleep times">
+            <div class="stat"><span class="micro">Bedtime</span><b>11:04 PM</b></div>
+            <div class="stat"><span class="micro">Wake up</span><b>7:09 AM</b></div>
+            <div class="stat"><span class="micro">In bed</span><b>8h 05m</b></div>
+          </div>
+
+          <section class="stage-card" aria-label="Sleep stages">
+            <div class="stage-card-head">
+              <h2>Sleep stages</h2>
+              <span>7h 42m asleep</span>
+            </div>
+            <div class="stage-bar" role="img" aria-label="Sleep stages: 21 percent deep, 51 percent light, 23 percent REM, 5 percent awake">
+              <i class="seg-deep"></i><i class="seg-light"></i><i class="seg-rem"></i><i class="seg-awake"></i>
+            </div>
+            <div class="stage-legend">
+              <div class="legend-item"><i class="legend-dot dot-deep"></i><span>Deep sleep</span><b>1h 42m</b></div>
+              <div class="legend-item"><i class="legend-dot dot-light"></i><span>Light sleep</span><b>4h 08m</b></div>
+              <div class="legend-item"><i class="legend-dot dot-rem"></i><span>REM</span><b>1h 52m</b></div>
+              <div class="legend-item"><i class="legend-dot dot-awake"></i><span>Awake</span><b>23m</b></div>
+            </div>
+            <div class="stage-insight">
+              ${ICONS.spark}
+              <span>Deep sleep is <b>6% above</b> your usual.</span>
+            </div>
+          </section>
+
+          <button type="button" class="next-card" data-tab="tonight">
+            <span class="next-ic" aria-hidden="true">${ICONS.moon}</span>
+            <span class="next-copy">
+              <span class="micro">Tonight's wind-down</span>
+              <b>${remainingText}</b>
+            </span>
+            <span class="next-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+          </button>
+        </div>
+      </div>`;
+  }
+
+  function chartSVG(uid, selected) {
+    const centers = [53, 91, 130, 168, 206, 245, 283];
+    const base = 174;
+    const plotH = 140;
+    const maxHours = 10;
+
+    const columns = DAYS.map(function (d, i) {
+      const cx = centers[i];
+      const topY = base - (d.hours / maxHours) * plotH;
+      const h = base - topY;
+      const active = i === selected;
+      return `
+        <g class="bar-col${active ? ' active' : ''}" data-day="${i}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${d.full}, ${d.date}, ${d.spoken}">
+          <rect class="track" x="${cx - 11}" y="34" width="22" height="140" rx="11"/>
+          <rect class="bar-cool" x="${cx - 11}" y="${topY.toFixed(1)}" width="22" height="${h.toFixed(1)}" rx="11" fill="url(#cool-${uid})"/>
+          <rect class="bar-warm" x="${cx - 11}" y="${topY.toFixed(1)}" width="22" height="${h.toFixed(1)}" rx="11" fill="url(#warm-${uid})"/>
+          <text class="day-label" x="${cx}" y="196" text-anchor="middle" font-size="10.5" font-weight="650" fill="rgba(205,218,239,.48)">${d.letter}</text>
+          <g transform="translate(${cx} ${(topY - 6).toFixed(1)})">
+            <g class="tip">
+              <rect x="-27" y="-23" width="54" height="22" rx="11" fill="#F6D8A5"/>
+              <path d="M-4 -1 L0 4 L4 -1 Z" fill="#F6D8A5"/>
+              <text x="0" y="-8" text-anchor="middle" font-size="10.2" font-weight="800" fill="#172035">${d.duration}</text>
+            </g>
+          </g>
+          <rect x="${cx - 19}" y="18" width="38" height="186" fill="transparent"/>
+        </g>`;
+    }).join('');
+
+    return `
+      <svg class="chart-svg" viewBox="0 0 312 208" role="group" aria-label="Sleep duration for each night, 7 to 13 December">
+        <defs>
+          <linearGradient id="cool-${uid}" x1="0" y1="34" x2="0" y2="174" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#BBCBF5"/>
+            <stop offset=".55" stop-color="#8AA6DE"/>
+            <stop offset="1" stop-color="#5E79B5"/>
+          </linearGradient>
+          <linearGradient id="warm-${uid}" x1="0" y1="34" x2="0" y2="174" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFE9BF"/>
+            <stop offset=".5" stop-color="#F5CE92"/>
+            <stop offset="1" stop-color="#E5A65F"/>
+          </linearGradient>
+        </defs>
+        <g aria-hidden="true">
+          <line x1="34" y1="34" x2="302" y2="34" stroke="rgba(255,255,255,.055)" stroke-width="1"/>
+          <line x1="34" y1="90" x2="302" y2="90" stroke="rgba(255,255,255,.055)" stroke-width="1"/>
+          <line x1="34" y1="118" x2="302" y2="118" stroke="rgba(255,255,255,.055)" stroke-width="1"/>
+          <line x1="34" y1="62" x2="302" y2="62" stroke="rgba(243,208,156,.42)" stroke-width="1.1" stroke-dasharray="2 5"/>
+          <g font-family="Manrope, sans-serif" font-size="9.5" font-weight="600">
+            <text x="24" y="37" text-anchor="end" fill="rgba(205,218,239,.4)">10h</text>
+            <text x="24" y="65" text-anchor="end" fill="#EFCB96">8h</text>
+            <text x="24" y="93" text-anchor="end" fill="rgba(205,218,239,.4)">6h</text>
+            <text x="24" y="121" text-anchor="end" fill="rgba(205,218,239,.4)">4h</text>
+          </g>
+        </g>
+        ${columns}
+      </svg>`;
+  }
+
+  function trendHTML(app) {
+    const selected = app.state.selectedDay;
+    const day = DAYS[selected];
+
+    return `
+      <div class="view view-trend">
+        <div class="content">
+          ${appbarHTML()}
+
+          <section class="trend-head">
+            <p class="eyebrow"><span class="spark"></span>Weekly trend</p>
+            <h1>Your week of rest.</h1>
+            <p class="hero-sub">7 - 13 December · 7 nights</p>
+          </section>
+
+          <div class="trend-summary">
+            <div>
+              <span class="micro">Weekly average</span>
+              <div class="avg" aria-label="7 hours 24 minutes"><span>7</span><span class="unit">h</span><span class="gap"></span><span>24</span><span class="unit">m</span></div>
+            </div>
+            <div class="delta-pill" aria-label="18 minutes more than last week">
+              <span class="delta-ic" aria-hidden="true">${ICONS.arrowUp}</span>
+              <span class="delta-copy"><b>+18m</b><small>vs last week</small></span>
+            </div>
+          </div>
+
+          <section class="chart-card" aria-label="Weekly sleep duration chart">
+            <div class="chart-head">
+              <h2>Sleep duration</h2>
+              <span class="chart-legend"><i></i>8h goal</span>
+            </div>
+            ${chartSVG(app.uid, selected)}
+            <div class="chart-detail" aria-live="polite">
+              <span class="detail-day" data-detail-day>${day.day}, ${day.date}</span>
+              <span class="detail-time" data-detail-time>${day.bed} - ${day.wake}</span>
+              <b class="detail-val" data-detail-val>${day.duration}</b>
+            </div>
+          </section>
+
+          <div class="mini-grid">
+            <div class="mini-card mini-warm">
+              <div class="mini-top">
+                <span class="mini-ic" aria-hidden="true">${ICONS.spark}</span>
+                <span class="micro">Best night</span>
+              </div>
+              <b>Saturday · 8h 36m</b>
+            </div>
+            <div class="mini-card mini-sage">
+              <div class="mini-top">
+                <span class="mini-ic" aria-hidden="true">${ICONS.goal}</span>
+                <span class="micro">Goal met</span>
+              </div>
+              <b>2 of 7 nights</b>
+            </div>
+          </div>
+
+          <button type="button" class="next-card next-sage" data-tab="score">
+            <span class="next-ic" aria-hidden="true">${TAB_ICONS.score}</span>
+            <span class="next-copy">
+              <span class="micro">Last night's score</span>
+              <b>87 out of 100 · A good night</b>
+            </span>
+            <span class="next-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+          </button>
+        </div>
+      </div>`;
+  }
+
+  function SleepApp(root, initialView) {
+    this.root = root;
+    this.uid = 'u' + (++uidCounter);
+    this.view = VIEWS.indexOf(initialView) >= 0 ? initialView : 'tonight';
+    this.state = {
+      rituals: RITUALS.map(function (_, i) { return i < 2; }),
+      note: '',
+      sheetOpen: false,
+      selectedDay: 5
+    };
+
+    this.onClick = this.onClick.bind(this);
+    this.onKeydown = this.onKeydown.bind(this);
+    this.onInput = this.onInput.bind(this);
+
+    this.root.addEventListener('click', this.onClick);
+    this.root.addEventListener('keydown', this.onKeydown);
+    this.root.addEventListener('input', this.onInput);
+    this.render();
+  }
+
+  SleepApp.prototype.render = function () {
+    this.root.dataset.view = this.view;
+    let body = '';
+    if (this.view === 'tonight') body = tonightHTML(this);
+    else if (this.view === 'score') body = scoreHTML(this);
+    else body = trendHTML(this);
+    this.root.innerHTML = statusBarHTML() + body + tabbarHTML(this.view);
+  };
+
+  SleepApp.prototype.setView = function (view) {
+    if (VIEWS.indexOf(view) < 0 || view === this.view) return;
+    this.view = view;
+    this.state.sheetOpen = false;
+    this.render();
+    const activeTab = this.root.querySelector('.tab.active');
+    if (activeTab) activeTab.focus({ preventScroll: true });
+  };
+
+  SleepApp.prototype.onClick = function (event) {
+    const target = event.target;
+    if (!target || !target.closest) return;
+
+    const tab = target.closest('[data-tab]');
+    if (tab && this.root.contains(tab)) {
+      this.setView(tab.dataset.tab);
+      return;
+    }
+
+    const ritual = target.closest('[data-ritual]');
+    if (ritual && this.root.contains(ritual)) {
+      this.toggleRitual(Number(ritual.dataset.ritual));
+      return;
+    }
+
+    const actionEl = target.closest('[data-action]');
+    if (actionEl && this.root.contains(actionEl)) {
+      const action = actionEl.dataset.action;
+      if (action === 'open-note') this.openSheet();
+      else if (action === 'close-note') this.closeSheet();
+      else if (action === 'save-note') this.saveNote();
+      return;
+    }
+
+    const dayEl = target.closest('[data-day]');
+    if (dayEl && this.root.contains(dayEl)) {
+      this.selectDay(Number(dayEl.dataset.day));
+    }
+  };
+
+  SleepApp.prototype.onKeydown = function (event) {
+    if (this.state.sheetOpen) {
+      if (event.key === 'Escape') {
+        this.closeSheet();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const layer = this.root.querySelector('.sheet-layer');
+        if (layer) {
+          const focusables = Array.prototype.slice.call(layer.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), textarea'));
+          if (focusables.length) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+            if (event.shiftKey && (active === first || !layer.contains(active))) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && (active === last || !layer.contains(active))) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      }
+      return;
+    }
+    const target = event.target;
+    if (target && target.closest && (event.key === 'Enter' || event.key === ' ')) {
+      const dayEl = target.closest('[data-day]');
+      if (dayEl && this.root.contains(dayEl)) {
+        event.preventDefault();
+        this.selectDay(Number(dayEl.dataset.day));
+      }
+    }
+  };
+
+  SleepApp.prototype.onInput = function (event) {
+    const input = event.target;
+    if (!input || !input.matches || !input.matches('[data-note-input]')) return;
+    const count = this.root.querySelector('.sheet-count');
+    const save = this.root.querySelector('.save-note');
+    if (count) count.textContent = input.value.length + ' / 140';
+    if (save) save.disabled = input.value.trim().length === 0;
+  };
+
+  SleepApp.prototype.toggleRitual = function (index) {
+    if (!RITUALS[index]) return;
+    this.state.rituals[index] = !this.state.rituals[index];
+    const done = this.state.rituals[index];
+
+    const btn = this.root.querySelector('[data-ritual="' + index + '"]');
+    if (btn) {
+      btn.classList.toggle('done', done);
+      btn.setAttribute('aria-pressed', String(done));
+      const sub = btn.querySelector('[data-ritual-sub]');
+      if (sub) sub.textContent = done ? 'Done for tonight' : RITUALS[index].hint;
+    }
+
+    const count = this.state.rituals.filter(Boolean).length;
+    const countEl = this.root.querySelector('[data-ritual-count]');
+    if (countEl) countEl.textContent = count + ' of ' + RITUALS.length + ' done';
+    const bar = this.root.querySelector('[data-ritual-bar]');
+    if (bar) bar.style.width = ((count / RITUALS.length) * 100) + '%';
+  };
+
+  SleepApp.prototype.openSheet = function () {
+    if (this.view !== 'tonight') return;
+    const old = this.root.querySelector('.sheet-layer');
+    if (old) old.remove();
+
+    this.state.sheetOpen = true;
+    const note = this.state.note;
+    const layer = document.createElement('div');
+    layer.className = 'sheet-layer';
+    layer.innerHTML = `
+      <button type="button" class="sheet-scrim" data-action="close-note" aria-label="Close note editor" tabindex="-1"></button>
+      <section class="note-sheet" role="dialog" aria-modal="true" aria-label="Tonight's note">
+        <span class="sheet-grip" aria-hidden="true"></span>
+        <div class="sheet-head">
+          <p class="eyebrow"><span class="spark"></span>Tonight's note</p>
+          <button type="button" class="sheet-close" data-action="close-note" aria-label="Close note editor">${ICONS.close}</button>
+        </div>
+        <h3>Set the day down.</h3>
+        <textarea class="note-input" data-note-input maxlength="140" rows="3" placeholder="One line is enough...">${escapeHTML(note)}</textarea>
+        <div class="sheet-foot">
+          <span class="sheet-count">${note.length} / 140</span>
+          <button type="button" class="save-note" data-action="save-note" ${note.trim() ? '' : 'disabled'}>Save note</button>
+        </div>
+      </section>`;
+    this.root.appendChild(layer);
+
+    const input = layer.querySelector('[data-note-input]');
+    if (input) {
+      input.focus({ preventScroll: true });
+      try { input.setSelectionRange(input.value.length, input.value.length); } catch (err) {}
+    }
+  };
+
+  SleepApp.prototype.closeSheet = function () {
+    const layer = this.root.querySelector('.sheet-layer');
+    if (layer) layer.remove();
+    this.state.sheetOpen = false;
+    const trigger = this.root.querySelector('[data-action="open-note"]');
+    if (trigger) trigger.focus({ preventScroll: true });
+  };
+
+  SleepApp.prototype.saveNote = function () {
+    const input = this.root.querySelector('[data-note-input]');
+    if (!input) return;
+    const value = input.value.replace(/\s+/g, ' ').trim().slice(0, 140);
+    if (!value) return;
+    this.state.note = value;
+    this.state.sheetOpen = false;
+    this.render();
+    const edit = this.root.querySelector('.note-edit');
+    if (edit) edit.focus({ preventScroll: true });
+  };
+
+  SleepApp.prototype.selectDay = function (index) {
+    if (!DAYS[index]) return;
+    this.state.selectedDay = index;
+    const columns = this.root.querySelectorAll('[data-day]');
+    columns.forEach(function (col) {
+      const on = Number(col.dataset.day) === index;
+      col.classList.toggle('active', on);
+      col.setAttribute('aria-pressed', String(on));
+    });
+    const d = DAYS[index];
+    const dayEl = this.root.querySelector('[data-detail-day]');
+    const timeEl = this.root.querySelector('[data-detail-time]');
+    const valEl = this.root.querySelector('[data-detail-val]');
+    if (dayEl) dayEl.textContent = d.day + ', ' + d.date;
+    if (timeEl) timeEl.textContent = d.bed + ' - ' + d.wake;
+    if (valEl) valEl.textContent = d.duration;
+  };
+
+  // Mount the three prototypes.
+  const apps = [];
+  const phones = document.querySelectorAll('.phone');
+  phones.forEach(function (phone) {
+    apps.push(new SleepApp(phone, phone.dataset.initial));
+  });
+
+  // Fit the three artboards to the viewport on desktop.
+  const stage = document.getElementById('stage');
+  const stageFit = document.getElementById('stageFit');
+  const NATURAL_WIDTH = 1222;
+
+  function setDeviceZoom(devices, value) {
+    devices.forEach(function (device) { device.style.zoom = value; });
+  }
+
+  function fitStage() {
+    const devices = document.querySelectorAll('.artboard .device');
+    if (window.innerWidth <= 900) {
+      stage.style.transform = '';
+      stageFit.style.height = '';
+      const available = document.documentElement.clientWidth - 24;
+      const zoom = Math.min(1, available / 390);
+      setDeviceZoom(devices, zoom < 1 ? String(zoom) : '');
+      return;
+    }
+    setDeviceZoom(devices, '');
+    const available = Math.min(document.documentElement.clientWidth, window.innerWidth) - 28;
+    const scale = Math.min(1, available / NATURAL_WIDTH);
+    stage.style.transform = 'translateX(-50%) scale(' + scale + ')';
+    stageFit.style.height = Math.ceil(stage.offsetHeight * scale) + 'px';
+  }
+
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('load', fitStage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStage);
+  fitStage();
+})();
+</script>
+<script src="../../assets/back-banner.js"></script>
+</body>
+</html>

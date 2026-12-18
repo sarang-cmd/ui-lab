@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta
+      name="description"
+      content="The Linen Room by Atelier Vela: an interactive 3D interior with a curved bouclé sofa, sculptural floor lamp and hand-woven rug, drawn entirely in code."
+    />
+    <title>Atelier Vela - The Linen Room</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-BHmAINl0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cm6bcN0a.css">
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Atelier Vela, back to top">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="#b4593c" />
+            <path d="M11.5 26V17.2a6.5 6.5 0 0 1 13 0V26h-3.8v-8.8a2.7 2.7 0 0 0-5.4 0V26z" fill="#f7f0e4" />
+            <circle cx="26.5" cy="11" r="2.6" fill="#edc27f" />
+          </svg>
+          <span class="brand-name">Atelier Vela</span>
+        </a>
+        <p class="header-note">Interior design studio <span aria-hidden="true">·</span> Lisbon</p>
+        <a class="header-link" href="mailto:hello@ateliervela.studio">
+          <span>Start a project</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </header>
+
+      <main class="hero">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-head">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Residential study <span class="eyebrow-num">N° 04</span>
+            </p>
+            <h1 id="page-title" class="headline">
+              <span class="line">A room that</span>
+              <span class="line">holds the</span>
+              <span class="line"><em>light.</em></span>
+            </h1>
+          </div>
+
+          <div class="intro-body">
+            <p class="lede">
+              Atelier Vela shapes calm, liveable rooms around soft curves and honest materials. Here, a curved
+              bouclé sofa, a sculptural floor lamp and a hand-woven rug wait for the day to turn.
+            </p>
+
+            <dl class="meta-list">
+              <div>
+                <dt>Room</dt>
+                <dd>The Linen Room, 38 m²</dd>
+              </div>
+              <div>
+                <dt>Scope</dt>
+                <dd>Interior concept &amp; styling</dd>
+              </div>
+              <div>
+                <dt>Materials</dt>
+                <dd>Bouclé, travertine, smoked oak</dd>
+              </div>
+            </dl>
+
+            <div class="swatches" aria-label="Room palette: oat, terracotta, olive and smoke">
+              <span class="swatch" style="--c: #e1d3bf" title="Oat"></span>
+              <span class="swatch" style="--c: #b4593c" title="Terracotta"></span>
+              <span class="swatch" style="--c: #747958" title="Olive"></span>
+              <span class="swatch" style="--c: #5f4632" title="Smoked oak"></span>
+              <span class="swatch-label">Oat · terracotta · olive · smoke</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-column" aria-label="Interactive room scene">
+          <div class="stage" id="stage" data-ready="false">
+            <canvas
+              id="scene"
+              aria-label="Interactive 3D room. Drag to orbit around a curved cream sofa, a glowing floor lamp, a round patterned rug, a travertine coffee table, an olive tree and an arched window."
+            ></canvas>
+
+            <div class="stage-top">
+              <div class="scene-chip">
+                <span class="chip-dot" aria-hidden="true"></span>
+                The Linen Room <span class="chip-sub">· Study 04</span>
+              </div>
+              <div class="stage-actions">
+                <span class="orbit-hint" id="orbit-hint" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M4.2 7.2a7.2 7.2 0 0 1 12.3-2.3M16.5 1.9v3.6h-3.6M15.8 12.8a7.2 7.2 0 0 1-12.3 2.3M3.5 18.1v-3.6h3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Drag to orbit
+                </span>
+                <button class="reset-view" id="reset-view" type="button" aria-label="Reset camera view" title="Reset view">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M16 10a6 6 0 1 1-1.8-4.3M16.2 2.8v3.6h-3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="light-panel">
+              <div class="light-head">
+                <label for="light-slider">Light through the day</label>
+                <output id="light-output" for="light-slider" aria-live="polite">15:34 · Afternoon</output>
+              </div>
+              <div class="slider-row">
+                <svg class="slider-icon sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M10 2v2.1M10 15.9V18M2 10h2.1M15.9 10H18M4.35 4.35l1.5 1.5M14.15 14.15l1.5 1.5M15.65 4.35l-1.5 1.5M5.85 14.15l-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <input
+                  type="range"
+                  id="light-slider"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="34"
+                  aria-valuetext="Afternoon, 15:34"
+                />
+                <svg class="slider-icon moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.2 12.4A6.8 6.8 0 0 1 7.6 3.8a6.9 6.9 0 1 0 8.6 8.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="slider-scale" aria-hidden="true">
+                <span>Day</span>
+                <span>Dusk</span>
+                <span>Night</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Every object in this room is drawn in code - no model files, no photographs.</p>
+        <p class="footer-right">Studio notes <span aria-hidden="true">·</span> Vol. 04 <span aria-hidden="true">·</span> 2026</p>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript">This room needs JavaScript and WebGL to render.</p>
+    </noscript>
+      <script src="../../assets/back-banner.js"></script>
+  </body>
+</html>

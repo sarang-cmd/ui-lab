@@ -1,0 +1,23 @@
+{
+  "slug": "travel-site-transitions",
+  "rank": 22,
+  "title": "Travel site transitions",
+  "blurb": "A slow travel journal with a two-second intro and shared-element transitions between Kyoto, Amalfi and Lofoten.",
+  "category": "Motion",
+  "prompt": "Build a 2-second intro and page transitions between three destination pages for a travel site, using shared-element style motion. Respect reduced motion.",
+  "process": [
+    "Fetched the built page from the live site and copied its stylesheet, script, fonts and nine photos from the project CDN into the demo folder.",
+    "Rewrote the CDN links to relative paths and changed the destination routes to hash routes so the journal works from any folder and reloads cleanly.",
+    "Kept the two-second intro, shared-element page transitions, reduced-motion switch and the Kyoto, Amalfi and Lofoten pages.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: all three destinations open, images and fonts load, the banner shows, and there are no console errors."
+  ],
+  "tags": [
+    "travel",
+    "page transitions",
+    "motion"
+  ],
+  "builtWith": "plain HTML/CSS/JS, View Transitions API, self-hosted WOFF2 fonts",
+  "thumb": "thumb.webp",
+  "sourceUrl": ""
+}

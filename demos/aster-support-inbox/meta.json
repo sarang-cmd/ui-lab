@@ -1,0 +1,23 @@
+{
+  "slug": "aster-support-inbox",
+  "rank": 44,
+  "title": "Support inbox",
+  "blurb": "A customer support inbox with ticket queue, SLA countdowns, agent workload bars and a ticket detail drawer.",
+  "category": "Dashboard",
+  "prompt": "Design a customer support inbox dashboard: ticket queue with priority, SLA countdowns, agent workload bars and a ticket detail drawer. Use realistic names and times.",
+  "process": [
+    "Built a support inbox dashboard for Aster with a greeting, live queue clock, four tab counts, summary cards for open, at risk, unassigned and resolved tickets, a ticket queue and an agent workload panel.",
+    "Added 19 sample conversations with priorities, SLA countdowns and assignees, a search field, priority and sort filters, and tabs for inbox, my tickets, unassigned and resolved.",
+    "Made each ticket row open a detail drawer, with unread markers, workload bars showing active tickets against capacity, and a live SLA clock.",
+    "Imported the built Vite files into demos/aster-support-inbox, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, loaded all local fonts, opened a ticket detail drawer and filtered the queue."
+  ],
+  "tags": [
+    "support",
+    "inbox",
+    "dashboard"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

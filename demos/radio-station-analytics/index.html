@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="description" content="Aircheck listening room - sample audience analytics for LIVE 94.8, LIFESTYLE 96.2 and CITY 98.4." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:opsz,wght@9..40,100..1000&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet" />
+    <title>LIVE 94.8 - Listening Room</title>
+    <script type="module">
+      const cssParts = ["assets/app-css-01.txt", "assets/app-css-02.txt", "assets/app-css-03.txt", "assets/app-css-04.txt", "assets/app-css-05.txt"];
+      const jsParts = [
+        ["assets/js-01-a.txt", "assets/js-01-b.txt"],
+        ["assets/js-02-a.txt", "assets/js-02-b.txt"],
+        "assets/app-js-03.txt",
+        "assets/app-js-04.txt",
+        ["assets/js-05-a.txt", "assets/js-05-b.txt"],
+        "assets/app-js-06.txt",
+        "assets/app-js-07.txt",
+        ["assets/js-08-a.txt", "assets/js-08-b.txt"],
+        ["assets/js-09-a.txt", "assets/js-09-b.txt"],
+        "assets/app-js-10.txt"
+      ];
+      const css = (await Promise.all(cssParts.map((p) => fetch(p).then((r) => r.text())))).join('');
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      const js = (await Promise.all(jsParts.map(async (p) => {
+        if (Array.isArray(p)) {
+          const b64 = (await Promise.all(p.map((u) => fetch(u).then((r) => r.text())))).join('');
+          const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+          return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+        }
+        return fetch(p).then((r) => r.text());
+      }))).join('');
+      await import(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  
+  <script src="../../assets/back-banner.js"></script>
+</body>
+</html>

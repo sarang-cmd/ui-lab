@@ -1,0 +1,22 @@
+{
+  "slug": "overlay-kit",
+  "rank": 50,
+  "title": "Overlay kit",
+  "blurb": "Stratum, an accessible overlay kit demo with stacked toasts, a focus-trapped modal, dropdowns and tooltips.",
+  "category": "App screen",
+  "prompt": "Build a toast, modal, dropdown and tooltip kit with correct focus trapping, escape to close and stacked toasts. Add a small demo page that triggers every case.",
+  "process": [
+    "Built as a small interface kit called Stratum with four vanilla JavaScript primitives: modal, dropdown, toast and tooltip.",
+    "Added focus trapping, Escape to close, stacked toasts and a demo page that triggers every case.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, stacking three toasts works, the invite modal opens with focus inside and closes on Escape, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "overlay",
+    "accessibility",
+    "ui kit"
+  ],
+  "builtWith": "TypeScript, plain HTML/CSS/JS, no runtime dependencies",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}

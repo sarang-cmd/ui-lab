@@ -1,0 +1,23 @@
+{
+  "slug": "radio-station-analytics",
+  "rank": 24,
+  "title": "Radio station analytics",
+  "blurb": "A dark radio analytics dashboard with listeners by hour, top shows, retention and geography.",
+  "category": "Dashboard",
+  "prompt": "Build an analytics dashboard for an online radio station: listeners by hour, top shows, retention curve and a geographic list. Use a dark theme, charts drawn with SVG and a tooltip on hover.",
+  "process": [
+    "Fetched the built page, its split CSS and script chunks, and favicon from the live site and copied them into the demo folder.",
+    "Rewrote the chunk paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The dashboard keeps its dark theme, three stations, listeners by hour, top shows, retention curve, geography list and hover tooltips.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "dashboard",
+    "radio",
+    "analytics"
+  ],
+  "builtWith": "React, plain CSS, SVG charts, Google Fonts",
+  "thumb": "thumb.webp",
+  "sourceUrl": ""
+}
