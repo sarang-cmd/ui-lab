@@ -1,0 +1,21 @@
+{
+  "slug": "ledgerline-design-system",
+  "rank": 8,
+  "title": "Ledgerline design system",
+  "blurb": "A fintech design system page for Ledgerline with colour tokens, type scale, components, states and a theme toggle.",
+  "category": "App screen",
+  "prompt": "Build a design system page for a fintech brand called Ledgerline: colour tokens, type scale, buttons, inputs, cards and tables. Show hover, focus, disabled and error states, plus a light and dark theme toggle.",
+  "process": [
+    "Built a design system page for the fintech brand Ledgerline with colour tokens, a type scale, buttons, inputs, cards and tables.",
+    "Showed default, hover, focus, disabled and error states for the interactive components.",
+    "Added a light and dark theme toggle that saves the choice in local storage.",
+    "Checked the page locally: the page renders, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "design system",
+    "fintech",
+    "themes"
+  ],
+  "builtWith": "React, Vite, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}

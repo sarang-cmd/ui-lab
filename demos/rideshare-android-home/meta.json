@@ -1,0 +1,21 @@
+{
+  "slug": "rideshare-android-home",
+  "rank": 7,
+  "title": "Ride-share Android home",
+  "blurb": "A Material 3 Android home screen for the Glide ride-sharing app with a map, pickup card and drag sheet.",
+  "category": "App screen",
+  "prompt": "Design an Android home screen in Material 3 style for a ride-sharing app at 412×915: a map area, pickup card, saved places and a bottom sheet that drags between two heights.",
+  "process": [
+    "Built a 412x915 Material 3 home screen for a ride-sharing app called Glide with an SVG map of the Mission District.",
+    "Added a pickup card, saved places, ride options, a payment row and a bottom sheet that drags between two heights.",
+    "Used self-hosted Roboto Flex and Material Symbols fonts, a local avatar image, and pointer and keyboard controls.",
+    "Checked the page locally: the screen renders, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "mobile",
+    "ride-sharing",
+    "material 3"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted Roboto Flex and Material Symbols fonts",
+  "sourceUrl": ""
+}

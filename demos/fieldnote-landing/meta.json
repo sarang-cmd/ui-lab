@@ -1,0 +1,21 @@
+{
+  "slug": "fieldnote-landing",
+  "rank": 6,
+  "title": "Fieldnote, no SaaS template",
+  "blurb": "A calm, tactile landing page for Fieldnote, a voice-to-notes app for field biologists, with an interactive demo.",
+  "category": "Landing page",
+  "prompt": "Design a landing page for Fieldnote, a voice-to-notes app for field biologists. Surprise me with the concept and avoid the stock SaaS layout. Include hero, demo, pricing and FAQ. Calm, tactile, premium.",
+  "process": [
+    "Built a landing page for Fieldnote with a paper and forest palette, editorial serif type and a field notebook theme.",
+    "Wrote the hero, an interactive demo that turns a voice note into a structured record, a craft section, pricing and FAQ.",
+    "Added three sample recordings, a waveform and transcript player, a copy-note action and a mobile menu in plain JavaScript.",
+    "Added a join form with validation and a success state, and checked the page loads locally, the back bar shows, and the console is clean."
+  ],
+  "tags": [
+    "landing page",
+    "voice notes",
+    "editorial"
+  ],
+  "builtWith": "Vite, plain HTML/CSS/JS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}

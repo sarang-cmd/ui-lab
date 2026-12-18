@@ -1,0 +1,21 @@
+{
+  "slug": "glacier-scroll-story",
+  "rank": 2,
+  "title": "Glacier scroll story",
+  "blurb": "A one-page scroll story for the made-up Varden Glacier Station with parallax, reveal lines and counters.",
+  "category": "Motion",
+  "prompt": "Build a one-page scroll story for a made-up glacier research station. Each section animates on scroll with parallax, drawing lines and counters. It must stay smooth at 60 fps, respect prefers-reduced-motion and work on mobile.",
+  "process": [
+    "Built a scroll story for Varden Glacier Station with seven sections: hero, station, record, fieldwork, core, forecast and outro.",
+    "Added scroll-driven reveals, parallax layers, SVG line drawing and number counters that run on requestAnimationFrame.",
+    "Added a reduced-motion mode and a mobile layout with lighter parallax.",
+    "Checked the page locally: the story scrolls, the back bar shows when opened on its own, and the console is clean."
+  ],
+  "tags": [
+    "scroll story",
+    "parallax",
+    "motion"
+  ],
+  "builtWith": "Vite, plain HTML/CSS/JS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}

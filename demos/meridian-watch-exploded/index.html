@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1eee7">
+  <title>Meridian - A mechanical watch, layer by layer</title>
+  <meta name="description" content="Meridian MM·01. A mechanical watch with nothing to hide. Scroll to take it apart, layer by layer, then watch it come together again.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314231f'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23e9dfcf' stroke-width='1.4'/%3E%3Cellipse cx='16' cy='16' rx='3.6' ry='8.5' fill='none' stroke='%23d36b3e' stroke-width='1.4'/%3E%3Cpath d='M7.5 16h17' stroke='%23e9dfcf' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#chapters">Skip to the story</a>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Meridian, back to top">
+      <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="12.2" fill="none" stroke="currentColor" stroke-width="1.15"/>
+        <ellipse cx="17" cy="17" rx="5.1" ry="12.2" fill="none" stroke="var(--terra)" stroke-width="1.15"/>
+        <path d="M4.8 17h24.4M17 4.2v25.6" fill="none" stroke="currentColor" stroke-width="0.8" opacity=".55"/>
+        <circle cx="17" cy="17" r="1.7" fill="var(--terra)"/>
+      </svg>
+      <span class="brand__word">MERIDIAN</span>
+      <span class="brand__place">GENÈVE</span>
+    </a>
+
+    <p class="topbar__ref" aria-hidden="true">Calibre MM·01 <span>-</span> Ref. 39.01</p>
+
+    <div class="strap-picker" role="group" aria-label="Strap colour">
+      <span class="strap-picker__label">Strap</span>
+      <div class="strap-picker__swatches">
+        <button class="swatch is-active" type="button" data-strap="saddle" aria-pressed="true" aria-label="Saddle strap, warm tan" title="Saddle - warm tan"><span class="swatch__dot"></span></button>
+        <button class="swatch" type="button" data-strap="ink" aria-pressed="false" aria-label="Ink strap, deep navy" title="Ink - deep navy"><span class="swatch__dot"></span></button>
+        <button class="swatch" type="button" data-strap="moss" aria-pressed="false" aria-label="Moss strap, quiet green" title="Moss - quiet green"><span class="swatch__dot"></span></button>
+      </div>
+      <span class="strap-picker__current" id="strap-current" aria-live="polite">Saddle</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="story" id="story" aria-label="Meridian watch, taken apart layer by layer">
+      <div class="story__sticky" id="story-sticky">
+        <div class="story__progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+        <div class="stage" id="stage">
+          <div class="stage__glow" aria-hidden="true"></div>
+          <div class="stage__orbit" id="orbit" aria-hidden="true"></div>
+          <canvas id="watch-canvas" class="stage__canvas" aria-hidden="true"></canvas>
+
+          <!-- Illustrated fallback. Shown when the 3D library or WebGL is not available. -->
+          <div class="fallback" id="fallback">
+            <div class="fallback__notice" role="status">
+              <span class="fallback__dot" aria-hidden="true"></span>
+              <span><strong>Illustrated edition.</strong> <span id="fallback-msg">The 3D view could not load.</span></span>
+              <button class="fallback__retry" id="fallback-retry" type="button">Try 3D</button>
+            </div>
+            <svg class="fallback__art" id="fallback-art" viewBox="0 0 600 1000" role="img" aria-label="Illustrated Meridian watch that separates into layers as you scroll">
+              <defs>
+                <radialGradient id="fb-steel" cx="34%" cy="28%" r="84%">
+                  <stop offset="0" stop-color="#fbfbfa"/><stop offset=".38" stop-color="#cfd2d5"/><stop offset=".74" stop-color="#8e9499"/><stop offset="1" stop-color="#dfe2e4"/>
+                </radialGradient>
+                <radialGradient id="fb-grad-bezel" cx="32%" cy="26%" r="82%">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#e4e6e8"/><stop offset=".7" stop-color="#9ca1a6"/><stop offset="1" stop-color="#f1f2f3"/>
+                </radialGradient>
+                <radialGradient id="fb-grad-dial" cx="42%" cy="36%" r="76%">
+                  <stop offset="0" stop-color="#fcf8ed"/><stop offset=".5" stop-color="#efe7d6"/><stop offset=".86" stop-color="#dcd0b9"/><stop offset="1" stop-color="#c5b79b"/>
+                </radialGradient>
+                <radialGradient id="fb-plate" cx="38%" cy="34%" r="78%">
+                  <stop offset="0" stop-color="#5f656b"/><stop offset=".6" stop-color="#33393d"/><stop offset="1" stop-color="#1c2023"/>
+                </radialGradient>
+                <radialGradient id="fb-ruby" cx="35%" cy="32%" r="75%">
+                  <stop offset="0" stop-color="#ff7a9c"/><stop offset=".5" stop-color="#bd1c4d"/><stop offset="1" stop-color="#6d0b2a"/>
+                </radialGradient>
+                <linearGradient id="fb-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f7e3b7"/><stop offset=".48" stop-color="#cf9f5d"/><stop offset="1" stop-color="#8d6537"/>
+                </linearGradient>
+                <linearGradient id="fb-copper" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e29069"/><stop offset=".55" stop-color="#bd5d33"/><stop offset="1" stop-color="#7b351b"/>
+                </linearGradient>
+                <linearGradient id="fb-bridge" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f2f3f4"/><stop offset=".3" stop-color="#b9bec2"/><stop offset=".56" stop-color="#eef0f1"/><stop offset=".8" stop-color="#9fa5aa"/><stop offset="1" stop-color="#dee0e2"/>
+                </linearGradient>
+                <linearGradient id="fb-glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".46"/><stop offset=".4" stop-color="#d7efec" stop-opacity=".08"/><stop offset=".72" stop-color="#ffffff" stop-opacity=".03"/><stop offset="1" stop-color="#ffffff" stop-opacity=".24"/>
+                </linearGradient>
+                <pattern id="fb-cotes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+                  <rect width="12" height="12" fill="#c6cacd"/><rect width="4" height="12" fill="#f3f4f5" opacity=".6"/><rect x="8" width="4" height="12" fill="#8d9297" opacity=".4"/>
+                </pattern>
+                <filter id="fb-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#14231f" flood-opacity=".18"/>
+                </filter>
+              </defs>
+
+              <!-- Straps -->
+              <g id="fb-topstrap" filter="url(#fb-shadow)">
+                <path d="M226 336 L222 148 C222 98 258 78 300 78 C342 78 378 98 378 148 L374 336 Z" fill="var(--strap-color)" stroke="var(--strap-dark)" stroke-width="2"/>
+                <path d="M243 322 L240 148 C240 114 266 96 300 96 C334 96 360 114 360 148 L357 322" fill="none" stroke="var(--strap-stitch)" stroke-width="2" stroke-dasharray="5 7" opacity=".72"/>
+                <path d="M268 322 L266 148 C266 120 282 108 300 108 C318 108 334 120 334 148 L332 322" fill="none" stroke="var(--strap-dark)" stroke-width="1" opacity=".28"/>
+                <circle id="fb-anchor-strap" cx="253" cy="266" r="0"/>
+              </g>
+              <g id="fb-bottomstrap" filter="url(#fb-shadow)">
+                <path d="M226 644 L222 852 C222 902 258 922 300 922 C342 922 378 902 378 852 L374 644 Z" fill="var(--strap-color)" stroke="var(--strap-dark)" stroke-width="2"/>
+                <path d="M243 658 L240 852 C240 886 266 904 300 904 C334 904 360 886 360 852 L357 658" fill="none" stroke="var(--strap-stitch)" stroke-width="2" stroke-dasharray="5 7" opacity=".72"/>
+                <path d="M268 658 L266 852 C266 880 282 892 300 892 C318 892 334 880 334 852 L332 658" fill="none" stroke="var(--strap-dark)" stroke-width="1" opacity=".28"/>
+              </g>
+
+              <!-- Caseback -->
+              <g id="fb-caseback">
+                <circle cx="300" cy="490" r="178" fill="url(#fb-steel)" stroke="#858b90" stroke-width="2"/>
+                <circle cx="300" cy="490" r="152" fill="none" stroke="#ffffff" stroke-width="1" opacity=".35"/>
+                <circle cx="300" cy="490" r="118" fill="#1b2023"/>
+                <path d="M300 490 L300 386 A104 104 0 0 1 397 472 Z" fill="url(#fb-cotes)" stroke="#8f959a" stroke-width="1.5"/>
+                <circle cx="300" cy="490" r="25" fill="url(#fb-gold)" stroke="#8d683c" stroke-width="1.5"/>
+                <circle cx="300" cy="490" r="115" fill="url(#fb-glass)" stroke="#eef2f2" stroke-width="3"/>
+                <path d="M214 444 A98 98 0 0 1 276 390" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+                <g fill="#a9adb1" stroke="#6d7277" stroke-width="1">
+                  <circle cx="300" cy="332" r="5"/><circle cx="421" cy="402" r="5"/><circle cx="421" cy="578" r="5"/><circle cx="300" cy="648" r="5"/><circle cx="179" cy="578" r="5"/><circle cx="179" cy="402" r="5"/>
+                </g>
+              </g>
+
+              <!-- Case middle, lugs and crown -->
+              <g id="fb-case">
+                <g fill="url(#fb-steel)" stroke="#858b90" stroke-width="2">
+                  <path d="M360 318 C362 286 366 256 378 236 C386 224 404 226 408 240 C410 262 400 296 388 330 Z"/>
+                  <path d="M240 318 C238 286 234 256 222 236 C214 224 196 226 192 240 C190 262 200 296 212 330 Z"/>
+                  <path d="M360 662 C362 694 366 724 378 744 C386 756 404 754 408 740 C410 718 400 684 388 650 Z"/>
+                  <path d="M240 662 C238 694 234 724 222 744 C214 756 196 754 192 740 C190 718 200 684 212 650 Z"/>
+                </g>
+                <rect x="480" y="467" width="18" height="46" rx="4" fill="url(#fb-steel)" stroke="#858b90" stroke-width="2"/>
+                <rect x="494" y="458" width="30" height="64" rx="8" fill="url(#fb-steel)" stroke="#7d8388" stroke-width="2"/>
+                <g stroke="#767c81" stroke-width="1.4" opacity=".6">
+                  <path d="M502 461v58M509 459v62M516 460v60"/>
+                </g>
+                <path fill-rule="evenodd" d="M300 306 A184 184 0 1 0 300.01 306 Z M300 332 A158 158 0 1 0 300.01 332 Z" fill="url(#fb-steel)" stroke="#858b90" stroke-width="2"/>
+                <path d="M138 420 A184 184 0 0 1 222 330" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+              </g>
+
+              <!-- Movement -->
+              <g id="fb-movement">
+                <circle cx="300" cy="490" r="163" fill="url(#fb-plate)" stroke="#757b80" stroke-width="2.5"/>
+                <g fill="none" stroke="#ffffff" opacity=".07">
+                  <circle cx="300" cy="490" r="148"/><circle cx="300" cy="490" r="128"/><circle cx="300" cy="490" r="106"/><circle cx="300" cy="490" r="84"/><circle cx="300" cy="490" r="60"/>
+                </g>
+                <!-- Barrel -->
+                <g transform="translate(262 464)">
+                  <circle r="60" fill="url(#fb-gold)" stroke="#8d6638" stroke-width="2"/>
+                  <circle r="63" fill="none" stroke="#cfa35e" stroke-width="7" stroke-dasharray="4.1 4.2"/>
+                  <circle r="39" fill="#2d3236" opacity=".82"/>
+                  <g stroke="#d8ae6c" stroke-width="9"><path d="M0-52V52M-45-26L45 26M-45 26L45-26"/></g>
+                  <circle r="16" fill="url(#fb-gold)" stroke="#7e5a30" stroke-width="1.5"/>
+                </g>
+                <!-- Centre, third and fourth wheels -->
+                <g transform="translate(322 520)">
+                  <circle r="38" fill="url(#fb-gold)" stroke="#8d6638" stroke-width="1.8"/>
+                  <circle r="41" fill="none" stroke="#cfa35e" stroke-width="6" stroke-dasharray="4.1 4.2"/>
+                  <circle r="23" fill="#2d3236" opacity=".82"/>
+                  <g stroke="#d8ae6c" stroke-width="6.5"><path d="M0-31V31M-28 0H28M-20-20L20 20M20-20L-20 20"/></g>
+                  <circle r="11" fill="url(#fb-gold)"/>
+                </g>
+                <g transform="translate(366 562)">
+                  <circle r="24" fill="url(#fb-gold)" stroke="#8d6638" stroke-width="1.5"/>
+                  <circle r="26" fill="none" stroke="#cfa35e" stroke-width="5" stroke-dasharray="3.3 3.5"/>
+                  <circle r="11" fill="#2d3236" opacity=".82"/>
+                  <circle r="7" fill="url(#fb-gold)"/>
+                </g>
+                <g transform="translate(258 574)">
+                  <circle r="24" fill="url(#fb-gold)" stroke="#8d6638" stroke-width="1.5"/>
+                  <circle r="26" fill="none" stroke="#cfa35e" stroke-width="5" stroke-dasharray="3.3 3.5"/>
+                  <circle r="11" fill="#2d3236" opacity=".82"/>
+                  <circle r="7" fill="url(#fb-gold)"/>
+                </g>
+                <!-- Balance wheel -->
+                <g transform="translate(394 446)">
+                  <path d="M0 0 C18-2 26 10 22 22 C17 36 0 34-6 24 C-13 12-4 2 8 5 C19 8 19 22 10 26" fill="none" stroke="#2b6387" stroke-width="1.6"/>
+                  <circle r="37" fill="none" stroke="url(#fb-gold)" stroke-width="8"/>
+                  <g stroke="url(#fb-gold)" stroke-width="4"><path d="M0-35V35M-31-18L31 18M-31 18L31-18"/></g>
+                  <circle r="10" fill="url(#fb-gold)" stroke="#7e5a30" stroke-width="1.5"/>
+                  <circle r="4.5" fill="url(#fb-ruby)"/>
+                </g>
+                <!-- Bridges -->
+                <g fill="url(#fb-cotes)" stroke="#73797e" stroke-width="2">
+                  <path d="M225 447 C215 430 191 430 176 442 C157 457 171 486 195 490 C213 492 227 477 231 463 L262 358 L286 369 Z"/>
+                  <path d="M196 494 L227 525 L253 582 L279 590 L272 566 L238 519 L212 484 Z"/>
+                  <path d="M304 505 L353 560 L398 601 L421 593 L407 578 L366 546 L327 497 Z"/>
+                  <path d="M379 458 L444 428 L471 426 L469 452 L395 480 Z"/>
+                  <path d="M393 457 L444 402 L458 387 L437 383 L383 440 Z"/>
+                  <path d="M407 465 L474 486 L486 499 L464 505 L398 480 Z"/>
+                </g>
+                <g fill="#9ca2a7" stroke="#666c71" stroke-width="1.3">
+                  <circle cx="278" cy="365" r="7"/><circle cx="462" cy="395" r="7"/><circle cx="473" cy="497" r="7"/><circle cx="413" cy="588" r="7"/><circle cx="176" cy="438" r="7"/>
+                </g>
+                <g>
+                  <circle cx="262" cy="464" r="17" fill="url(#fb-gold)" stroke="#8d6638" stroke-width="1.5"/><circle cx="262" cy="464" r="9" fill="url(#fb-ruby)"/>
+                  <circle cx="322" cy="520" r="13" fill="url(#fb-gold)" stroke="#8d6638" stroke-width="1.3"/><circle cx="322" cy="520" r="7" fill="url(#fb-ruby)"/>
+                  <circle cx="366" cy="562" r="10" fill="url(#fb-gold)"/><circle cx="366" cy="562" r="5.5" fill="url(#fb-ruby)"/>
+                  <circle cx="258" cy="574" r="10" fill="url(#fb-gold)"/><circle cx="258" cy="574" r="5.5" fill="url(#fb-ruby)"/>
+                  <circle cx="349" cy="507" r="9" fill="url(#fb-gold)"/><circle cx="349" cy="507" r="5" fill="url(#fb-ruby)"/>
+                </g>
+                <g fill="#1d2427" opacity=".85" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="2">
+                  <text x="233" y="443" transform="rotate(-12 233 443)">MERIDIAN</text>
+                </g>
+                <circle id="fb-anchor-calibre" cx="228" cy="566" r="0"/>
+                <circle id="fb-anchor-barrel" cx="252" cy="512" r="0"/>
+                <circle id="fb-anchor-balance" cx="394" cy="446" r="0"/>
+              </g>
+
+              <!-- Dial -->
+              <g id="fb-dial">
+                <circle cx="300" cy="490" r="153" fill="#182d27"/>
+                <circle cx="300" cy="490" r="150" fill="url(#fb-grad-dial)" stroke="#b8a98d" stroke-width="1.5"/>
+                <g fill="none" stroke="#776345" opacity=".12">
+                  <circle cx="300" cy="490" r="136"/><circle cx="300" cy="490" r="121"/><circle cx="300" cy="490" r="105"/><circle cx="300" cy="490" r="88"/><circle cx="300" cy="490" r="70"/><circle cx="300" cy="490" r="50"/>
+                </g>
+                <g fill="none" stroke="#b85c32" opacity=".42">
+                  <ellipse cx="300" cy="490" rx="43" ry="96"/><ellipse cx="300" cy="490" rx="21" ry="96" opacity=".6"/>
+                </g>
+                <g stroke="#1c2e28">
+                  <!-- minute track ticks -->
+                  <g opacity=".42" stroke-width="1">
+                    <path d="M300 342v6"/><path d="M319.9 344.8l1.55 5.8"/><path d="M338.8 352.8l3.1 5.1"/><path d="M356 366l4.5 3.9"/><path d="M371.2 383.2l5.6 2.5"/><path d="M384.2 404l6 1.5"/><path d="M394 424v6"/><path d="M401 445l6 .9"/><path d="M405 466l6 .4"/><path d="M405 490h6"/><path d="M405 514l6-.4"/><path d="M401 535l6-.9"/><path d="M394 556v-6"/><path d="M384.2 576l6-1.5"/><path d="M371.2 596.8l5.6-2.5"/><path d="M356 614l4.5-3.9"/><path d="M338.8 627.2l3.1-5.1"/><path d="M319.9 635.2l1.55-5.8"/><path d="M300 638v-6"/><path d="M280.1 635.2l-1.55-5.8"/><path d="M261.2 627.2l-3.1-5.1"/><path d="M244 614l-4.5-3.9"/><path d="M228.8 596.8l-5.6-2.5"/><path d="M215.8 576l-6-1.5"/><path d="M206 556v-6"/><path d="M199 535l-6-.9"/><path d="M195 514l-6-.4"/><path d="M195 490h-6"/><path d="M195 466l-6 .4"/><path d="M199 445l-6 .9"/><path d="M206 424v6"/><path d="M215.8 404l-6 1.5"/><path d="M228.8 383.2l-5.6 2.5"/><path d="M244 366l-4.5 3.9"/><path d="M261.2 352.8l-3.1 5.1"/><path d="M280.1 344.8l-1.55 5.8"/>
+                  </g>
+                  <g stroke-width="2.2" opacity=".85">
+                    <path d="M300 342v10"/><path d="M374 363.7l8.7-5"/><path d="M404 424l4 10"/><path d="M404 556l5.7 9.8"/><path d="M339 627.2l5 9.8"/><path d="M261 627.2l-5 9.8"/><path d="M196 556l-5 9.8"/><path d="M196 424l-4 10"/><path d="M226 363.7l-8.7-5"/>
+                  </g>
+                </g>
+                <!-- Applied markers -->
+                <g fill="url(#fb-gold)" stroke="#8f6537" stroke-width=".9">
+                  <!-- double 12 -->
+                  <path d="M285 359l5-18 5 18-5 3z"/><path d="M305 359l5-18 5 18-5 3z"/>
+                  <path d="M369 380l12-15 3 9-12 12z"/><path d="M379 393l12-15 3 9-12 12z"/>
+                  <path d="M408 431l18 5-3 6-18-5z"/><path d="M408 460l18 5-3 6-18-5z"/>
+                  <path d="M369 548l12 15-3 9-12-13z"/><path d="M408 481l18 5-3 6-18-5z"/>
+                  <path d="M295 547l5 18 4-1 2-18z"/>
+                  <path d="M369 602l12 10-8 8-12-12z"/>
+                  <path d="M231 602l-12 10 8 8 12-12z"/>
+                  <path d="M192 548l-12 15 3 9 12-13z"/>
+                  <path d="M192 380l-12 15 3 9 12-13z"/>
+                  <path d="M209 393l-12 15 3 9 12-13z"/>
+                </g>
+                <g fill="#1d2d27" font-family="DM Sans, Arial, sans-serif" text-anchor="middle">
+                  <text x="300" y="392" font-size="16" font-weight="600" letter-spacing="4.2">MERIDIAN</text>
+                  <text x="300" y="408" font-size="6.6" font-family="DM Mono, monospace" letter-spacing="2.4" opacity=".7">GENÈVE</text>
+                  <text x="300" y="588" font-size="6.2" font-family="DM Mono, monospace" letter-spacing="2" opacity=".7">AUTOMATIQUE</text>
+                  <text x="300" y="603" font-size="5.4" font-family="DM Mono, monospace" letter-spacing="1.8" opacity=".55">SWISS MADE</text>
+                </g>
+                <g transform="translate(382 552)">
+                  <rect x="-14" y="-11" width="30" height="23" rx="4" fill="#f7f0e2" stroke="#1d2e28" stroke-opacity=".5" stroke-width="1.5"/>
+                  <text x="1" y="6" font-family="DM Mono, monospace" font-size="15" font-weight="500" text-anchor="middle" fill="#1d2f29">16</text>
+                </g>
+                <circle id="fb-anchor-dial" cx="228" cy="422" r="0"/>
+              </g>
+
+              <!-- Hands -->
+              <g id="fb-hands">
+                <g transform="rotate(-55 300 490)">
+                  <path d="M295 500 L296.5 468 L300 406 L303.5 468 L305 500 L300 508 Z" fill="url(#fb-gold)" stroke="#8a6236" stroke-width="1"/>
+                </g>
+                <g transform="rotate(59 300 490)">
+                  <path d="M296.5 502 L298 464 L300 370 L302 464 L303.5 502 L300 510 Z" fill="url(#fb-gold)" stroke="#8a6236" stroke-width="1"/>
+                </g>
+                <g transform="rotate(146 300 490)">
+                  <path d="M299 490 L299.5 378 L300 356 L300.5 378 L301 490 Z" fill="url(#fb-copper)"/>
+                  <circle cx="300" cy="518" r="7.5" fill="url(#fb-copper)"/>
+                </g>
+                <circle cx="300" cy="490" r="8.5" fill="url(#fb-gold)" stroke="#8a6236" stroke-width="1"/>
+                <circle id="fb-anchor-hands" cx="300" cy="372" r="0"/>
+              </g>
+
+              <!-- Bezel -->
+              <g id="fb-bezel">
+                <path fill-rule="evenodd" d="M300 300 A190 190 0 1 0 300.01 300 Z M300 326 A164 164 0 1 0 300.01 326 Z" fill="url(#fb-grad-bezel)" stroke="#8b9095" stroke-width="2"/>
+                <path d="M135 419 A190 190 0 0 1 220 323" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+                <path d="M458 574 A190 190 0 0 1 389 654" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+                <circle id="fb-anchor-bezel" cx="432" cy="392" r="0"/>
+              </g>
+
+              <!-- Crystal -->
+              <g id="fb-crystal">
+                <circle cx="300" cy="490" r="162" fill="url(#fb-glass)" stroke="#dff1ef" stroke-width="3.5"/>
+                <path d="M190 423 A128 128 0 0 1 274 372" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".68"/>
+                <path d="M382 584 A128 128 0 0 1 330 608" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+                <circle id="fb-anchor-crystal" cx="222" cy="400" r="0"/>
+              </g>
+            </svg>
+          </div>
+
+          <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+
+          <div class="labels" id="labels" aria-hidden="true">
+            <div class="label" data-label="crystal" data-side="left" data-priority="high">
+              <span class="label__idx">01</span>
+              <span class="label__copy"><span class="label__title">Sapphire crystal</span><span class="label__sub">Domed · anti-reflective</span></span>
+            </div>
+            <div class="label" data-label="bezel" data-side="right" data-priority="high">
+              <span class="label__idx">02</span>
+              <span class="label__copy"><span class="label__title">Polished bezel</span><span class="label__sub">Steel · mirror finish</span></span>
+            </div>
+            <div class="label" data-label="dial" data-side="left" data-priority="high">
+              <span class="label__idx">03</span>
+              <span class="label__copy"><span class="label__title">Opaline dial</span><span class="label__sub">Brushed brass · meridian motif</span></span>
+            </div>
+            <div class="label" data-label="hands" data-side="right" data-priority="high">
+              <span class="label__idx">04</span>
+              <span class="label__copy"><span class="label__title">Dauphine hands</span><span class="label__sub">Rose gold · faceted</span></span>
+            </div>
+            <div class="label" data-label="calibre" data-side="left" data-priority="high">
+              <span class="label__idx">05</span>
+              <span class="label__copy"><span class="label__title">Calibre MM·01</span><span class="label__sub">Automatic · 21 jewels</span></span>
+            </div>
+            <div class="label" data-label="balance" data-side="right" data-priority="high">
+              <span class="label__idx">06</span>
+              <span class="label__copy"><span class="label__title">Balance wheel</span><span class="label__sub">28,800 vibrations per hour</span></span>
+            </div>
+            <div class="label" data-label="strap" data-side="left" data-priority="high">
+              <span class="label__idx">07</span>
+              <span class="label__copy"><span class="label__title">Bridle leather strap</span><span class="label__sub">Full-grain · hand-stitched</span></span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="chapters" id="chapters">
+          <article class="chapter chapter--hero is-active" data-chapter="hero">
+            <p class="eyebrow"><span class="eyebrow__rule"></span>The Meridian <span class="eyebrow__dot">·</span> Ref. MM·01</p>
+            <h1 class="hero__title">Meridian</h1>
+            <p class="hero__lede">A mechanical watch with nothing to hide. Scroll to take it apart, layer by layer - then watch it return, whole again.</p>
+            <div class="hero__actions">
+              <a class="text-link" href="#reserve">Reserve Meridian <span aria-hidden="true">→</span></a>
+              <span class="hero__price">From $4,850</span>
+            </div>
+            <ul class="hero__meta" aria-label="Key specifications">
+              <li>39 mm steel case</li>
+              <li>72 h power reserve</li>
+              <li>Automatic calibre</li>
+            </ul>
+          </article>
+
+          <article class="chapter" data-chapter="crystal">
+            <p class="eyebrow"><span class="chapter__num">01</span><span class="eyebrow__rule"></span>The crystal</p>
+            <h2>Cut like<br><em>still water.</em></h2>
+            <p class="chapter__body">A domed sapphire crystal sits above the dial. Its curved face bends light, not time. An inner anti-reflective coating keeps every reading clear.</p>
+            <ul class="chapter__specs">
+              <li><span>Material</span><strong>Sapphire · 9 Mohs</strong></li>
+              <li><span>Finish</span><strong>Domed · anti-reflective</strong></li>
+            </ul>
+          </article>
+
+          <article class="chapter" data-chapter="dial">
+            <p class="eyebrow"><span class="chapter__num">02</span><span class="eyebrow__rule"></span>The dial</p>
+            <h2>A horizon<br><em>for the hours.</em></h2>
+            <p class="chapter__body">Warm ivory opaline, brushed by hand. Applied rose-gold markers catch the light, while a fine terracotta meridian links 12 to 6 - the line that gives the watch its name.</p>
+            <ul class="chapter__specs">
+              <li><span>Surface</span><strong>Opaline brass</strong></li>
+              <li><span>Markers</span><strong>Applied rose gold</strong></li>
+            </ul>
+          </article>
+
+          <article class="chapter" data-chapter="calibre">
+            <p class="eyebrow"><span class="chapter__num">03</span><span class="eyebrow__rule"></span>The calibre</p>
+            <h2>Built from the<br><em>inside out.</em></h2>
+            <p class="chapter__body">Ninety-four parts, twenty-one jewels and a balance wheel that beats eight times a second. The Meridian keeps its own time without a battery or a screen.</p>
+            <div class="stats" role="list" aria-label="Calibre MM·01 in numbers">
+              <div role="listitem"><strong>94</strong><span>Components</span></div>
+              <div role="listitem"><strong>72<small>h</small></strong><span>Power reserve</span></div>
+              <div role="listitem"><strong>28,800</strong><span>Vibrations / hour</span></div>
+            </div>
+          </article>
+
+          <article class="chapter" data-chapter="strap">
+            <p class="eyebrow"><span class="chapter__num">04</span><span class="eyebrow__rule"></span>The strap</p>
+            <h2>Three tones.<br><em>One character.</em></h2>
+            <p class="chapter__body">Cut from full-grain Italian leather and finished by hand. Pick a colour and watch Meridian change with you.</p>
+            <div class="strap-options" role="group" aria-label="Choose a strap colour">
+              <button class="strap-option is-active" type="button" data-strap="saddle" aria-pressed="true">
+                <span class="strap-option__top"><span class="strap-option__dot"></span><span class="strap-option__name">Saddle</span><span class="strap-option__check" aria-hidden="true">✓</span></span>
+                <span class="strap-option__desc">Warm tan</span>
+              </button>
+              <button class="strap-option" type="button" data-strap="ink" aria-pressed="false">
+                <span class="strap-option__top"><span class="strap-option__dot"></span><span class="strap-option__name">Ink</span><span class="strap-option__check" aria-hidden="true">✓</span></span>
+                <span class="strap-option__desc">Deep navy</span>
+              </button>
+              <button class="strap-option" type="button" data-strap="moss" aria-pressed="false">
+                <span class="strap-option__top"><span class="strap-option__dot"></span><span class="strap-option__name">Moss</span><span class="strap-option__check" aria-hidden="true">✓</span></span>
+                <span class="strap-option__desc">Quiet green</span>
+              </button>
+            </div>
+            <p class="strap-note">20 mm quick-release · hand-stitched · edge-painted</p>
+          </article>
+
+          <article class="chapter chapter--finale" data-chapter="finale">
+            <p class="eyebrow"><span class="chapter__num">05</span><span class="eyebrow__rule"></span>Whole again</p>
+            <h2>Every part,<br><em>in its place.</em></h2>
+            <p class="chapter__body">Each Meridian is assembled by hand in Geneva, regulated in five positions and tested for ten days before it leaves the atelier.</p>
+            <div class="finale__actions">
+              <a class="btn btn--dark" href="#reserve">Reserve Meridian <span aria-hidden="true">→</span></a>
+              <span class="finale__price">$4,850</span>
+            </div>
+            <p class="finale__fine">Free shipping · 5-year movement warranty · 30-day returns</p>
+          </article>
+        </div>
+
+        <div class="story__hud" aria-hidden="true">
+          <span class="hud__now"><b id="hud-step">00</b><i>/ 05</i></span>
+          <span class="hud__track"><span id="hud-fill"></span></span>
+          <span class="hud__hint" id="hud-hint">Scroll to disassemble</span>
+        </div>
+
+        <div class="loader" id="loader" role="status" aria-live="polite">
+          <div class="loader__ring" aria-hidden="true"></div>
+          <p class="loader__title">Preparing calibre MM·01</p>
+          <p class="loader__sub" id="loader-sub">Winding the mainspring…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closer" id="reserve" aria-labelledby="closer-title">
+      <div class="closer__inner">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span>Meridian MM·01</p>
+        <div class="closer__grid">
+          <div class="closer__lead">
+            <h2 id="closer-title">Time,<br><em>laid bare.</em></h2>
+            <p>No shortcuts. No hidden parts. Just a hand-finished automatic movement, a clear ivory dial and a strap you choose yourself.</p>
+            <div class="closer__actions">
+              <a class="btn btn--light" href="mailto:atelier@meridian.example?subject=Meridian%20MM%C2%B701%20reservation">Reserve Meridian <span aria-hidden="true">→</span></a>
+              <span class="closer__price">$4,850</span>
+            </div>
+            <p class="closer__fine">Each watch is numbered and delivered in a walnut case. Our atelier replies within two working days.</p>
+          </div>
+          <dl class="specs" aria-label="Technical specifications">
+            <div><dt>Reference</dt><dd>MM·01</dd></div>
+            <div><dt>Case</dt><dd>39 mm brushed 316L steel</dd></div>
+            <div><dt>Crystal</dt><dd>Domed sapphire, anti-reflective</dd></div>
+            <div><dt>Movement</dt><dd>Calibre MM·01, automatic</dd></div>
+            <div><dt>Power reserve</dt><dd>72 hours</dd></div>
+            <div><dt>Frequency</dt><dd>28,800 vph (4 Hz)</dd></div>
+            <div><dt>Jewels</dt><dd>21</dd></div>
+            <div><dt>Water resistance</dt><dd>10 ATM</dd></div>
+            <div><dt>Strap</dt><dd>20 mm quick-release leather</dd></div>
+            <div><dt>Strap colours</dt><dd>Saddle, Ink, Moss</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="footer">
+        <p>© 2026 Meridian Horlogerie, Genève</p>
+        <p>Built layer by layer.</p>
+      </footer>
+    </section>
+  </main>
+
+  <noscript>
+    <style>
+      .loader, .stage__canvas, .stage__orbit, .story__hud { display: none !important; }
+      .fallback { display: flex !important; position: relative !important; inset: auto !important; height: 100svh !important; }
+      .story { height: auto !important; }
+      .story__sticky { position: static !important; height: auto !important; overflow: visible !important; }
+      .stage { position: relative !important; min-height: 100svh; }
+      .chapters { position: relative !important; inset: auto !important; padding: 0 22px 40px; }
+      .chapter { position: relative !important; inset: auto !important; opacity: 1 !important; transform: none !important; width: auto !important; max-width: 560px; margin: 0 auto 56px; pointer-events: auto !important; visibility: visible !important; }
+      .chapter + .chapter { padding-top: 28px; border-top: 1px solid rgba(20,35,31,.14); }
+      .labels, .leaders { display: none !important; }
+    </style>
+    <p style="padding:16px 22px;font-family:Georgia,serif;color:#14231f;background:#f5eddc;">JavaScript is off. The illustrated edition is shown above; turn on JavaScript to explore the 3D watch.</p>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+<script src="../../assets/back-banner.js"></script>
+</body>
+</html>
