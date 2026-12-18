@@ -1,6 +1,6 @@
 {
   "slug": "alder-auth",
-  "rank": 41,
+  "rank": 42,
   "title": "Authentication set",
   "blurb": "An authentication flow set for Alder with sign in, sign up, password reset, 2FA and magic link screens.",
   "category": "Form flow",

@@ -1,6 +1,6 @@
 {
   "slug": "plant-shop-checkout",
-  "rank": 19,
+  "rank": 20,
   "title": "Plant shop checkout",
   "blurb": "A plant shop checkout flow with cart, address, shipping, fake payment, order confirmation and one out-of-stock item.",
   "category": "App screen",

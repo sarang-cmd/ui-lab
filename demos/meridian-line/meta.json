@@ -1,6 +1,6 @@
 {
   "slug": "meridian-line",
-  "rank": 35,
+  "rank": 36,
   "title": "Shipping routes globe",
   "blurb": "An interactive three.js globe with 12 fictional shipping lanes, port dossiers and a flat fallback.",
   "category": "3D",

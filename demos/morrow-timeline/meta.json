@@ -1,6 +1,6 @@
 {
   "slug": "morrow-timeline",
-  "rank": 32,
+  "rank": 33,
   "title": "Gantt timeline view",
   "blurb": "A draggable Gantt timeline with dependency lines, a today marker, week and month zoom and task controls.",
   "category": "Dashboard",
