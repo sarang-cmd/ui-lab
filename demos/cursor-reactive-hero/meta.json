@@ -1,0 +1,23 @@
+{
+  "slug": "cursor-reactive-hero",
+  "rank": 9,
+  "title": "Cursor-reactive hero",
+  "blurb": "A headphone hero with a letter-by-letter headline, a cursor-tilted product card, and a scroll-shifting gradient.",
+  "category": "Motion",
+  "prompt": "Build a hero where the headline reveals letter by letter, a product card tilts toward the cursor and a background gradient shifts with scroll. Use no libraries except one animation CDN. Keep it fast on phones.",
+  "process": [
+    "Built a static hero for the fictional Morrow One headphones with plain HTML, CSS, and JavaScript, plus GSAP and ScrollTrigger from jsDelivr.",
+    "Split the headline into letter masks for a stagger reveal and made the product card tilt toward the cursor with a follow-along glare.",
+    "Pinned the hero with CSS sticky inside a tall scroll runway and cross-faded three gradient layers with a scrubbed ScrollTrigger timeline.",
+    "Kept phones fast with local WebP images, self-hosted fonts, transform and opacity motion, and a static grain overlay with no blend mode.",
+    "Tested the tilt, scroll gradient, and headline reveal on desktop and phone sizes, plus reduced-motion and no-JavaScript views, with no console errors."
+  ],
+  "tags": [
+    "gsap",
+    "hero",
+    "scroll animation"
+  ],
+  "builtWith": "GSAP and ScrollTrigger from jsDelivr, plain HTML/CSS/JS, self-hosted fonts",
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
+}
