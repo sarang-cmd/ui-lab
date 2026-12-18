@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#153A32">
+  <meta name="color-scheme" content="light">
+  <title>Palabra · Chat con Mateo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top app-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <span class="brand-word">palabra<span class="brand-dot">.</span></span>
+          <span class="brand-tag" data-en="Learn by speaking">Aprende hablando</span>
+        </div>
+        <div class="header-unit" aria-hidden="true">
+          <span class="header-unit-dot"></span>
+          <span><span data-en="Unit 1">Unidad 1</span> · En el café</span>
+        </div>
+        <div class="header-actions">
+          <div class="streak header-streak" title="12 días de racha" data-en-title="12 day streak">
+            <svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M8.7 1.2c.2 2.6 2.1 3.7 3.3 5.6 1.1 1.7 1.5 3.5 1 5.4-.7 2.8-3.2 4.6-6 4.4-3.1-.2-5.3-2.5-5.2-5.5.1-2 .9-3.6 2.4-4.9-.1 1.6.3 2.7 1.2 3.4C5 7.6 5.6 4 8.7 1.2Z"/></svg>
+            <span class="streak-num">12</span>
+            <span class="streak-word" data-en="day streak">días de racha</span>
+            <span class="sr-only" data-en="12 day streak">12 días de racha</span>
+          </div>
+          <button class="tool-pill tool-pill-light" id="limitsBtn" type="button" aria-haspopup="dialog" aria-controls="limitsPanel">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.6 11.4a5.7 5.7 0 1 1 10.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m8 9.3 2.5-3.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="9.6" r="1.4" fill="currentColor"/></svg>
+            <span data-en="Limits">Límites</span>
+          </button>
+          <button class="tool-pill tool-pill-light tool-pill-primary" id="settingsBtn" type="button" aria-haspopup="dialog" aria-controls="settingsPanel">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5.6" cy="5" r="1.9" fill="#FFFDF8" stroke="currentColor" stroke-width="1.5"/><circle cx="10.4" cy="11" r="1.9" fill="#FFFDF8" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span data-en="Settings">Ajustes</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="side-panel" aria-label="Progreso de aprendizaje" data-en-aria-label="Learning progress">
+        <section class="side-card streak-card">
+          <div class="streak-card-top">
+            <span class="flame-bubble" aria-hidden="true">
+              <svg viewBox="0 0 16 18" fill="currentColor"><path d="M8.7 1.2c.2 2.6 2.1 3.7 3.3 5.6 1.1 1.7 1.5 3.5 1 5.4-.7 2.8-3.2 4.6-6 4.4-3.1-.2-5.3-2.5-5.2-5.5.1-2 .9-3.6 2.4-4.9-.1 1.6.3 2.7 1.2 3.4C5 7.6 5.6 4 8.7 1.2Z"/></svg>
+            </span>
+            <div class="streak-copy">
+              <strong>12</strong>
+              <span data-en="day streak">días de racha</span>
+            </div>
+            <span class="streak-goal" data-en="Weekly goal">Meta semanal</span>
+          </div>
+          <div class="week-dots" aria-hidden="true">
+            <span class="week-day done"><i data-en="M">L</i></span>
+            <span class="week-day done"><i data-en="T">M</i></span>
+            <span class="week-day done"><i data-en="W">X</i></span>
+            <span class="week-day done"><i data-en="T">J</i></span>
+            <span class="week-day done"><i data-en="F">V</i></span>
+            <span class="week-day today"><i data-en="S">S</i></span>
+            <span class="week-day"><i data-en="S">D</i></span>
+          </div>
+          <p class="side-note" data-en="5 of 7 days this week">5 de 7 días esta semana</p>
+        </section>
+
+        <section class="side-card path-card">
+          <div class="side-card-head">
+            <div>
+              <p class="side-kicker" data-en="Lesson path">Ruta de aprendizaje</p>
+              <h2><span data-en="Unit 1">Unidad 1</span> · En el café</h2>
+            </div>
+            <span class="path-count">4 / 8</span>
+          </div>
+          <div class="path-meter" aria-hidden="true"><span style="width: 44%"></span></div>
+          <ol class="lesson-path">
+            <li class="lesson-step is-done">
+              <span class="step-dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4l3 3 6.6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>Saludos en el café</strong><small data-en="Completed">Completada</small></div>
+            </li>
+            <li class="lesson-step is-done">
+              <span class="step-dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4l3 3 6.6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>Pedir un café</strong><small data-en="Completed">Completada</small></div>
+            </li>
+            <li class="lesson-step is-done">
+              <span class="step-dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4l3 3 6.6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>El desayuno</strong><small data-en="Completed">Completada</small></div>
+            </li>
+            <li class="lesson-step is-current" aria-current="step">
+              <span class="step-dot" aria-hidden="true">4</span>
+              <div><strong>En el café</strong><small data-en="Lesson 4 · In progress">Lección 4 · En curso</small></div>
+            </li>
+            <li class="lesson-step">
+              <span class="step-dot" aria-hidden="true">5</span>
+              <div><strong>Los postres</strong><small data-en="Next lesson">Siguiente lección</small></div>
+            </li>
+            <li class="lesson-step">
+              <span class="step-dot" aria-hidden="true">6</span>
+              <div><strong>La cuenta</strong><small data-en="Next lesson">Siguiente lección</small></div>
+            </li>
+            <li class="lesson-step">
+              <span class="step-dot" aria-hidden="true">7</span>
+              <div><strong>La propina</strong><small data-en="Next lesson">Siguiente lección</small></div>
+            </li>
+            <li class="lesson-step">
+              <span class="step-dot" aria-hidden="true">8</span>
+              <div><strong>Repaso del café</strong><small data-en="Next lesson">Siguiente lección</small></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="side-card review-card">
+          <div class="side-card-head">
+            <div>
+              <p class="side-kicker" data-en="Quick review">Repaso rápido</p>
+              <h2 data-en="Your latest fix">Tu última corrección</h2>
+            </div>
+            <span class="review-chip" data-en="1 phrase">1 frase</span>
+          </div>
+          <p class="review-phrase" id="reviewPhrase">No, tengo mucha hambre.</p>
+          <p class="review-hint" id="reviewHint">«Hambre» es femenina: decimos «mucha hambre».</p>
+          <button class="btn btn-solid review-btn" id="reviewBtn" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8v4h2.8l3.7 3V5L6.3 8H3.5Z" fill="currentColor"/><path d="M13 7.3a3.9 3.9 0 0 1 0 5.4M15.3 5a7.2 7.2 0 0 1 0 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span data-en="Practice now">Repasar ahora</span>
+          </button>
+          <div class="side-cache">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M3 4v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V4M3 8v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V8" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span id="sideCacheStats">Caché: 0 clips · 0 KB</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="chat-column" aria-label="Chat con Mateo, tu tutor de español" data-en-aria-label="Chat with Mateo, your Spanish tutor">
+        <section class="chat-card">
+          <header class="chat-head">
+            <div class="avatar-wrap" aria-hidden="true">
+              <svg class="avatar" viewBox="0 0 64 64"><use href="#avatar-mateo"></use></svg>
+              <span class="presence"></span>
+            </div>
+            <div class="who">
+              <h1>Mateo Ríos</h1>
+              <p><span class="online-dot" aria-hidden="true"></span><span data-en="Online · Spanish tutor">En línea · Tutor de español</span></p>
+            </div>
+            <div class="day-pill"><span class="day-dot" aria-hidden="true"></span><span data-en="Today · Lesson 4 · En el café">Hoy · Lección 4 · En el café</span></div>
+          </header>
+
+          <section class="chat" id="chat" aria-label="Conversación" data-en-aria-label="Conversation">
+            <div class="message tutor" id="seedTutorMessage">
+              <span class="mini-avatar" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><use href="#avatar-mateo"></use></svg>
+              </span>
+              <div class="msg-col">
+                <div class="bubble">¡Buenos días, Ana! ¿Ya desayunaste?</div>
+                <div class="msg-tools">
+                  <span class="msg-cache-badge" hidden>En caché</span>
+                  <button class="msg-regen" type="button" aria-label="Regenerar audio" data-en-aria-label="Regenerate audio">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.8v3.4H9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-en="Regenerate">Regenerar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="message user">
+              <div class="bubble">No, yo tengo mucho hambre.</div>
+            </div>
+
+            <article class="correction-card" id="correctionCard" aria-label="Corrección sugerida" data-en-aria-label="Suggested correction">
+              <div class="cc-head">
+                <div class="cc-title">
+                  <span class="cc-spark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M11 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z" fill="currentColor"/><path d="M18 14.5c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2Z" fill="currentColor" opacity=".62"/></svg>
+                  </span>
+                  <span data-en="Correction">Corrección</span>
+                </div>
+                <span class="cc-topic" id="ccTopic">Gramática · A1</span>
+              </div>
+
+              <div class="cc-compare">
+                <div class="cc-row cc-row-wrong">
+                  <span class="cc-mark" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M4.4 4.4l7.2 7.2M11.6 4.4l-7.2 7.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                  </span>
+                  <p id="originalText"><span class="sr-only" data-en="Incorrect:">Incorrecto:</span>No, <span class="strike-soft">yo</span> tengo <span class="strike-strong">mucho</span> hambre.</p>
+                </div>
+                <div class="cc-row cc-row-right" id="correctedRow">
+                  <span class="cc-mark" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M3.4 8.4l3 3 6.2-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <p id="correctedText"><span class="sr-only" data-en="Correct:">Correcto:</span>No, tengo <mark>mucha</mark> hambre.</p>
+                </div>
+              </div>
+
+              <p class="cc-note" id="ccNote"><strong>«Hambre» es femenina:</strong> decimos «mucha hambre». También puedes omitir «yo».</p>
+
+              <div class="cc-actions">
+                <button class="btn btn-ghost" id="hearBtn" type="button">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8v4h2.8l3.7 3V5L6.3 8H3.5Z" fill="currentColor"/><path d="M13 7.3a3.9 3.9 0 0 1 0 5.4M15.3 5a7.2 7.2 0 0 1 0 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <span id="hearLabel" data-en="Listen">Escuchar</span>
+                </button>
+                <span class="cache-badge cache-badge-light" id="hearCacheBadge" hidden>En caché</span>
+                <button class="btn btn-solid" id="acceptBtn" type="button">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span id="acceptLabel">Lo tengo</span>
+                </button>
+              </div>
+            </article>
+
+            <div class="message tutor voice-msg" id="voiceMessage">
+              <div class="voice-bubble">
+                <div class="voice-head">
+                  <span class="voice-label">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6v4M5 4v8M8 2.5v11M11 5v6M14 6.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span data-en="Voice note">Nota de voz</span>
+                  </span>
+                  <span class="voice-head-right">
+                    <span class="cache-badge cache-badge-dark" id="voiceCacheBadge" hidden>En caché</span>
+                    <span class="voice-hint" id="voiceHint">Toca para escuchar</span>
+                  </span>
+                </div>
+                <div class="voice-player">
+                  <button class="play-btn" id="voicePlay" type="button" aria-label="Reproducir nota de voz" aria-pressed="false">
+                    <svg class="icon-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.6 4.5c0-.8.9-1.3 1.6-.9l8 5.5c.6.4.6 1.4 0 1.8l-8 5.5c-.7.4-1.6-.1-1.6-.9v-11Z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1.4"/><rect x="11.4" y="4" width="3.6" height="12" rx="1.4"/></svg>
+                  </button>
+                  <div class="waveform" id="waveform" aria-hidden="true"></div>
+                  <span class="voice-time" id="voiceTime">0:08</span>
+                </div>
+                <div class="voice-foot">
+                  <span class="voice-cache-stats" id="voiceCacheStats">Caché: 0 clips · 0 KB</span>
+                  <button class="voice-regen" id="voiceRegenBtn" type="button" aria-label="Regenerar audio" data-en-aria-label="Regenerate audio">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.8v3.4H9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-en="Regenerate">Regenerar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="typing-row" id="typingRow" role="status" aria-live="polite" hidden>
+              <div class="typing-bubble" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="typing-text" data-en="Mateo is typing">Mateo está escribiendo</span>
+            </div>
+          </section>
+
+          <footer class="composer-wrap">
+            <aside class="setup-banner" id="setupBanner" hidden>
+              <span class="setup-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="7" cy="10" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 10H17M14.4 10v2.6M16.6 10v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <p id="setupText">Añade tu clave de Groq para chatear.</p>
+              <button class="setup-action" id="setupAction" type="button">Añadir clave</button>
+            </aside>
+            <form class="composer" id="composer" autocomplete="off" novalidate>
+              <label class="sr-only" for="messageInput" data-en="Write a message in Spanish">Escribe un mensaje en español</label>
+              <div class="input-shell">
+                <textarea id="messageInput" name="message" rows="1" maxlength="280" placeholder="Escribe en español…" enterkeyhint="send" spellcheck="false" autocapitalize="sentences"></textarea>
+              </div>
+              <button class="send-btn" id="sendBtn" type="submit" aria-label="Enviar mensaje">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <div class="sheet-layer" id="sheetLayer" hidden>
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+      <section class="sheet" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+        <header class="sheet-head">
+          <div>
+            <p class="sheet-kicker">Palabra</p>
+            <h2 id="settingsTitle" data-en="Settings">Ajustes</h2>
+          </div>
+          <button class="sheet-close" type="button" data-close-sheet aria-label="Cerrar ajustes" data-en-aria-label="Close settings">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-body">
+          <section class="setting-group">
+            <div class="setting-head">
+              <h3 data-en="Interface language">Idioma de la interfaz</h3>
+              <span class="setting-flag" id="uiLangFlag">Español</span>
+            </div>
+            <div class="choice-grid" role="radiogroup" aria-label="Idioma de la interfaz" data-en-aria-label="Interface language">
+              <label class="choice-card">
+                <input type="radio" name="uiLang" value="es">
+                <span class="choice-radio" aria-hidden="true"></span>
+                <span class="choice-text"><strong>Español</strong><small data-en="Spanish">Español</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="uiLang" value="en">
+                <span class="choice-radio" aria-hidden="true"></span>
+                <span class="choice-text"><strong>English</strong><small data-en="English">Inglés</small></span>
+              </label>
+            </div>
+            <p class="field-note" data-en="Changes all labels, buttons and notices right away. Lessons stay in Spanish.">Cambia todas las etiquetas, botones y avisos al momento. Las lecciones siguen en español.</p>
+          </section>
+
+          <section class="setting-group">
+            <div class="setting-head">
+              <h3 data-en="Chat engine">Motor de chat</h3>
+              <span class="setting-flag" id="providerFlag">Groq es el predeterminado</span>
+            </div>
+            <div class="choice-grid" role="radiogroup" aria-label="Motor de chat" data-en-aria-label="Chat engine">
+              <label class="choice-card">
+                <input type="radio" name="chatProvider" value="groq">
+                <span class="choice-radio" aria-hidden="true"></span>
+                <span class="choice-text"><strong>Groq</strong><small id="groqChoiceNote">Con tu clave</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="chatProvider" value="puter">
+                <span class="choice-radio" aria-hidden="true"></span>
+                <span class="choice-text"><strong>Puter</strong><small data-en="No key">Sin clave</small></span>
+              </label>
+            </div>
+            <p class="field-note" id="providerNote">Groq usa la clave del servidor del sitio o tu clave de Ajustes. La clave del servidor nunca llega a este navegador.</p>
+          </section>
+
+          <section class="setting-group" id="puterSection" hidden>
+            <h3 data-en="Puter account">Cuenta de Puter</h3>
+            <p class="field-note" id="puterStatus">Puter abre una ventana para iniciar sesión. Necesitas una cuenta de Puter y permitir ventanas emergentes.</p>
+            <div class="puter-actions">
+              <button class="btn btn-solid" id="puterSignInBtn" type="button" data-en="Sign in with Puter">Iniciar sesión con Puter</button>
+              <button class="btn btn-ghost" id="puterSignOutBtn" type="button" hidden data-en="Sign out">Cerrar sesión</button>
+            </div>
+            <p class="field-note" data-en="Puter is used for the neural voice and, if you choose it, for chat without a Groq key. The Puter script (js.puter.com) loads only when needed. The free monthly balance depends on your Puter account.">Puter se usa para la voz neural y, si lo eliges, para el chat sin clave de Groq. El script de Puter (js.puter.com) se carga solo cuando hace falta. El saldo mensual gratuito depende de tu cuenta de Puter.</p>
+          </section>
+
+          <section class="setting-group">
+            <div class="setting-head">
+              <h3 data-en="Groq key">Clave de Groq</h3>
+              <span class="key-state" id="keyState">Sin clave</span>
+            </div>
+            <label class="sr-only" for="groqKeyInput" data-en="Groq API key">Clave de API de Groq</label>
+            <div class="key-row">
+              <div class="key-field">
+                <input id="groqKeyInput" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false" autocapitalize="off">
+              </div>
+              <button class="btn btn-solid btn-compact" id="saveKeyBtn" type="button" data-en="Save">Guardar</button>
+            </div>
+            <div class="key-meta">
+              <p class="field-note" id="keyStatus">Sin clave guardada. Pega tu clave si el servidor no tiene la clave de Groq.</p>
+              <button class="link-btn" id="clearKeyBtn" type="button" hidden data-en="Remove key">Quitar clave</button>
+            </div>
+            <p class="field-note"><span data-en="Fallback: used only if the server has no key. It is stored only in this browser (localStorage) and sent only to Groq.">Respaldo: se usa solo si el servidor no tiene clave. Se guarda solo en este navegador (localStorage) y se envía solo a Groq.</span> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" data-en="Get a key">Conseguir una clave</a></p>
+          </section>
+
+          <section class="setting-group">
+            <h3 data-en="Groq model">Modelo de Groq</h3>
+            <div class="select-shell">
+              <select id="modelSelect" aria-label="Modelo de Groq" data-en-aria-label="Groq model">
+                <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+                <option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option>
+                <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b</option>
+              </select>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="field-note" id="modelNote">GPT-OSS 20B es rápido y gasta menos tokens. Recomendado para practicar cada día.</p>
+          </section>
+
+          <section class="setting-group">
+            <div class="setting-head">
+              <h3 data-en="Mateo's voice">Voz de Mateo</h3>
+              <span class="setting-flag" data-en="Puter neural">Puter neural</span>
+            </div>
+            <div class="choice-grid" role="radiogroup" aria-label="Motor de voz" data-en-aria-label="Voice engine">
+              <label class="choice-card">
+                <input type="radio" name="ttsEngine" value="puter">
+                <span class="choice-radio" aria-hidden="true"></span>
+                <span class="choice-text"><strong>Puter neural</strong><small data-en="Real Spanish, no key">Español real, sin clave</small></span>
+              </label>
+              <label class="choice-card choice-card-wide">
+                <input type="radio" name="ttsEngine" value="browser">
+                <span class="choice-radio" aria-hidden="true"></span>
+                <span class="choice-text"><strong data-en="Browser">Navegador</strong><small data-en="Offline fallback">Respaldo sin conexión</small></span>
+              </label>
+            </div>
+            <div class="voice-picker" id="puterVoicePicker">
+              <label class="voice-picker-label" for="puterVoiceSelect" data-en="Puter accent and voice">Acento y voz de Puter</label>
+              <div class="select-shell">
+                <select id="puterVoiceSelect" aria-label="Voz de Puter en español" data-en-aria-label="Puter voice in Spanish">
+                  <option value="Lucia" data-en="Lucía · Spain (female)">Lucía · España (femenina)</option>
+                  <option value="Sergio" data-en="Sergio · Spain (male)">Sergio · España (masculina)</option>
+                  <option value="Mia" data-en="Mia · Mexico (female)">Mia · México (femenina)</option>
+                  <option value="Andres" data-en="Andrés · Mexico (male)">Andrés · México (masculina)</option>
+                </select>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="field-note" id="puterVoiceNote" data-en="Puter neural voices (Amazon Polly). Spain uses es-ES and Mexico uses es-MX. The first time it may ask for a free Puter account.">Voces neuronales de Puter (Amazon Polly). España usa es-ES y México usa es-MX. La primera vez puede pedir una cuenta gratis de Puter.</p>
+            </div>
+            <p class="field-note" id="ttsNote">Puter neural es la voz por defecto y lee los mensajes de Mateo en español. No necesita clave de Groq. La voz del navegador queda como respaldo sin conexión.</p>
+          </section>
+
+          <section class="setting-group">
+            <div class="setting-head">
+              <h3 data-en="Saved audio">Audio guardado</h3>
+              <span class="setting-flag" id="cacheFlag">0 clips</span>
+            </div>
+            <p class="field-note cache-stats" id="cacheStats">0 clips · 0 KB</p>
+            <p class="field-note" data-en="Every Puter clip is stored in this browser by text, voice and engine. If you play the same line again, the saved clip plays and no new TTS call is made.">Cada clip de Puter se guarda en este navegador por texto, voz y motor. Si repites la misma frase, se usa el clip guardado y no se hace una llamada nueva a Puter.</p>
+            <div class="puter-actions">
+              <button class="btn btn-ghost" id="clearCacheBtn" type="button" data-en="Clear cache">Borrar caché</button>
+            </div>
+            <p class="field-note" id="cacheStatus" hidden></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="sheet" id="limitsPanel" role="dialog" aria-modal="true" aria-labelledby="limitsTitle" hidden>
+        <header class="sheet-head">
+          <div>
+            <p class="sheet-kicker" data-en="Groq and Puter">Groq y Puter</p>
+            <h2 id="limitsTitle" data-en="API limits">Límites de API</h2>
+          </div>
+          <button class="sheet-close" type="button" data-close-sheet aria-label="Cerrar límites" data-en-aria-label="Close limits">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-body">
+          <p class="sheet-lead" data-en="Data for Groq chat and the Puter voice. It updates after each request.">Datos del chat de Groq y de la voz Puter. Se actualizan después de cada solicitud.</p>
+
+          <div class="limit-card" id="chatLimitCard">
+            <div class="limit-head">
+              <div>
+                <h3>Chat</h3>
+                <p id="chatLimitModel">openai/gpt-oss-20b</p>
+              </div>
+              <span class="limit-badge" id="chatLimitBadge">Plan gratuito</span>
+            </div>
+            <div class="limit-block">
+              <div class="limit-row"><span data-en="Requests today">Solicitudes hoy</span><strong id="chatReqSummary">0 usadas · 100 restantes</strong></div>
+              <div class="meter" aria-hidden="true"><span id="chatReqMeter"></span></div>
+              <div class="limit-sub"><span id="chatReqLimit">Límite: 100 por día</span><span id="chatReqReset">Reinicio: sin datos</span></div>
+            </div>
+            <div class="limit-block">
+              <div class="limit-row"><span data-en="Tokens this minute">Tokens este minuto</span><strong id="chatTokSummary">0 usados · 8,000 restantes</strong></div>
+              <div class="meter" aria-hidden="true"><span id="chatTokMeter"></span></div>
+              <div class="limit-sub"><span id="chatTokLimit">Límite: 8,000 por minuto</span><span id="chatTokReset">Reinicio: sin datos</span></div>
+            </div>
+            <div class="limit-facts">
+              <div><span data-en="Requests per minute">Solicitudes por minuto</span><strong id="chatRpm">≈ 10</strong></div>
+              <div><span data-en="Tokens per day">Tokens por día</span><strong id="chatTpd">200,000</strong></div>
+            </div>
+            <p class="limit-foot" id="chatLimitFoot">Valores iniciales del plan gratuito. Aún no hay solicitudes en esta sesión.</p>
+          </div>
+
+          <div class="limit-card" id="puterTtsLimitCard">
+            <div class="limit-head">
+              <div>
+                <h3 data-en="Puter neural voice">Voz Puter neural</h3>
+                <p id="puterVoiceLabel">Lucía · España · es-ES · neural</p>
+              </div>
+              <span class="limit-badge" id="puterTtsBadge">Plan gratuito</span>
+            </div>
+            <div class="limit-block">
+              <div class="limit-row"><span data-en="Requests in 10 s">Solicitudes en 10 s</span><strong id="puterReqSummary">0 usadas · 30 restantes</strong></div>
+              <div class="meter" aria-hidden="true"><span id="puterReqMeter"></span></div>
+              <div class="limit-sub"><span id="puterReqLimit">Límite: 30 por 10 s</span><span id="puterReqReset">Ventana móvil: 10 s</span></div>
+            </div>
+            <div class="limit-block">
+              <div class="limit-row"><span data-en="Calls at once">Llamadas a la vez</span><strong id="puterConcurrencySummary">0 en curso · 3 libres</strong></div>
+              <div class="meter" aria-hidden="true"><span id="puterConcurrencyMeter"></span></div>
+              <div class="limit-sub"><span id="puterConcurrencyLimit">Límite: 3 a la vez</span><span id="puterConcurrencyHint">Esta app envía 1 cada vez</span></div>
+            </div>
+            <div class="limit-block">
+              <div class="limit-row"><span data-en="Characters">Caracteres</span><strong id="puterCharsSummary">0 usados · 3,000 restantes</strong></div>
+              <div class="meter" aria-hidden="true"><span id="puterCharsMeter"></span></div>
+              <div class="limit-sub"><span id="puterCharsLimit">Límite: 3,000 por llamada</span><span id="puterCharsReset">Última llamada: sin datos</span></div>
+            </div>
+            <div class="limit-block">
+              <div class="limit-row"><span data-en="Monthly balance">Saldo mensual</span><strong id="puterMonthlySummary">Sin sesión</strong></div>
+              <div class="meter" aria-hidden="true"><span id="puterMonthlyMeter"></span></div>
+              <div class="limit-sub"><span id="puterMonthlyLimit">Inicia sesión para ver el saldo</span><span id="puterMonthlyReset">Se renueva cada mes</span></div>
+            </div>
+            <p class="limit-foot" id="puterTtsFoot">Puter no envía cabeceras de límites. Estos contadores son de esta sesión.</p>
+            <div class="limit-note limit-note-warn" id="puterTtsErrorNote" hidden></div>
+          </div>
+
+          <div class="limit-note" id="puterLimitNote" hidden data-en="In Puter chat mode there are no Groq headers. The Puter voice limits are in its card.">En modo chat con Puter no hay cabeceras de Groq. Los límites de la voz Puter están en su tarjeta.</div>
+          <div class="limit-note limit-note-warn" id="retryNote" hidden></div>
+          <p class="limit-source"><span data-en="With the server key, Groq data comes through the site proxy. If Groq does not expose a header, the last known value is kept. Requests per minute and tokens per day are free-plan reference values. Puter limits are from the free plan and its rate counters are from this session.">Con la clave del servidor, los datos de Groq llegan por el proxy del sitio. Si Groq no deja leer una cabecera, se conserva el último valor conocido. Solicitudes por minuto y tokens por día son valores de referencia del plan gratuito. Los límites de Puter son del plan gratuito y sus contadores de tasa son de esta sesión.</span> <a href="https://console.groq.com/settings/limits" target="_blank" rel="noopener noreferrer" data-en="View Groq limits">Ver límites en Groq</a> · <a href="https://puter.com/dashboard#usage" target="_blank" rel="noopener noreferrer" data-en="View Puter balance">Ver saldo en Puter</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Shared avatar illustration -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="avatar-mateo" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="32" fill="#FFD36A"/>
+        <circle cx="49" cy="11" r="12" fill="#FFE3A3" opacity=".75"/>
+        <path d="M7 66c1.2-13 10.5-20.5 25-20.5S55.8 53 57 66Z" fill="#F26A4B"/>
+        <rect x="27" y="37" width="10" height="12" rx="4.5" fill="#C98057"/>
+        <path d="M25 49.5 32 57l7-7.5Z" fill="#FFF7E8"/>
+        <circle cx="17" cy="30.5" r="4.2" fill="#D48F5F"/>
+        <circle cx="47" cy="30.5" r="4.2" fill="#D48F5F"/>
+        <rect x="17" y="12" width="30" height="34" rx="15" fill="#DF9C6B"/>
+        <path d="M15.5 29.5c-1.8-11.8 5.5-21 16.5-21 11 0 18.2 7.2 16.8 19.5-2.8-2.5-4.3-6.8-4.3-6.8-5.6.8-11.8-1.8-15.6-5.2-2.6 5.4-8.4 9.2-13.4 9.6Z" fill="#1C2E29"/>
+        <path d="M24 27.6c2-1.2 4.2-1.2 6.2-.2M34 27.4c2-1 4.2-1 6.2.2" stroke="#1C2E29" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <circle cx="27.2" cy="31.6" r="1.7" fill="#1C2E29"/>
+        <circle cx="37.8" cy="31.6" r="1.7" fill="#1C2E29"/>
+        <path d="M32.3 31.6v4.3c0 1-.9 1.6-1.9 1.3" stroke="#B8734A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M26.8 40.3c3.2 2.8 7.2 2.8 10.4 0" stroke="#6F3522" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="app.js"></script>
+
+  <script src="../../assets/back-banner.js"></script>
+</body>
+</html>

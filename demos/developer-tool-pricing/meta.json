@@ -1,0 +1,22 @@
+{
+  "slug": "developer-tool-pricing",
+  "rank": 14,
+  "title": "Developer tool pricing",
+  "blurb": "A Kiln pricing page with three plans, monthly and yearly toggle, comparison table and FAQ.",
+  "category": "Landing page",
+  "prompt": "Design a pricing page for a developer tool with three plans, a monthly and yearly toggle, a comparison table and an FAQ. Make the recommended plan clear without looking like every other SaaS page.",
+  "process": [
+    "Fetched the built React pricing page, bundle, CSS and self-hosted fonts from the live site and copied them into the demo folder.",
+    "Rewrote the absolute asset paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The Kiln page keeps its three plans, monthly and yearly toggle, comparison table and FAQ.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "pricing",
+    "saas",
+    "react"
+  ],
+  "builtWith": "React, Vite bundle, plain CSS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}

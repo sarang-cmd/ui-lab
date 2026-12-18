@@ -1,0 +1,22 @@
+{
+  "slug": "workout-in-progress",
+  "rank": 18,
+  "title": "Workout in progress",
+  "blurb": "A workout-in-progress phone screen with rep counter, rest timer ring, next exercise and pause controls.",
+  "category": "App screen",
+  "prompt": "Design a workout-in-progress screen at 390×844: current exercise, rep counter, rest timer ring, next exercise preview, and pause and finish controls. Use big touch targets.",
+  "process": [
+    "Fetched the built page, script and stylesheet from the live site and copied them into the demo folder.",
+    "Rewrote the absolute asset paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The phone screen keeps its current exercise, rep counter, rest timer ring, next exercise preview, pause and finish controls.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "workout",
+    "mobile",
+    "fitness"
+  ],
+  "builtWith": "plain HTML/CSS/JS, Google Fonts",
+  "sourceUrl": ""
+}

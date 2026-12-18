@@ -1,0 +1,22 @@
+{
+  "slug": "calendar-component-sheet",
+  "rank": 16,
+  "title": "Calendar component sheet",
+  "blurb": "A calendar component sheet with date picker, event card, month grid, time slots and toast.",
+  "category": "App screen",
+  "prompt": "Build a component sheet for a calendar app: date picker, event card, month grid, time slot list and toast. Make it keyboard navigable with ARIA labels and visible focus rings.",
+  "process": [
+    "Fetched the built React component sheet, bundle, CSS and self-hosted fonts from the live site and copied them into the demo folder.",
+    "Rewrote the absolute asset paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The sheet keeps its date picker, event card, month grid, time slot list and toast.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "calendar",
+    "components",
+    "accessibility"
+  ],
+  "builtWith": "React, Vite bundle, plain CSS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}

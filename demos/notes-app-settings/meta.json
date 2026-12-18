@@ -1,0 +1,22 @@
+{
+  "slug": "notes-app-settings",
+  "rank": 19,
+  "title": "Notes app settings",
+  "blurb": "A searchable notes app settings area with profile, notifications, appearance, privacy, export and delete account.",
+  "category": "App screen",
+  "prompt": "Design a settings area for a notes app: profile, notifications, appearance, privacy, data export and delete account with a confirmation step. Make it searchable and handle unsaved changes.",
+  "process": [
+    "Fetched the built React settings page, bundle, CSS and self-hosted fonts from the live site and copied them into the demo folder.",
+    "Rewrote the absolute asset paths to relative paths so the page runs from any folder and inside an iframe.",
+    "The Mori settings area keeps its search, profile, notifications, appearance, privacy, export and delete account confirmation.",
+    "Added the UI Lab back banner script.",
+    "Checked the page on a local server: it loads, the banner shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "settings",
+    "notes",
+    "react"
+  ],
+  "builtWith": "React, Vite bundle, plain CSS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}
