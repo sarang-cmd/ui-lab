@@ -18,5 +18,6 @@
     "cafe"
   ],
   "builtWith": "React, Vite bundle, plain CSS, self-hosted WOFF2 fonts",
+  "thumb": "thumb.webp",
   "sourceUrl": ""
 }
