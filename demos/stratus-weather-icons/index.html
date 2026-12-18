@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2eee4" />
+    <meta
+      name="description"
+      content="Stratus: 24 weather line icons on a 24px grid with a consistent 1.5px stroke, shown at 1x and 3x with a consistency audit."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Stratus - Weather line icons</title>
+    <script type="module" crossorigin src="./assets/index-CxNGlkfw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ZqQa5LZG.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#icons">Skip to the icons</a>
+
+    <div class="page" id="top">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Stratus, back to top">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-word">stratus</span>
+          <span class="brand-sub">weather line set</span>
+        </a>
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#icons">Icons <span class="nav-count">24</span></a>
+          <a href="#audit">Audit <span class="nav-count nav-count--alert">03</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Weather icon system
+              <span class="eyebrow-slash" aria-hidden="true">/</span>
+              Release 01
+            </p>
+            <h1 id="hero-title">One line.<br /><span>Every sky<i>.</i></span></h1>
+            <p class="hero-lede">
+              Twenty-four weather symbols drawn on a 24px grid with one 1.5px stroke.
+              Sharp at 24px, composed at 72px, and checked against each other.
+            </p>
+            <dl class="hero-specs" aria-label="Icon system specifications">
+              <div>
+                <dt>Canvas</dt>
+                <dd>24 × 24</dd>
+              </div>
+              <div>
+                <dt>Stroke</dt>
+                <dd>1.5 px</dd>
+              </div>
+              <div>
+                <dt>Ends</dt>
+                <dd>Round</dd>
+              </div>
+              <div>
+                <dt>Count</dt>
+                <dd>24 icons</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="specimen" aria-label="Construction specimen for the partly cloudy icon">
+            <div class="specimen-bar">
+              <span>Specimen 05</span>
+              <span>Construction · 9×</span>
+            </div>
+            <div class="specimen-stage">
+              <span class="crop crop--tl" aria-hidden="true"></span>
+              <span class="crop crop--tr" aria-hidden="true"></span>
+              <span class="crop crop--bl" aria-hidden="true"></span>
+              <span class="crop crop--br" aria-hidden="true"></span>
+              <div class="blueprint blueprint--specimen" id="specimen-icon" aria-hidden="true"></div>
+            </div>
+            <div class="specimen-foot">
+              <div>
+                <span class="micro-label">Name</span>
+                <strong>Partly cloudy</strong>
+              </div>
+              <div>
+                <span class="micro-label">System</span>
+                <span class="mono-value">24u / 1.5s / round</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="set-section" id="icons" aria-labelledby="set-title">
+          <header class="section-head">
+            <p class="section-kicker"><span class="kicker-index">01</span> The set</p>
+            <div class="section-title-row">
+              <h2 id="set-title">Twenty-four ways<br />to read the sky.</h2>
+              <p class="section-note">
+                Each tile shows the <strong>3× master at 72px</strong> on its 24-unit
+                grid and the <strong>1× shipping size at 24px</strong>. One stroke
+                weight, one set of round caps and joins, six clear groups.
+              </p>
+            </div>
+          </header>
+
+          <div class="grid-legend" aria-hidden="true">
+            <span><i class="legend-swatch legend-swatch--grid"></i> 1 grid cell = 1px at 1×, 3px at 3×</span>
+            <span><i class="legend-swatch legend-swatch--stroke"></i> 1.5px stroke at 1×, 4.5px at 3×</span>
+            <span class="legend-flag"><i></i> Flagged in audit</span>
+          </div>
+
+          <div class="icon-grid" id="icon-grid"></div>
+        </section>
+
+        <section class="audit-section" id="audit" aria-labelledby="audit-title">
+          <div class="audit-inner">
+            <header class="section-head section-head--dark">
+              <p class="section-kicker section-kicker--dark"><span class="kicker-index">02</span> Consistency audit</p>
+              <div class="section-title-row">
+                <h2 id="audit-title">Three icons<br />break rank.</h2>
+                <p class="section-note">
+                  Every glyph was reviewed against the same five checks. Twenty-one
+                  sit comfortably inside the system. These three pull away the most,
+                  so they head the list for the next drawing pass.
+                </p>
+              </div>
+            </header>
+
+            <div class="audit-overview">
+              <div class="audit-stat">
+                <span class="audit-stat__value">24</span>
+                <span class="audit-stat__label">icons reviewed<br />across six groups</span>
+              </div>
+              <div class="audit-stat">
+                <span class="audit-stat__value">05</span>
+                <span class="audit-stat__label">checks scored<br />from 0 to 5</span>
+              </div>
+              <div class="audit-stat">
+                <span class="audit-stat__value audit-stat__value--alert">03</span>
+                <span class="audit-stat__label">least consistent<br />icons flagged</span>
+              </div>
+              <div class="audit-checks" id="audit-checks" aria-label="Audit criteria"></div>
+            </div>
+
+            <p class="audit-method">
+              <span>Method</span> 24 glyphs rasterized at 10px per unit. Ink area is alpha coverage in 24-unit squares; set median = 89.7u². Criteria score 0-5; overall score is the mean.
+            </p>
+
+            <div class="audit-list" id="audit-list"></div>
+
+            <div class="audit-closing">
+              <p class="audit-closing__mark" aria-hidden="true">※</p>
+              <p>
+                <strong>Verdict.</strong> All 24 icons use a 24 × 24 viewBox, a 1.5px
+                stroke, and round caps and joins. The three above still read as
+                weather, but each adds weight, density or an open contour that the
+                other twenty-one do not. Redraw them first; the rest of the set can
+                ship as drawn.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="brand brand--footer">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand-word">stratus</span>
+          </div>
+          <p>24 icons · 24 × 24 grid · 1.5 stroke · round caps &amp; joins</p>
+          <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+    </div>
+
+      <script src="../../assets/back-banner.js"></script>
+  </body>
+</html>

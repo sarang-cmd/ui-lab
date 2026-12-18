@@ -1,0 +1,22 @@
+{
+  "slug": "alder-auth",
+  "rank": 34,
+  "title": "Authentication set",
+  "blurb": "An authentication flow set for Alder with sign in, sign up, password reset, 2FA and magic link screens.",
+  "category": "Form flow",
+  "prompt": "Design an authentication set: sign in, sign up, forgot password, 2FA code entry and magic-link sent. Give clear errors, a password strength meter and managed focus between steps.",
+  "process": [
+    "Built a split-screen auth set for Alder Studio with a dark green brand panel and sign in, sign up, forgot password, 2FA and magic link views.",
+    "Added inline validation errors, a password visibility toggle, a password strength meter and focus moves to the heading when the view changes.",
+    "Included demo rules on screen, a 2FA code hint, a resend countdown and links to switch between the auth views, with self-hosted DM Sans and Fraunces fonts.",
+    "Imported the built Vite files into demos/alder-auth, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, switched to sign up, forgot password and 2FA views and showed errors on an empty submit."
+  ],
+  "tags": [
+    "authentication",
+    "forms",
+    "sign in"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts",
+  "sourceUrl": ""
+}

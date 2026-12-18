@@ -1,0 +1,22 @@
+{
+  "slug": "mara-voss-portfolio",
+  "rank": 32,
+  "title": "Motion designer portfolio",
+  "blurb": "A dark portfolio hero for motion designer Mara Voss with a cursor-following blob, scroll-speed marquee and project previews.",
+  "category": "Motion",
+  "prompt": "Build a portfolio hero for a motion designer: a cursor-following blob, a marquee of project titles that speeds up on scroll, and hover previews that follow the pointer.",
+  "process": [
+    "Built a dark portfolio page for Berlin motion designer Mara Voss with a hero, a two-row project marquee, about, services and contact sections.",
+    "Added a cursor-following gradient blob, a reel speed meter that climbs on scroll and a hover preview card that follows the pointer with local WebP artwork.",
+    "Wrote eight sample projects with categories and years, plus responsive styles, reveal animations and reduced-motion handling in plain HTML, CSS and JavaScript.",
+    "Imported the built files from the live site into demos/mara-voss-portfolio, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, loaded all local fonts and images, raised the reel speed on scroll and showed a project preview on hover."
+  ],
+  "tags": [
+    "portfolio",
+    "motion design",
+    "marquee"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted fonts, local WebP images",
+  "sourceUrl": ""
+}

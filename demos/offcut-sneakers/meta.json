@@ -1,0 +1,22 @@
+{
+  "slug": "offcut-sneakers",
+  "rank": 40,
+  "title": "Sustainable sneaker brand",
+  "blurb": "A bold editorial sneaker drop page for OFFCUT with leftover materials, a size picker and a sticky add-to-cart.",
+  "category": "Landing page",
+  "prompt": "Design a landing page for a sustainable sneaker brand as an agency would. Use a bold editorial layout, one big idea and a sticky add-to-cart. Design mobile first.",
+  "process": [
+    "Built an editorial drop page for OFFCUT's Remnant 01 sneaker with a bold type-led hero, the big idea, materials, field notes, FAQ and a sticky add-to-cart bar.",
+    "Wrote sections on leftover materials, the upper, sole and trim, care and sizing, plus four local product photos.",
+    "Added EU size buttons from 36 to 46, a bag counter, FAQ disclosure items and responsive styles with reduced-motion support.",
+    "Imported the built Vite files into demos/offcut-sneakers, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, lazy-loaded all local images on scroll and added the sneaker to the bag."
+  ],
+  "tags": [
+    "sneakers",
+    "sustainable",
+    "landing page"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts, local JPG images",
+  "sourceUrl": ""
+}

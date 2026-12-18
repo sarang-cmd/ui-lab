@@ -1,0 +1,22 @@
+{
+  "slug": "aislop-cli-landing",
+  "rank": 33,
+  "title": "Open-source CLI landing",
+  "blurb": "aislop CLI landing page with a typing terminal demo, install tabs, copy buttons and GitHub stars.",
+  "category": "Landing page",
+  "prompt": "Design a landing page for an open-source CLI tool. Show a live terminal demo that types commands, install tabs for npm, pip and brew with copy buttons, and a GitHub stars area.",
+  "process": [
+    "Built a landing page for aislop, an open-source CLI that scores AI-written code, with a hero, rule cards, scan, fix and hand-off steps, install, GitHub and FAQ sections.",
+    "Added a terminal demo that walks through aislop scan, aislop fix and aislop fix --claude with a pause button, plus npm, pip and brew install tabs with copy buttons.",
+    "Included rule examples with code snippets, a marquee of issue types, links to npm, PyPI, Homebrew and GitHub, and a GitHub stars pill fed by the GitHub API.",
+    "Imported the built Vite files into demos/aislop-cli-landing, rewrote asset paths to relative ones, replaced em and en dashes in the copy with plain hyphens and added the shared UI Lab back banner.",
+    "Checked the page in the local preview: it loaded, showed the back bar, logged no console errors, loaded all local fonts, switched install tabs and copied a command."
+  ],
+  "tags": [
+    "cli",
+    "developer tool",
+    "landing page"
+  ],
+  "builtWith": "React, Vite, self-hosted fonts, GitHub API",
+  "sourceUrl": ""
+}
