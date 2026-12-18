@@ -17,5 +17,6 @@
     "ui kit"
   ],
   "builtWith": "TypeScript, plain HTML/CSS/JS, no runtime dependencies",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

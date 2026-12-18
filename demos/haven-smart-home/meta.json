@@ -17,5 +17,6 @@
     "thermostat"
   ],
   "builtWith": "React, Vite, self-hosted Fraunces and Manrope fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

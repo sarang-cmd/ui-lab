@@ -17,5 +17,6 @@
     "invitations"
   ],
   "builtWith": "React, Vite, self-hosted Instrument Serif and Instrument Sans fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

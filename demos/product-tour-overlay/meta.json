@@ -17,5 +17,6 @@
     "overlay"
   ],
   "builtWith": "React, Vite, self-hosted Manrope and JetBrains Mono fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

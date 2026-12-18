@@ -17,5 +17,6 @@
     "flow"
   ],
   "builtWith": "React, Vite, self-hosted Fraunces and DM Sans fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }
