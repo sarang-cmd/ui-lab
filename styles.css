@@ -99,6 +99,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,5.4vw,4.1re
   position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem;
   font-family:var(--display);font-size:1.05rem;color:#8a7f6d;letter-spacing:-.01em;
 }
+.thumb.has-thumb.is-loaded .thumb-fallback{display:none}
 .card-body{padding:1.15rem 1.25rem 1.35rem}
 .card-body h2{font-family:var(--display);font-weight:400;font-size:1.28rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 .45rem}
 .card-body p{margin:0 0 1rem;color:var(--muted);font-size:.92rem;line-height:1.55}

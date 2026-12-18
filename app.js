@@ -134,7 +134,9 @@
       var img = document.createElement("img");
       img.src = "demos/" + demo.slug + "/" + demo.thumb;
       img.loading = "lazy";
+      img.decoding = "async";
       img.alt = "";
+      thumb.classList.add("has-thumb");
       img.addEventListener("load", function () { thumb.classList.add("is-loaded"); });
       thumb.appendChild(img);
     }
