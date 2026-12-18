@@ -17,5 +17,6 @@
     "motion"
   ],
   "builtWith": "Vite, plain HTML/CSS/JS, self-hosted WOFF2 fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

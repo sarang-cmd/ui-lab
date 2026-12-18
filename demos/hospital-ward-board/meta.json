@@ -17,5 +17,6 @@
     "healthcare"
   ],
   "builtWith": "React, Vite, self-hosted WOFF2 fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }
