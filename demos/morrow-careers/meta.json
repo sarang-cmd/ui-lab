@@ -18,5 +18,6 @@
     "pdf"
   ],
   "builtWith": "React, Vite, PDF.js, self-hosted fonts, localStorage",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

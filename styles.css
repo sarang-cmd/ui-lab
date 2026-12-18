@@ -89,6 +89,12 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,5.4vw,4.1re
   opacity:0;transition:opacity .4s ease;
 }
 .thumb.is-loaded iframe{opacity:1}
+.thumb img{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  object-fit:cover;object-position:left top;pointer-events:none;background:#fff;
+  opacity:0;transition:opacity .4s ease;
+}
+.thumb.is-loaded img{opacity:1}
 .thumb-fallback{
   position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem;
   font-family:var(--display);font-size:1.05rem;color:#8a7f6d;letter-spacing:-.01em;

@@ -18,5 +18,6 @@
     "saas"
   ],
   "builtWith": "plain HTML/CSS/JS, Tailwind from the CDN",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

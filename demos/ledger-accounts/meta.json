@@ -18,5 +18,6 @@
     "pagination"
   ],
   "builtWith": "Vite build, chunked JavaScript and CSS, Google Fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

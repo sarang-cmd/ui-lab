@@ -18,5 +18,6 @@
     "tailwind"
   ],
   "builtWith": "plain HTML/CSS/JS, Tailwind from CDN",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }
