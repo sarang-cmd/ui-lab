@@ -1,0 +1,21 @@
+{
+  "slug": "halcyon-type-specimen",
+  "rank": 49,
+  "title": "Type specimen page",
+  "blurb": "Halcyon type specimen for Aubade and Tessera with scale, weights, pairings, a long-form essay and a live tester.",
+  "category": "Landing page",
+  "prompt": "Build a typography specimen page for a made-up serif and sans: scale, weights, pairing examples, a long-form article sample and an interactive size and line-height tester.",
+  "process": [
+    "Built as a plain HTML, CSS and JavaScript type specimen for Halcyon Type Foundry: Aubade serif and Tessera sans across scale, weights, pairings, a long-form essay and a size and line-height tester.",
+    "Self-hosted the WOFF2 font files and bundled both open font licences as local text files.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, fonts and licence links resolve locally, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "typography",
+    "specimen",
+    "fonts"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted WOFF2 fonts",
+  "sourceUrl": ""
+}

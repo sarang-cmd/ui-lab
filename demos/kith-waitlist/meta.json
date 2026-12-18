@@ -1,0 +1,21 @@
+{
+  "slug": "kith-waitlist",
+  "rank": 45,
+  "title": "Exclusive waitlist page",
+  "blurb": "Kith invitation-only waitlist page with an email request form, a countdown, an idea section and an FAQ.",
+  "category": "Landing page",
+  "prompt": "Design a waitlist page for a new app that makes signup feel exclusive, with a referral counter, position in line, share buttons and a countdown. Keep it tasteful, not gimmicky.",
+  "process": [
+    "Built as a React, Vite, Tailwind CSS v4 and Motion waitlist page for Kith with a request form, countdown, message preview cards, idea, introductions and FAQ sections.",
+    "The original app called a server API for signup, referral and status; this static copy has no backend, so the router resolves paths under /demos/kith-waitlist/ and API calls show the existing offline error.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "waitlist",
+    "landing page",
+    "countdown"
+  ],
+  "builtWith": "React, Vite, Tailwind CSS v4, Motion, Google Fonts",
+  "sourceUrl": ""
+}

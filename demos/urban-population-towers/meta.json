@@ -1,0 +1,21 @@
+{
+  "slug": "urban-population-towers",
+  "rank": 50,
+  "title": "City population towers",
+  "blurb": "Urban Atlas 3D chart of 20 city populations as towers, with hover tooltips, continent filters and camera reset.",
+  "category": "3D",
+  "prompt": "Build a 3D data visualisation in three.js: a bar chart of 20 cities' populations as towers on a grid. Add a hover tooltip, a continent filter and a smooth camera reset button.",
+  "process": [
+    "Built as a plain HTML, CSS and JavaScript three.js scene called Urban Atlas: 20 city populations as towers on a grid, with a hover tooltip, continent filters, a reset view button and a screen-reader data table.",
+    "Loaded three.js 0.187.0 and its OrbitControls and RoundedBoxGeometry addons from jsDelivr through an import map, with Google Fonts for Instrument Serif and Manrope.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, the Europe filter updates the view to 3 of 20 cities, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "three.js",
+    "3d",
+    "data viz"
+  ],
+  "builtWith": "three.js 0.187.0 from jsDelivr, plain HTML/CSS/JS, Google Fonts",
+  "sourceUrl": ""
+}

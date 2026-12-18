@@ -1,0 +1,21 @@
+{
+  "slug": "haven-smart-home",
+  "rank": 41,
+  "title": "Smart home control",
+  "blurb": "Haven smart home screen with room tabs, device toggles, a draggable thermostat dial, scenes and an offline state.",
+  "category": "App screen",
+  "prompt": "Design a smart home control screen at 390×844: room tabs, device tiles with toggles, a thermostat dial you can drag and a scene row. Include an offline device state.",
+  "process": [
+    "Built as a React and Vite single-page app with a 390 x 844 phone stage that holds a greeting, four room tabs, a climate card with a draggable thermostat dial, device tiles with toggles and four scene tiles.",
+    "Added an offline device state, self-hosted Fraunces and Manrope fonts, and no image files.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, room tabs switch, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "smart home",
+    "mobile",
+    "thermostat"
+  ],
+  "builtWith": "React, Vite, self-hosted Fraunces and Manrope fonts",
+  "sourceUrl": ""
+}

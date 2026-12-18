@@ -1,0 +1,21 @@
+{
+  "slug": "ledger-gradebook",
+  "rank": 44,
+  "title": "Teacher gradebook",
+  "blurb": "Ledger gradebook dashboard with class averages, missing work, students at risk and a topic heatmap using ID codes.",
+  "category": "Dashboard",
+  "prompt": "Design a school gradebook dashboard for a teacher: class averages, missing assignments, a students-at-risk list and a heatmap of scores by topic. Use privacy-friendly names.",
+  "process": [
+    "Built as a React and Vite dashboard called Ledger: class averages, missing assignments, students at risk and a topic heatmap across four sections.",
+    "Used ID codes and a privacy notice instead of student names, with self-hosted Fraunces and Manrope fonts.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, all four sections render, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "gradebook",
+    "dashboard",
+    "education"
+  ],
+  "builtWith": "React, Vite, self-hosted Fraunces and Manrope fonts",
+  "sourceUrl": ""
+}

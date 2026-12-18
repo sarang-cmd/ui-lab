@@ -1,0 +1,21 @@
+{
+  "slug": "alder-returns",
+  "rank": 42,
+  "title": "Returns and refunds flow",
+  "blurb": "An Alder & Loom returns flow with order lookup, item selection, reasons, label options and a four-step tracker.",
+  "category": "App screen",
+  "prompt": "Design a returns and refunds flow for an online store: order lookup, item selection, reason picker, label options and a status tracker. Handle the case where the return window has closed.",
+  "process": [
+    "Built as a React and Vite app for Alder & Loom: order lookup with three sample orders, item selection with reasons, label options, review and a four-step tracker.",
+    "Included a closed-window state for late orders and four product photos stored inside the demo folder.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, order AL-4821 opens the flow, AL-4627 shows the closed-window state, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "returns",
+    "e-commerce",
+    "flow"
+  ],
+  "builtWith": "React, Vite, self-hosted Fraunces and DM Sans fonts",
+  "sourceUrl": ""
+}

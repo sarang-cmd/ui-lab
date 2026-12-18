@@ -1,0 +1,21 @@
+{
+  "slug": "ridgeline-trail-map",
+  "rank": 47,
+  "title": "Hiking map screen",
+  "blurb": "Ridgeline Loop hiking screen with an SVG trail map, elevation profile, trail stats, weather and a start button.",
+  "category": "App screen",
+  "prompt": "Design a map-based hiking app screen at 390×844: a trail layer drawn in SVG, an elevation profile chart, a start button and a bottom sheet with trail stats and weather.",
+  "process": [
+    "Built as a plain HTML, CSS and JavaScript hiking screen for the Ridgeline Loop at Mount Tamalpais: an SVG trail map, canvas terrain, elevation profile, trail stats, weather card and a start button.",
+    "Self-hosted the DM Sans and Fraunces fonts and added start, pause and resume hike states with a timer.",
+    "Imported the built files with relative asset paths and the shared UI Lab back banner.",
+    "Checked after import in headless Chromium: the page loads, the back bar shows, fonts load, the start button switches to Pause hike and starts the timer, and there are no console errors or missing assets."
+  ],
+  "tags": [
+    "hiking",
+    "map",
+    "mobile"
+  ],
+  "builtWith": "plain HTML/CSS/JS, self-hosted DM Sans and Fraunces fonts",
+  "sourceUrl": ""
+}
