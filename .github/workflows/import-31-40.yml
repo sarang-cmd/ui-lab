@@ -1,0 +1,36 @@
+name: Import Prompt Lab demos 31 to 40
+on:
+  push:
+    branches:
+      - import-31-40
+    paths:
+      - .github/workflows/import-31-40.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: import-31-40
+          fetch-depth: 0
+      - name: Decode import script
+        run: python3 -c "import base64,gzip,pathlib; pathlib.Path('/tmp/import_31_40.py').write_bytes(gzip.decompress(base64.b64decode(pathlib.Path('.github/scripts/import_31_40.py.gz.b64').read_text().strip())))"
+      - name: Run import
+        run: python3 /tmp/import_31_40.py
+      - name: Commit and push
+        run: |
+          git config user.name "sarang"
+          git config user.email "sar.brawlstars@gmail.com"
+          rm -rf .github
+          git add -A
+          git commit -F - <<'EOF'
+          Import Prompt Lab demos 31 to 40
+
+          Add the static builds, metadata and dashboard entries for ranks 31 to 40 so UI Lab includes this group.
+
+          🤖 Generated with Codebuff
+          Co-Authored-By: Codebuff <noreply@codebuff.com>
+          EOF
+          git push origin HEAD:import-31-40
