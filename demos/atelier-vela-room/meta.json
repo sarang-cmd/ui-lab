@@ -18,5 +18,6 @@
     "interior"
   ],
   "builtWith": "three.js, Vite, plain HTML/CSS/JS, self-hosted fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

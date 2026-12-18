@@ -18,5 +18,6 @@
     "dashboard"
   ],
   "builtWith": "React, Vite, self-hosted fonts",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

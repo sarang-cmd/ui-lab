@@ -18,5 +18,6 @@
     "marquee"
   ],
   "builtWith": "plain HTML/CSS/JS, self-hosted fonts, local WebP images",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }

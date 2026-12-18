@@ -18,5 +18,6 @@
     "mobile"
   ],
   "builtWith": "React, Vite, self-hosted fonts, local WebP artwork",
-  "sourceUrl": ""
+  "sourceUrl": "",
+  "thumb": "thumb.webp"
 }
